@@ -10,7 +10,7 @@ Already have URL Inspection JSON? [Run a local indexing report with Node, Codex 
 
 ### Would you report five new indexed pages or two?
 
-In this [fictional weekly client report](https://crawlmark.firebaseapp.com/client-report.html), the indexed total goes from 44 to 49. Only two previously tracked pages gained indexed status. Another three appeared in the new spreadsheet with an indexed result. The report separates these changes and lists the checks to run next.
+In this [fictional weekly client report](https://crawlmark.firebaseapp.com/client-report.html), the indexed total goes from 44 to 49. Only two previously tracked pages gained indexed status. Another three appeared in the new spreadsheet with an indexed result. [Would you sign off on a 90% indexing target?](https://crawlmark.firebaseapp.com/client-report.html#target) The answer depends on which pages the client included.
 
 [Explore the 56 pages](https://crawlmark.firebaseapp.com/#client-example) and choose **Compare snapshots** to see the 51 URLs in both checks. Open **Client brief** to preview the update. No sign-in or files needed.
 
