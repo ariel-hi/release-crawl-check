@@ -16,7 +16,7 @@ In this [fictional weekly client report](https://crawlmark.firebaseapp.com/clien
 
 For your own report, [download the CSV templates](https://crawlmark.firebaseapp.com/client-report.html#try) and use two checks of the same release. For just the timing, use [one run from ROAST’s Google Sheet](#one-run-from-roasts-google-sheet) or a [bulk Excel export](#from-a-bulk-url-inspection-spreadsheet).
 
-If an inspection stopped early, [check what you can still tell a client](#did-indexing-improve-or-did-more-inspections-finish) using three totals.
+If an inspection stopped early, [check what you can still tell a client](#did-indexing-improve-or-did-more-inspections-finish) using three totals. If you write the update for a client, [compare the free draft with a prepared report](#reporting-to-a-client).
 
 For a quick timing check, open the latest CSV in a spreadsheet and copy **F2:G57**. In [Release Crawl Check](https://crawlmark.firebaseapp.com/check.html), set the release to November 1, 2026 at noon UTC. Choose **Paste rows** and paste both columns. Of the 56 pages, 51 have a crawl since release and five have no recorded date. The total of 49 indexed pages answers a separate question.
 
@@ -196,9 +196,21 @@ In this [three-product migration example](https://crawlmark.firebaseapp.com/page
 - [ ] Group destinations by switch time. Paste only dates and optional index statuses into the checker.
 - [ ] Separate pages waiting for a newer visit from those already crawled and excluded. Review canonical choices before closing the task.
 
+## Reporting to a client
+
+You can compare the inspections, edit the email and print the brief yourself for free. If the client has a sign-off target, agree on the list of pages before calculating it.
+
+| What you need | Example and price |
+| --- | --- |
+| Write the update yourself | [Free editable draft and two CSV templates](https://crawlmark.firebaseapp.com/client-report.html#try) |
+| Hand off one migration report | [US$15 once](https://crawlmark.firebaseapp.com/page-with-redirect.html#one-move) for an editable email and recheck list from two checks of up to 50 destinations |
+| Hand off weekly client updates | [US$29 per month](https://crawlmark.firebaseapp.com/client-report.html#weekly) for one draft per site each week, up to five sites |
+
+For either prepared report, you supply the release time and saved inspection results. You keep the URL list, handle site changes and send the final email. Each example has a **Request a written quote** link. Choose a service and leave a work email for one reply. No charge or subscription starts.
+
 ## Help shape the next version
 
-We want to learn from developers, SEO consultants and agencies that ship frequently. [Tell us privately in Google Forms](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor) what happened after a release, even if you gave up. No sign-in is needed. Optionally leave a work email if you want a pilot invitation and one follow-up. Would you pay US$29 per month for weekly client drafts covering up to five sites if you supplied the release times and saved inspections? There is no checkout or paid commitment.
+Did you use the draft as written, change it, or stick with your usual process? [Tell us privately in Google Forms](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor). A sentence about your last release is useful even if you got stuck. No sign-in is needed. Leave a work email only if you want a free pilot invitation and one follow-up.
 
 Prefer [a public GitHub discussion](https://github.com/ariel-hi/release-crawl-check/issues/new?template=trial.yml)? If you try another deployment, reply to the same issue.
 
