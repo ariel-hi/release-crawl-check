@@ -14,9 +14,15 @@ In this [fictional weekly client report](https://crawlmark.firebaseapp.com/clien
 
 [Explore the 56 pages](https://crawlmark.firebaseapp.com/#client-example) and choose **Compare snapshots** to see the 51 URLs in both checks. Open **Client brief** to preview the update. No sign-in or files needed.
 
-Working in Google Sheets? [Compare the two lists with formulas](https://bettersheets.co/blog/catch-false-seo-win-google-sheets) or use the dashboard. For the dashboard, keep the original CSV headers and put Yes or No in the **indexed** column. Leave missing results blank. Import each check separately.
+Working in Google Sheets? [Compare the two lists with formulas](https://bettersheets.co/blog/catch-false-seo-win-google-sheets) or use the dashboard. Keep the original CSV headers. For **indexed**, use Yes/No or true/false. Leave missing results blank.
 
-For your own report, [download the CSV templates](https://crawlmark.firebaseapp.com/client-report.html#try) and use two checks of the same release. For just the timing, use [one run from ROAST’s Google Sheet](#one-run-from-roasts-google-sheet) or a [bulk Excel export](#from-a-bulk-url-inspection-spreadsheet).
+**Compare two saved checks of one release** · [Download the CSV templates](https://crawlmark.firebaseapp.com/client-report.html#try). To try your own pages, [replace the sample rows](https://crawlmark.firebaseapp.com/client-report.html#own) in both files. Keep them on your device.
+
+1. In the [dashboard](https://crawlmark.firebaseapp.com/), choose **Import report**, select the **latest** CSV and click **Open report**.
+2. Choose **Compare snapshots** and select the **earlier** CSV. A second import would replace your latest report.
+3. Close the comparison and open **Client brief**. Under **What changed**, the sample should say “51 pages matched”.
+
+For just the timing, use [one run from ROAST’s Google Sheet](#one-run-from-roasts-google-sheet) or a [bulk Excel export](#from-a-bulk-url-inspection-spreadsheet).
 
 If an inspection stopped early, [check what you can still tell a client](#did-indexing-improve-or-did-more-inspections-finish) using three totals. If you write the update for a client, [compare the free draft with a prepared report](#reporting-to-a-client).
 
