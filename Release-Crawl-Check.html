@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nP/k8s28a87t78EB9E+cu9Qdf4IN9Lhg5C38Qo1csSM=' 'sha256-libD30RiTtSLCxVE1iGIUY4TmvCsCuZxJ1QaSPflBAM='; style-src 'sha256-IqB0xpYJJcSs4qVcDGIoAckyVe1WmdUIEAnfK2Oj3kE='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nP/k8s28a87t78EB9E+cu9Qdf4IN9Lhg5C38Qo1csSM=' 'sha256-4A8tAiF+C5Bk9UNxl7PQ7KpalaXBsEJdhzvoBZZQH04='; style-src 'sha256-IqB0xpYJJcSs4qVcDGIoAckyVe1WmdUIEAnfK2Oj3kE='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Did Google recrawl your page? Free Release Crawl Check · Crawlmark</title>
   <meta name="description" content="Paste up to 200 Last crawl times from Google Search Console. Compare them with a release and copy a client update. Free, no uploads or sign-in.">
   <meta name="referrer" content="no-referrer">
@@ -191,7 +191,7 @@ footer strong{margin-right:auto}
 <body id="top">
   <header>
     <a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+CjxyZWN0IHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjciIGZpbGw9IiMxODI4MjciLz4KPHBhdGggZD0iTTI3IDlIMTVhOSA5IDAgMCAwIDAgMThoMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y3ZmFmOSIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KPHBhdGggZD0iTTE0IDE4aDEzIiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNC41Ii8+CjxwYXRoIGQ9Ik0yOCAxNHY4IiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNCIvPgo8L3N2Zz4K" alt="" width="32" height="32">Crawlmark</a>
-    <p class="tool-name">Release crawl check · Offline v0.5.1</p>
+    <p class="tool-name">Release crawl check · Offline v0.5.2</p>
     <nav aria-label="Main"><a href="#guide">How it works</a><a href="https://crawlmark.firebaseapp.com/" target="_blank" rel="noopener noreferrer">Dashboard <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a></nav>
   </header>
   <main>
@@ -564,9 +564,12 @@ footer strong{margin-right:auto}
       return raw;
     }
     engine.instant(raw + 'Z', label);
-    const utc = Date.parse(raw + 'Z');
+    // Date truncates to milliseconds. Resolve the zone on the whole second
+    // and restore the original fraction before comparing with the release.
+    const [whole, fraction=''] = raw.split('.');
+    const utc = Date.parse(whole + 'Z');
     if (!['local', 'utc'].includes(zone)) throw Error('Select a time zone.');
-    const date = new Date(zone === 'utc' ? utc : Date.parse(raw));
+    const date = new Date(zone === 'utc' ? utc : Date.parse(whole));
     if (zone === 'local') {
       const wall = value => value.getTime() - value.getTimezoneOffset() * 60000;
       const offsets = [-1, 0, 1].map(i => new Date(+date + i * 86400000).getTimezoneOffset());
@@ -575,8 +578,9 @@ footer strong{margin-right:auto}
         return +other !== +date && wall(other) === utc;
       })) throw Error('A clock change makes ' + label + ' unclear. Use UTC for that time.');
     }
-    if (+date > now) throw Error('Check ' + label + ' and its time zone. It is in the future.');
-    return date.toISOString();
+    const stamp = date.toISOString().replace('.000Z', '.' + fraction.padEnd(3,'0') + 'Z');
+    if (engine.instant(stamp,label) > BigInt(now) * 1000000n) throw Error('Check ' + label + ' and its time zone. It is in the future.');
+    return stamp;
   }
 
   function duration(ms) {
