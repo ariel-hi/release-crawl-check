@@ -18,9 +18,9 @@ For a quick timing check, open the latest CSV in a spreadsheet and copy **F2:G57
 
 ### Work offline
 
-[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.4.0/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.4.0).
+[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.4.1/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.4.1).
 
-Try the three-page example below, then select **Reset** to enter your own production time. Use **Preview team update** to review the text before sharing it. If automatic copying is unavailable for a local file, select and copy the text manually. The checker doesn't store your report when you close the tab.
+Try the three-page example below, then select **Check my release**. The example dates clear and the time zones you selected before the example return. Use **Preview team update** to review the text before sharing it. If automatic copying is unavailable for a local file, select and copy the text manually. The checker doesn't store your report when you close the tab.
 
 ### One Google crawl, two releases
 
@@ -45,7 +45,7 @@ A documentation release finished on September 2 at 14:00 UTC. All dates below ar
 | Guides | Sep 3, 09:00 | No | Google crawled after release. Check why the page was excluded. |
 | Reference | No date | Unknown | There is no recorded time to compare. |
 
-Choose **Paste rows** and **Try an example** in the [checker](https://crawlmark.firebaseapp.com/check.html) to see these three rows. To use your own release, choose **Reset** first. Paste the dates without headers or URLs. A tab separates the optional second column.
+Choose **Paste rows** and **Try an example** in the [checker](https://crawlmark.firebaseapp.com/check.html) to see these three rows. Choose **Check my release** to keep the paste box open. Check both time zones and enter your own release time. Paste the dates without headers or URLs. A tab separates the optional second column.
 
 ```text
 2024-09-02T11:30:00Z	Yes
