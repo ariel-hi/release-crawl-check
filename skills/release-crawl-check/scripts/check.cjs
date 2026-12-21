@@ -117,7 +117,11 @@ function summarize(release, raw, json) {
   rows.forEach((row,i) => {
     const label = 'Row ' + (i+1);
     const [stamp,flag] = json ? readStatus(row,label) : readLine(row,label);
-    const group = stamp === null ? 'missingTime' : instant(stamp,label) < cutoff ? 'beforeRelease' : 'sinceRelease';
+    const crawl = stamp === null ? null : instant(stamp,label);
+    if (crawl !== null && crawl < cutoff && cutoff-crawl < 60000000000n &&
+        /T\d\d:\d\d(?:Z|[+-]\d\d:\d\d)$/.test(stamp))
+      reject(label+' needs seconds to compare a visit in the release minute. Use the full saved lastCrawlTime or check the shortened time with Paste rows in the browser.');
+    const group = crawl === null ? 'missingTime' : crawl < cutoff ? 'beforeRelease' : 'sinceRelease';
     groups[group].total++;
     groups[group][flag]++;
     if (group==='missingTime') review.noCrawlDate.push(i+1);
