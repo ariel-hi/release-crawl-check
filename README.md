@@ -16,7 +16,7 @@ For a quick timing check, open the latest CSV in a spreadsheet and copy **F2:G57
 
 ### Work offline
 
-[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.3.1/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.3.1).
+[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.4.0/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.4.0).
 
 Try the three-page example below, then select **Reset** to enter your own production time. Use **Preview team update** to review the text before sharing it. If automatic copying is unavailable for a local file, select and copy the text manually. The checker doesn't store your report when you close the tab.
 
@@ -105,7 +105,7 @@ In this [three-product migration example](https://crawlmark.firebaseapp.com/page
 
 ## Help shape the next version
 
-We want to learn from developers, SEO consultants and agencies that ship frequently. [Tell us privately in Google Forms](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor) what happened after a release, even if you gave up. No sign-in is needed. Optionally leave a work email if you want a pilot invitation and one follow-up. Would a recurring, client-ready report for up to five sites be worth US$29 per month? There is no checkout or paid commitment.
+We want to learn from developers, SEO consultants and agencies that ship frequently. [Tell us privately in Google Forms](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor) what happened after a release, even if you gave up. No sign-in is needed. Optionally leave a work email if you want a pilot invitation and one follow-up. Would you pay US$29 per month for weekly client drafts covering up to five sites if you supplied the release times and saved inspections? There is no checkout or paid commitment.
 
 Prefer [a public GitHub discussion](https://github.com/ariel-hi/release-crawl-check/issues/new?template=trial.yml)? If you try another deployment, reply to the same issue.
 
