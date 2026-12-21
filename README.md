@@ -28,6 +28,8 @@ If an inspection stopped early, [check what you can still tell a client](#did-in
 
 For a quick timing check, open the latest CSV in a spreadsheet and copy **F2:G57**. In [Release Crawl Check](https://crawlmark.firebaseapp.com/check.html), set the release to November 1, 2026 at noon UTC. Choose **Paste rows** and paste both columns. Of the 56 pages, 51 have a crawl since release and five have no recorded date. The total of 49 indexed pages answers a separate question.
 
+Checking pages that went live at different times? [Match each page to its deployment](#which-deployment-counts-for-each-page).
+
 ### Run from a project folder
 
 The [Release Crawl Check skill](skills/release-crawl-check/SKILL.md) includes a small Node.js 22 script. It reads saved Google Search Console URL Inspection responses or a tab-separated file and prints counts and row numbers. It makes no network requests. No package install needed.
@@ -203,6 +205,27 @@ never
 Only the September 3 visit clearly followed the release. September 1 was earlier. September 2 stays separate until you have the exact time. The last row has no recorded date. A missing date alone cannot establish whether Google visited.
 
 A timestamp alone cannot establish which version Google saw, whether it indexed the change, or whether rankings improved.
+
+### Which deployment counts for each page?
+
+Suppose a tracker lists two indexed pages. Both have the same last crawl time, but the pages changed in different releases.
+
+| Fictional page | Update went live | Last crawl | What to do |
+| --- | --- | --- | --- |
+| Docs guide | 09:00 | 10:00 | Google visited after the edit. |
+| Product page | 14:00 | 10:00 | Wait for a newer visit. |
+
+**Try it in the [free checker](https://crawlmark.firebaseapp.com/check.html).** Use October 6, 2026 and UTC for both fields. Enter 09:00 for the release and 10:00 for the crawl. Run the check, then change only the release time to 14:00 and run it again. The same visit changes from after the release to before it.
+
+For your own tracker, pick two pages from different releases.
+
+1. Match each exact host and path to the change. A catalog page and a docs page can share a name and ship separately.
+2. Find the successful production deployment that included that change. Check a distinctive piece of the new page against the source. If the link to the release is uncertain, leave the cutoff unresolved.
+3. For the latest version, group pages by their last relevant deployment and run one check per group. To follow a specific launch, keep its original time. A visit alone can't prove which version Google received.
+
+On one of our sites, 86 pages appeared across 12 releases in a day. Matching each page to its latest change found one recorded visit since that change. Using the first deployment for all pages would have counted five. Using the last would have counted none.
+
+[Which took longer, finding the deployment or checking the crawl?](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor) Use the optional text box. Keep URLs and inspection files private.
 
 ### Which page still needed a recheck?
 
