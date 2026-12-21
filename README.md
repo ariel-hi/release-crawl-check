@@ -16,7 +16,7 @@ For a quick timing check, open the latest CSV in a spreadsheet and copy **F2:G57
 
 ### Work offline
 
-[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.2.0/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.2.0).
+[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.3.0/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.3.0).
 
 Try the three-page example below, then select **Reset** to enter your own production time. Use **Preview team update** to review the text before sharing it. If automatic copying is unavailable for a local file, select and copy the text manually. The checker doesn't store your report when you close the tab.
 
@@ -51,13 +51,26 @@ Choose **Paste rows** and **Try an example** in the [checker](https://crawlmark.
 -	Unknown
 ```
 
-Use a dash for a missing time. Dates with a Z or a numeric offset use their own time zone. For times like `2024-09-03 09:00:00` or `Sep 3, 2024, 9:00:00 AM`, select the matching zone above the rows. If your spreadsheet contains only a day, look up the time in the saved inspection or mark it missing. Guessing midnight can change the answer.
+For times like `2024-09-03 09:00:00` or `Sep 3, 2024, 9:00:00 AM`, select the source time zone above the rows. Times with a Z or a numeric offset use their own zone. Use a dash if the date or time zone is unknown.
+
+### When a spreadsheet shows dates without times
+
+Choose **Paste rows** and set **Last crawl** to the zone the spreadsheet uses. For a September 2 release at 14:00 UTC with dates in UTC, try these four rows.
+
+```text
+2024-09-01
+2024-09-02
+2024-09-03
+never
+```
+
+Only the September 3 visit clearly followed the release. September 1 was earlier. September 2 stays separate until you have the exact time. The last row has no recorded date. A missing date alone cannot establish whether Google visited.
 
 A timestamp alone cannot establish which version Google saw, whether it indexed the change, or whether rankings improved.
 
 ### From a bulk URL Inspection spreadsheet
 
-One missing crawl date can break a batch. If your export uses `No Data`, turn it into a dash and keep the row so page numbers still line up.
+Keep rows with missing dates so page numbers still line up. The checker accepts `No Data`, `never` and a dash in the date column. Retry any API errors separately.
 
 For the [sundios Excel export](https://github.com/sundios/Google-URL-Inspection-tool/blob/main/gsc_inspect.py#L283-L303), check the headers first. You need **C** `verdict`, **G** `lastCrawlTime`, **O** `_status_code` and **P** `_error`. Use the page verdict, never the mobile result.
 
