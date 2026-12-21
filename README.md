@@ -35,6 +35,10 @@ node skills/release-crawl-check/scripts/check.cjs 2026-10-06T12:00:00Z /path/to/
 
 The demo has three checks. Only row 2 has a visit since release. Row 1 is indexed but has an older visit. Row 3 has no crawl date.
 
+Use one result per changed page. When retrying a failed inspection, replace that entry in your local file. Appending the retry can hide a failure or count one page twice.
+
+For JSON, use a map keyed by the requested URL or an array with an `inspectionUrl` on each response. The checker stops on duplicate JSON keys, repeated inspection URLs and conflicts between a map key and its `inspectionUrl`. It leaves the addresses out of the error message. If you only have raw responses without addresses or anonymous spreadsheet rows, check for duplicates in the source list first.
+
 To reuse it with an agent, review and copy the whole [skill folder](skills/release-crawl-check) into your project's skills directory. Keep private files out of version control.
 
 | Tool | Copy the folder to | Invoke with |

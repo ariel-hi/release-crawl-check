@@ -22,15 +22,60 @@ function instant(stamp, label) {
   return ns;
 }
 
-function inspections(raw) {
+// JSON.parse keeps only the final value of a repeated key. After it validates
+// syntax, walk the original strings so a later retry cannot hide an API error.
+function parseSavedJSON(raw, fail=reject) {
   let data;
-  try { data = JSON.parse(raw); } catch { reject('Invalid JSON. Use saved URL Inspection responses.'); }
-  if (Array.isArray(data)) return data;
-  if (record(data) && ('inspectionResult' in data || 'error' in data)) return [data];
-  if (!record(data) || !Object.keys(data).every(key => /^https?:\/\/[^/\s]+/i.test(key))) {
-    reject('Expected a response, an array of responses or a URL-to-response map.');
+  try { data = JSON.parse(raw); } catch { return fail('Invalid JSON. Use UTF-8 JSON for saved inspections.'); }
+  const objects=[];
+  for (let i=0;i<raw.length;i++) {
+    if (raw[i]==='{') objects.push(new Set());
+    else if (raw[i]==='}') objects.pop();
+    else if (raw[i]==='"') {
+      const start=i;
+      while (++i<raw.length && raw[i]!=='"') {
+        if (raw[i]==='\\') i++;
+      }
+      let next=i+1;
+      while (/\s/.test(raw[next])) next++;
+      if (raw[next]!==':') continue;
+      const key=JSON.parse(raw.slice(start,i+1));
+      const seen=objects.at(-1);
+      if (seen.has(key)) return fail('Duplicate JSON key. Keep one result per URL and one value per field.');
+      seen.add(key);
+    }
   }
-  return Object.values(data);
+  return data;
+}
+
+function inspectionAddress(value, label) {
+  const url = typeof value === 'string' && /^https?:\/\/[^/]/i.test(value) &&
+    !/[\s\\#]/.test(value) && URL.parse(value);
+  if (!url || url.username || url.password) reject(label+' needs an HTTP or HTTPS inspection URL without credentials or fragments.');
+  return url.href;
+}
+
+function inspections(raw) {
+  const data=parseSavedJSON(raw);
+  const single=record(data) && ('inspectionResult' in data || 'error' in data);
+  if (!record(data) && !Array.isArray(data)) reject('Expected a response, an array of responses or a URL-to-response map.');
+  const keys=record(data) && !single ? Object.keys(data) : null;
+  const rows=keys ? Object.values(data) : single ? [data] : data;
+  if (rows.length>200) reject('Use 1 to 200 checks from one release.');
+  // Only an explicit inspected address identifies a page. Multiple pages may
+  // share a canonical URL or even an identical inspection result.
+  const seen=new Map();
+  rows.forEach((row,i)=>{
+    const label='Row '+(i+1);
+    const key=keys && inspectionAddress(keys[i],label);
+    const stated=row?.inspectionUrl==null ? null : inspectionAddress(row.inspectionUrl,label);
+    if (key && stated && key!==stated) reject(label+' has a different inspectionUrl from its URL key.');
+    const url=key||stated;
+    if (!url) return;
+    if (seen.has(url)) reject(label+' repeats the inspection URL from row '+seen.get(url)+'. Keep one result per URL.');
+    seen.set(url,i+1);
+  });
+  return rows;
 }
 
 function readStatus(row, label) {
@@ -95,4 +140,4 @@ if (require.main===module) {
     process.exitCode = 1;
   }
 }
-module.exports = {summarize};
+module.exports = {summarize,parseSavedJSON};
