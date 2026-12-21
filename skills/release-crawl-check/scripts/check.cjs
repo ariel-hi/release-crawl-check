@@ -62,6 +62,13 @@ function inspections(raw) {
   if (!single && record(data) && 'rowCount' in data && Array.isArray(data.data)) {
     reject('This JSON is a batch table. Use raw URL Inspection responses, or resolve any errors and save lastCrawlTime as a headerless .tsv with a dash for a missing date.');
   }
+  // A formatted last_crawled value can omit the seconds or the entire time.
+  // Identify these summaries before treating field names as URL map keys.
+  const shortened = row => record(row) && 'last_crawled' in row && !('inspectionResult' in row);
+  if (!single && (shortened(data) || (Array.isArray(data) && data.some(shortened)) ||
+      (record(data) && Array.isArray(data.results) && data.results.some(shortened)))) {
+    reject('This inspection summary can omit times. Resolve API errors first. For exact timing use the saved Google response with lastCrawlTime. For calendar dates only, use Paste rows in the browser checker with the source time zone.');
+  }
   const keys=record(data) && !single ? Object.keys(data) : null;
   const rows=keys ? Object.values(data) : single ? [data] : data;
   if (rows.length>200) reject('Use 1 to 200 checks from one release.');

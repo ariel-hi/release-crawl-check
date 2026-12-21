@@ -64,6 +64,25 @@ Run `node skills/release-crawl-check/scripts/check.cjs 2026-10-06T12:00:00Z visi
 
 </details>
 
+<details>
+<summary>Can I use an mcp-gsc inspection?</summary>
+
+For an exact check, use the saved Google response with [`lastCrawlTime`](https://developers.google.com/webmaster-tools/v1/urlInspection.index/UrlInspectionResult#IndexStatusInspectionResult). In [this version of mcp-gsc](https://github.com/AminForou/mcp-gsc/blob/c14acf58e8e6cf7b825995ede92f95533864e50c/gsc_server.py#L1283-L1356), the single-page view keeps only minutes. A visit at 12:04:29 and another at 12:04:31 both show 12:04. Only the second visit followed a 12:04:30 deployment. The display alone can’t tell you that.
+
+Have only a batch summary? Resolve any errors first. In the [browser checker](https://crawlmark.firebaseapp.com/check.html), choose **Paste rows**. Copy just the `last_crawled` dates in order, without URLs or JSON. Set **Last crawl** to the source time zone. Try these fictional UTC rows with a release at **2026-10-06 12:04:30 UTC**.
+
+```text
+2026-10-06
+2026-10-06
+Never
+2026-10-05
+2026-10-07
+```
+
+Only row 5 is clearly later. Rows 1 and 2 need exact times, row 3 has no date and row 4 is earlier. On your own release, keep that uncertainty in the team update. Never fill in midnight for a missing time.
+
+</details>
+
 To reuse it with an agent, review and copy the whole [skill folder](skills/release-crawl-check) into your project's skills directory. Keep private files out of version control.
 
 | Tool | Copy the folder to | Invoke with |
