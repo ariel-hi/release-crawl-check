@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9SdWJQbiFmSeCFrObvZW40uxbxWG3MutTNVOnHXtXrw=' 'sha256-88mY99/eUTvf20YALdiB97rSyfrv3rEEw9y3D++cZJg='; style-src 'sha256-Vwx8GWZ2CkvArhTJDuHGAQAp1Me4PaOdp1MAyB3hqnE='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9SdWJQbiFmSeCFrObvZW40uxbxWG3MutTNVOnHXtXrw=' 'sha256-mU8HRklkcPH/LCt/KBE5+sS3PqEJhoq6uD4j2WXgoFQ='; style-src 'sha256-Vwx8GWZ2CkvArhTJDuHGAQAp1Me4PaOdp1MAyB3hqnE='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Did Google recrawl your page? Free Release Crawl Check · Crawlmark</title>
   <meta name="description" content="Paste up to 200 Last crawl times from Google Search Console. Compare them with a release and copy a client update. Free, no uploads or sign-in.">
   <meta name="referrer" content="no-referrer">
@@ -163,7 +163,7 @@ footer strong{margin-right:auto}
   </header>
   <main>
     <div class="intro">
-      <p class="eyebrow">Release crawl check · Offline v0.2.0</p>
+      <p class="eyebrow">Release crawl check · Offline v0.3.0</p>
       <h1>Did Google crawl<br> your <em>update?</em></h1>
       <p>Compare your release time with Google Search Console’s last recorded crawl. A page can be indexed even if Google hasn’t revisited it since you shipped.</p>
     </div>
@@ -195,14 +195,15 @@ footer strong{margin-right:auto}
           <button type="button" id="add" class="text">+ Add another page</button>
         </div>
         <div id="batch" hidden>
-          <label for="pasted">Paste up to 200 crawl times</label>
-          <p class="tip" id="paste-help">One row per page. Use a dash for a missing date. Leave out URLs and headers.</p>
+          <label for="pasted">Paste up to 200 crawl dates or times</label>
+          <p class="tip" id="paste-help">One row per page. Leave out URLs and headers. Use a dash for a missing date.</p>
           <textarea id="pasted" aria-describedby="paste-help paste-zone" spellcheck="false" autocomplete="off" rows="4" placeholder="2024-09-02 11:30:00&#10;2024-09-03T09:00:00Z&#10;-"></textarea>
-          <p id="paste-zone" class="tip">Times with Z or an offset use that zone. Other rows use the zone selected above.</p>
+          <p id="paste-zone" class="tip">Choose the source time zone above. Times with Z or an offset use their own zone. A date like 2024-09-02 counts only if it falls before or after release day.</p>
           <details>
             <summary>Spreadsheet columns and date formats</summary>
             <p>Copy Last crawl alone or with the index status in the next column. Use Yes/No, True/False or Indexed/Not indexed. A tab separates the columns. Leave an unknown status blank or type Unknown.</p>
-            <p>Use <code>2024-09-02 11:30:00</code>, <code>2024-09-02T11:30:00Z</code> or <code>Sep 2, 2024, 11:30:00 AM</code>. Omitted seconds count as zero. For a missing date, use <code>-</code>.</p>
+            <p>Use <code>2024-09-02 11:30:00</code>, <code>2024-09-02T11:30:00Z</code> or <code>Sep 2, 2024, 11:30:00 AM</code>. Omitted seconds count as zero. A date without a time on release day stays uncertain. If you don’t know the source time zone, look up the full timestamp or use a dash.</p>
+            <p>For a missing date, use <code>-</code>. We also treat <code>never</code> and <code>No Data</code> as missing. Retry failed inspections separately.</p>
           </details>
         </div>
         <p id="error" role="alert" hidden></p>
@@ -572,15 +573,30 @@ footer strong{margin-right:auto}
       const index = flags.get(status.toLowerCase());
       if (index === undefined) throw Error(label + ' needs Yes, No, True, False, Indexed, Not indexed, Unknown or a blank in the second column.');
       if (!stamp && cells.length===1) throw Error(label + ' is blank. Use a dash for a missing date.');
-      if (!stamp || stamp === '-') return { missing:true, date:'', index };
+      if (!stamp || /^(?:-|never|no data)$/i.test(stamp)) return { missing:true, date:'', index };
+      if (/^\d{4}-\d\d-\d\d$/.test(stamp)) return { day:stamp, index };
       const iso = /^(\d{4}-\d\d-\d\d)[ T](\d\d:\d\d(?::\d\d(?:\.\d{1,9})?)?(?:Z|[+-]\d\d:\d\d)?)$/.exec(stamp);
       if (iso) return {date:iso[1]+'T'+iso[2],index};
       const en = /^([a-z]{3}) (\d{1,2}), (\d{4}), (\d{1,2}):(\d\d)(?::(\d\d))? (am|pm)$/i.exec(stamp.replace(/\s+/g,' '));
       const month = en ? months.indexOf(en[1].toLowerCase()) + 1 : 0;
-      if (!month || +en[4]<1 || +en[4]>12) throw Error(label + ' needs a date and time like 2026-01-26 14:30:00. Leave out headers, URLs and other data.');
+      if (!month || +en[4]<1 || +en[4]>12) throw Error(label + ' needs a date like 2026-01-26 or a timestamp like 2026-01-26 14:30:00. Leave out headers, URLs and other data.');
       const hour = +en[4] % 12 + (en[7].toLowerCase()==='pm' ? 12 : 0);
       return {date:en[3]+'-'+pad(month)+'-'+pad(en[2])+'T'+pad(hour)+':'+en[5]+':'+(en[6]||'00'),index};
     });
+  }
+
+  // Compare calendar days in the source's zone. Never turn a partial observation
+  // into a midnight crawl or pass a fabricated time to the inspection engine.
+  function dayWindow(day, zone, releasedAt, now, page) {
+    if (!['local','utc'].includes(zone)) throw Error('Select a time zone.');
+    const calendar = d => zone === 'utc' ? d.toISOString().slice(0,10) :
+      String(d.getFullYear()).padStart(4,'0') + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+    const check = new Date(day+'T12:00:00'+(zone === 'utc' ? 'Z' : ''));
+    if (!/^\d{4}-\d\d-\d\d$/.test(day) || !Number.isFinite(+check) || calendar(check) !== day)
+      throw Error('Page ' + page + ' needs a valid date in YYYY-MM-DD format.');
+    if (day > calendar(new Date(now))) throw Error('The crawl date for page ' + page + ' is in the future. Check the time zone.');
+    const releaseDay = calendar(new Date(releasedAt));
+    return day < releaseDay ? 'older' : day > releaseDay ? 'recent' : 'sameDay';
   }
 
   function report({ release, releaseZone, crawlZone, pages }, now = Date.now()) {
@@ -589,35 +605,43 @@ footer strong{margin-right:auto}
     // Opaque placeholders keep the report model usable without collecting a URL.
     const results = engine.analyze({
       site: 'https://example.invalid', name: 'Manual check', checkedAt: new Date(now).toISOString(), releasedAt,
-      pages: pages.map(({ date, missing, index }, i) => {
+      pages: pages.map(({ date, day, missing, index }, i) => {
         if (!['yes', 'no', ''].includes(index)) throw Error('Select an index status.');
-        if (!missing && !date) throw Error('Page ' + (i+1) + ' needs a complete crawl time. Select No date if it is missing.');
+        if (!missing && !date && !day) throw Error('Page ' + (i+1) + ' needs a complete crawl time. Select No date if it is missing.');
+        if (day && (date || missing)) throw Error('Page ' + (i+1) + ' needs a single crawl date.');
         return {
           url: 'https://example.invalid/' + (i+1),
-          lastCrawlTime: missing ? null : toUTC(date, crawlZone, 'the crawl time for page ' + (i+1), now),
+          lastCrawlTime: missing || day ? null : toUTC(date, crawlZone, 'the crawl time for page ' + (i+1), now),
           indexed: index === '' ? null : index === 'yes',
         };
       })
     }).pages;
     const rows = results.map((page, i) => {
       const diff = page.lastCrawlTime ? Number(engine.instant(page.lastCrawlTime,'Last crawl') - engine.instant(releasedAt,'Release')) / 1e6 : null;
-      const when = diff === null ? 'missing' : diff < 0 ? 'older' : 'recent';
-      const label = diff === null ? 'No crawl date' : diff === 0 ? 'At the release time' :
+      const day = pages[i].day;
+      const when = day ? dayWindow(day, crawlZone, releasedAt, now, i+1) :
+        diff === null ? 'missing' : diff < 0 ? 'older' : 'recent';
+      const label = day ? {older:'Before the release day',recent:'After the release day',sameDay:'Release day · time unknown'}[when] :
+        diff === null ? 'No crawl date' : diff === 0 ? 'At the release time' :
         duration(diff) + (diff < 0 ? ' before release' : ' after release');
       const index = page.indexed === true ? 'Indexed' : page.indexed === false ? 'Not indexed' : 'Index status unknown';
       const next = when === 'missing' ? 'Check the saved inspection again for a date.' :
+        when === 'sameDay' ? 'Check the exact crawl time to tell which came first.' :
         when === 'older' ? 'Check later for a more recent crawl.' :
-        page.status === 'excluded' ? 'Review the exclusion reason in Page indexing.' :
-        page.status === 'indexed' ? 'Inspect the saved HTML to confirm the update.' : 'Check the index status separately.';
+        page.indexed === false ? 'Review the exclusion reason in Page indexing.' :
+        page.indexed === true ? 'Inspect the saved HTML to confirm the update.' : 'Check the index status separately.';
       return {page: i+1, when, label, index, next, indexed: page.indexed};
     });
     const total = rows.length;
     const recent = rows.filter(r => r.when === 'recent').length;
     const older = rows.filter(r => r.when === 'older').length;
-    const missing = total - recent - older;
-    const answer = total > 1 ? recent + ' of ' + total + ' crawled since release' :
+    const sameDay = rows.filter(r => r.when === 'sameDay').length;
+    const missing = total - recent - older - sameDay;
+    const answer = total > 1 ? recent + ' of ' + total + (sameDay ? ' confirmed crawled since release' : ' crawled since release') :
       recent ? 'Crawled since release' : older ? 'No newer crawl recorded' : 'Crawl timing unknown';
-    const sub = total > 1 ? older + (older===1 ? ' with an older crawl' : ' with older crawls') + ' · ' + missing + ' without a date' :
+    const sub = total > 1 ? older + (older===1 ? ' with an older crawl' : ' with older crawls') +
+      (sameDay ? ' · ' + sameDay + ' on release day without a time' : '') + ' · ' + missing + ' without a date' :
+      sameDay ? 'The visit was on release day. We need the exact time to count it.' :
       recent ? 'The recorded crawl meets the release cutoff. The page version is still unconfirmed.' :
       older ? 'The latest saved crawl predates your update.' : 'A missing date tells us nothing about when Google visited.';
     // A release can have the same totals with completely different pages indexed.
@@ -631,6 +655,7 @@ footer strong{margin-right:auto}
     const windows = [
       ['recent','Crawled at or after release'],
       ['older','Only an older crawl'],
+      ['sameDay','Release day, time unknown'],
       ['missing','No crawl date']
     ].flatMap(([when,title]) => {
       const group = rows.filter(r => r.when === when);
@@ -640,18 +665,20 @@ footer strong{margin-right:auto}
     const actions = [];
     if (rows.some(r => r.when === 'recent' && r.indexed === false)) actions.push('Review the exclusion reasons for pages crawled since release.');
     if (rows.some(r => r.when === 'recent' && r.indexed === null)) actions.push('Check the missing index status in Search Console.');
+    if (sameDay) actions.push('Check exact times for release-day visits before counting them as post-release.');
     if (older || missing) actions.push('Recheck pages with older or missing crawl dates later.');
     if (!actions.length) actions.push('Check the saved HTML for the update if available.');
     const summary = [
       'Release check · ' + releasedAt.replace('T',' ').replace('.000Z',' UTC'),
-      ...(total > 1 ? ['Of ' + total + ' pages checked, ' + recent + (recent === 1 ? ' has' : ' have') + ' a recorded crawl since release.'] : []),
+      ...(total > 1 ? ['Of ' + total + ' pages checked, ' + recent + (recent === 1 ? ' has' : ' have') +
+        (sameDay ? ' a confirmed crawl since release.' : ' a recorded crawl since release.')] : []),
       ...windows,
       ...(windows.length > 1 ? ['All pages — ' + breakdown(rows) + '.'] : []),
       '',
       ...actions,
       'Timing alone cannot confirm the page version Google saw.'
     ].join('\n');
-    return { rows, recent, older, missing, answer, sub, summary };
+    return { rows, recent, older, sameDay, missing, answer, sub, summary };
   }
   if (typeof module === 'object') {
     module.exports = { toUTC, report, pasteRows };
