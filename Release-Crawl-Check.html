@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9SdWJQbiFmSeCFrObvZW40uxbxWG3MutTNVOnHXtXrw=' 'sha256-PDyy1fAzi6Ya/SWvDe1BWoooAmoYk7FIlWLjxDEjTLg='; style-src 'sha256-Vwx8GWZ2CkvArhTJDuHGAQAp1Me4PaOdp1MAyB3hqnE='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Did Google recrawl your page? Free Release Crawl Check · Crawlmark</title>
+  <meta name="description" content="Paste up to 50 Last crawl times from Google Search Console. Compare them with a release and copy a client update. Free, no uploads or sign-in.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <meta property="og:title" content="Did Google crawl your update?">
+  <meta property="og:description" content="Compare a release with saved Google crawl times and copy a summary for your team. Free and private.">
+  <meta property="og:url" content="https://crawlmark.firebaseapp.com/check.html">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+CjxyZWN0IHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjciIGZpbGw9IiMxODI4MjciLz4KPHBhdGggZD0iTTI3IDlIMTVhOSA5IDAgMCAwIDAgMThoMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y3ZmFmOSIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KPHBhdGggZD0iTTE0IDE4aDEzIiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNC41Ii8+CjxwYXRoIGQ9Ik0yOCAxNHY4IiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNCIvPgo8L3N2Zz4K">
+  <style>:root{--ink:#162c29;--teal:#096953;--muted:#526662;--line:#d8e1db;--mint:#78e6bd;--sand:#f8f8f3;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+header,main,footer{width:min(1090px,91%);margin:auto}
+header,footer,nav,.brand,.top,.crawl-header,.actions,.row-tools,.privacy,.row-tools label{display:flex;align-items:center;gap:1rem}
+header,footer,.top,.crawl-header,.row-tools{justify-content:space-between}
+header{min-height:76px;border-bottom:1px solid var(--line)}
+nav{gap:26px}
+.brand{font-size:22px;font-weight:700;letter-spacing:-.05em;color:var(--ink);gap:9px}
+a,button{color:var(--teal);text-underline-offset:4px}
+nav a,footer a,.brand,.primary{text-decoration:none}
+nav a,footer a,.text,.top,.primary{font-size:14px;font-weight:600}
+a:hover,.text:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #b86c10;outline-offset:4px}
+button,input,select,textarea{font:inherit;color:inherit;min-width:0}
+button,select{cursor:pointer}
+button{border:0;background:none;padding:0;min-height:38px}
+button:disabled{opacity:.6;cursor:default}
+.text{color:var(--teal)}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2{line-height:1.09;font-weight:640;letter-spacing:-.044em;text-wrap:balance}
+h1{font-size:clamp(45px,5.05vw,70px)}
+em{font-family:Georgia,serif;font-weight:400;color:var(--teal)}
+h2{font-size:clamp(24px,2.4vw,30px)}
+h3,label,legend{font-weight:600;font-size:15px}
+p{color:var(--muted)}
+.intro{margin:54px 0 38px;display:grid;grid-template-columns:1.25fr 1fr;align-items:end;gap:13px 5%}
+.intro p:last-child{max-width:430px;font-size:18px;line-height:1.58;padding-bottom:4px}
+.eyebrow,legend{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:720}
+.eyebrow{color:var(--teal);grid-column:1/-1}
+.desk{display:grid;grid-template-columns:1.18fr 1fr;background:white;border:1px solid var(--line);box-shadow:0 12px 30px #18362208;border-radius:18px;padding:8px;align-items:start}
+form,aside{min-width:0;padding:clamp(20px,3vw,42px)}
+form{padding-right:clamp(32px,4vw,54px)}
+.top{margin-bottom:22px;gap:4px 12px;flex-wrap:wrap}
+.top h2{font-size:23px}
+.release{border-bottom:1px solid var(--line);padding-bottom:22px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 144px;gap:10px;margin-top:7px}
+input:not([type=checkbox]),select,textarea{border:1px solid #b9c8c1;background:white;border-radius:7px;min-height:44px;width:100%;font-size:14px;padding:0 9px}
+input:disabled{opacity:.6;background:#eef3ef}
+input[type=checkbox]{margin:0;accent-color:var(--teal);width:16px;height:16px}
+.crawl-header{margin:16px 0 2px}
+.crawl-header select{width:144px;border-color:transparent;color:var(--teal);min-height:33px;background:#eff6f1}
+.tip,.row-tools label,.remove{font-size:13px;font-weight:400}
+.entry-mode{display:flex;margin:15px 0;background:#f0f4f1;border-radius:9px;padding:4px}
+.entry-mode button{flex:1;border-radius:6px;font-size:14px;font-weight:600;color:var(--muted)}
+.entry-mode button[aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 1px 4px #18362225}
+#batch p{margin-top:5px}
+#batch textarea{margin:9px 0;padding:10px;font:14px/1.55 ui-monospace,monospace;tab-size:3;resize:vertical}
+#batch details{font-size:14px;margin-top:10px;overflow-wrap:anywhere}
+#batch summary{cursor:pointer;color:var(--teal);font-weight:600}
+#rows.long{max-height:19rem;overflow-y:auto;scrollbar-color:var(--mint) #29443f;padding-right:8px}
+fieldset{border:0;margin:15px 0 0;padding:0;min-width:0}
+fieldset+fieldset{border-top:1px solid var(--line)}
+legend{color:var(--muted);padding:0 8px 0 0}
+.row-tools label{gap:7px;cursor:pointer;min-height:36px}
+.remove{color:#99402b}
+.actions{gap:24px;margin-top:16px}
+.primary,#copy{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:8px;background:var(--teal);color:white;font-weight:600;font-size:15px;gap:18px}
+.primary:hover{background:#064c3d;text-decoration:none}
+.privacy{margin-top:14px;gap:6px}
+#error{font-size:14px;color:#9a3823;margin-top:8px}
+aside{background:var(--ink);border-radius:12px;color:white;align-self:stretch;display:flex;align-items:center}
+aside>div{width:100%}
+aside h2{font-size:clamp(30px,3vw,39px);margin:15px 0 12px}
+aside p{color:#d0ddd9}
+aside a,aside .eyebrow{color:var(--mint)}
+aside h3{font-size:20px;margin-bottom:9px}
+aside a{display:inline-block;font-size:14px;margin-top:22px}
+aside .guide-link{display:block;margin-top:13px}
+.timeline{display:flex;position:relative;justify-content:space-around;margin:34px 0;padding:12px 0;font-variant-numeric:tabular-nums}
+.timeline:before{content:"";position:absolute;top:50%;height:2px;width:100%;background:#638379}
+.point{display:flex;flex-direction:column;align-items:center;gap:29px;font-size:14px}
+.point span{color:#d0ddd9}
+.point:before{position:absolute;top:calc(50% - 5px);width:12px;height:12px;border-radius:50%;background:#ffcb83;box-shadow:0 0 0 6px var(--ink);content:""}
+.point:last-child:before{background:var(--mint)}
+ul{list-style:none;padding:0;margin:18px 0}
+li{line-height:1.5}
+ul li{position:relative;font-size:15px;border-top:1px solid #ffffff31;padding:14px 0 14px 20px}
+ul li:before{content:"";background:#c7d1d5;position:absolute;left:0;top:21px;width:9px;height:9px;border-radius:50%}
+ul li.recent:before{background:var(--mint)}
+ul li.older:before{background:#ffcb83}
+ul p{font-size:14px;margin-top:5px}
+#copy{background:var(--mint);color:var(--ink)}
+#copy:hover{background:white}
+#preview{margin:0 0 17px}
+#preview summary{cursor:pointer;color:var(--mint);font-weight:600;font-size:14px}
+#preview textarea{margin-top:10px;padding:12px;font-size:15px;line-height:1.5;resize:vertical}
+textarea{display:block;min-height:156px;padding:8px;color:var(--ink)}
+#output .tip,#copy-status:not(:empty){margin-top:10px}
+#guide{padding:72px 0 52px}
+#guide h2{margin:12px 0 28px}
+#guide h3{font-size:17px;margin:0 0 7px}
+#guide p:last-child{font-size:15px}
+ol,.pilot{display:grid;gap:clamp(18px,3.5vw,50px)}
+ol{grid-template-columns:repeat(3,1fr);padding:0;margin-bottom:30px;list-style:none;counter-reset:step}
+ol li:before{display:block;counter-increment:step;content:"0" counter(step);font:italic 22px Georgia,serif;color:var(--teal);border-top:1px solid var(--line);padding:13px 0}
+.pilot{background:#e5f1e9;border-radius:16px;padding:32px 40px;grid-template-columns:1.7fr 1fr;align-items:center}
+.pilot p{margin-top:10px}
+.pilot .tip{max-width:32ch}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0 42px;flex-wrap:wrap}
+footer strong{margin-right:auto}
+@media(max-width:980px){
+  .desk{grid-template-columns:1.3fr 1fr}
+  .pair{grid-template-columns:1fr}
+  form,aside{padding:23px}
+  .intro p:last-child{font-size:16px}
+  .pilot{padding:26px}
+}
+@media(max-width:760px){
+  header{min-height:63px}
+  .brand{font-size:20px;gap:6px}
+  nav a:first-child{display:none}
+  nav a{font-size:13px}
+  .intro,.desk,.pilot,ol{grid-template-columns:1fr}
+  .intro{margin:34px 0 24px}
+  .intro p:last-child{max-width:none}
+  .desk{padding:5px}
+  form,aside{padding:20px}
+  .top{margin-bottom:15px}
+  aside{scroll-margin-top:18px}
+  .pair{grid-template-columns:minmax(0,1fr) 144px}
+  #guide{padding:48px 0 38px}
+  .timeline{margin:19px 0}
+}
+@media(max-width:520px){
+  .pair{grid-template-columns:1fr;gap:7px}
+  input:not([type=checkbox]),select{font-size:16px;padding:0 5px;max-width:100%}
+  .brand img{width:26px;height:26px}
+  form,aside,.pilot{padding:17px 13px}
+  .actions{gap:13px}
+  .primary{padding:12px;gap:8px}
+  .intro{margin-top:26px}
+  .top h2{font-size:20px}
+  .top .text{min-height:32px}
+  .privacy svg{flex:none}
+  .crawl-header select{font-size:15px}
+  footer{display:grid}
+}
+</style>
+
+
+</head>
+<body id="top">
+  <header>
+    <a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+CjxyZWN0IHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjciIGZpbGw9IiMxODI4MjciLz4KPHBhdGggZD0iTTI3IDlIMTVhOSA5IDAgMCAwIDAgMThoMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y3ZmFmOSIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KPHBhdGggZD0iTTE0IDE4aDEzIiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNC41Ii8+CjxwYXRoIGQ9Ik0yOCAxNHY4IiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNCIvPgo8L3N2Zz4K" alt="" width="32" height="32">Crawlmark</a>
+    <nav aria-label="Main"><a href="#guide">How it works</a><a href="https://crawlmark.firebaseapp.com/" target="_blank" rel="noopener noreferrer">Full dashboard <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <div class="intro">
+      <p class="eyebrow">Release crawl check · Offline v0.1.0</p>
+      <h1>Did Google crawl<br> your <em>update?</em></h1>
+      <p>Compare your release time with Google Search Console’s last recorded crawl. A page can be indexed even if Google hasn’t revisited it since you shipped.</p>
+    </div>
+    <noscript>Enable JavaScript for the calculator, or use the comparison instructions below.</noscript>
+    <section class="desk" aria-label="Release crawl calculator">
+      <form autocomplete="off" id="check" novalidate>
+        <div class="top">
+          <h2>Check your release</h2>
+          <button type="button" id="example" class="text">Try an example</button>
+        </div>
+        <div class="release">
+          <label for="release">Live in production</label>
+          <div class="pair">
+            <input id="release" type="datetime-local" step="1" required>
+            <select id="release-zone" aria-label="Release time zone"><option value="local">Local time</option><option value="utc">UTC</option></select>
+          </div>
+        </div>
+        <div class="crawl-header">
+          <h3>Last crawl</h3>
+          <select id="crawl-zone" aria-label="Last crawl time zone"><option value="local">Local time</option><option value="utc">UTC</option></select>
+        </div>
+        <p class="tip" id="zone-note"></p>
+        <div class="entry-mode" role="group" aria-label="How to enter crawl times">
+          <button type="button" id="type-dates" aria-pressed="true" aria-controls="single">One at a time</button>
+          <button type="button" id="paste-dates" aria-pressed="false" aria-controls="batch">Paste rows</button>
+        </div>
+        <div id="single">
+          <div id="pages"></div>
+          <button type="button" id="add" class="text">+ Add another page</button>
+        </div>
+        <div id="batch" hidden>
+          <label for="pasted">Paste up to 50 crawl times</label>
+          <p class="tip" id="paste-help">One row per page. Use a dash for a missing date. Leave out URLs and headers.</p>
+          <textarea id="pasted" aria-describedby="paste-help paste-zone" spellcheck="false" autocomplete="off" rows="4" placeholder="2024-09-02 11:30:00&#10;2024-09-03T09:00:00Z&#10;-"></textarea>
+          <p id="paste-zone" class="tip">Times with Z or an offset use that zone. Other rows use the zone selected above.</p>
+          <details>
+            <summary>Spreadsheet columns and date formats</summary>
+            <p>Copy just Last crawl, or include an adjacent column with Indexed, Not indexed, Yes, No or Unknown. A tab separates the two columns. A blank status stays unknown.</p>
+            <p>Use <code>2024-09-02 11:30:00</code>, <code>2024-09-02T11:30:00Z</code> or <code>Sep 2, 2024, 11:30:00 AM</code>. Omitted seconds count as zero. For a missing date, use <code>-</code>.</p>
+          </details>
+        </div>
+        <p id="error" role="alert" hidden></p>
+        <div class="actions">
+          <button type="submit" class="primary">Check crawl times <span aria-hidden="true">→</span></button>
+          <button type="button" class="text" id="clear">Reset</button>
+        </div>
+        <p class="tip privacy"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 7h10v7H3zM5 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>Works offline. Entries stay in this tab. External links need internet.</p>
+      </form>
+      <aside id="result" tabindex="-1" aria-label="Crawl report">
+        <div id="empty">
+          <p class="eyebrow">Reading a report</p>
+          <h2>Two dates tell the story.</h2>
+          <div class="timeline" aria-hidden="true">
+            <div class="point"><b>Last crawl</b><span>11:30</span></div>
+            <div class="point"><b>Release</b><span>14:00</span></div>
+          </div>
+          <h3>Indexed, but still waiting</h3>
+          <p>In this example the crawl was 2 hours and 30 minutes before the release. Check again later for a more recent crawl.</p>
+          <a href="https://crawlmark.firebaseapp.com/indexed-before-update.html" target="_blank" rel="noopener noreferrer">See a real launch and its next update ↗</a>
+          <a class="guide-link" href="#guide">Where to find Last crawl ↓</a>
+        </div>
+        <div id="output" hidden>
+          <p class="eyebrow" id="mode"></p>
+          <h2 id="answer"></h2>
+          <p id="sub"></p>
+          <ul id="rows"></ul>
+          <details id="preview">
+            <summary>Preview team update</summary>
+            <textarea id="manual" rows="12" aria-label="Team update to copy" readonly></textarea>
+          </details>
+          <button type="button" id="copy">Copy team update</button>
+          <p id="copy-status" role="status"></p>
+          <p class="tip">Includes the release time, counts and next steps. Individual crawl times stay private.</p>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">How did it go? Give private feedback ↗</a>
+        </div>
+      </aside>
+    </section>
+    <section id="guide">
+      <p class="eyebrow">Google Search Console</p>
+      <h2>Where to find Last crawl</h2>
+      <ol>
+        <li><h3>Inspect the changed URL</h3><p>Open <a href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer">Search Console</a> for your property. Paste the full page address into the inspection bar.</p></li>
+        <li><h3>Read the saved result</h3><p>Expand <strong>Page indexing</strong> and look under <strong>Crawl</strong>. Use the saved Last crawl date. A live test checks the page now.</p></li>
+        <li><h3>Compare the times</h3><p>Use the time your release finished. A crawl at or after that time counts as recent. If the date is missing, select <strong>No date</strong>.</p></li>
+      </ol>
+      <p>Matching times can’t prove which version Google saw. Check the saved HTML when available. <a href="https://support.google.com/webmasters/answer/9012289?hl=en" target="_blank" rel="noopener noreferrer">Google’s URL Inspection guide ↗</a></p>
+    </section>
+    <section class="pilot">
+      <div><h2>Do you report to clients?</h2>
+        <p>Try the <a href="https://crawlmark.firebaseapp.com/indexed-before-update.html#pilot" target="_blank" rel="noopener noreferrer">free two-release pilot</a> and tell us what you’d send to a client. Would recurring reports for up to five sites be worth <strong>US$29/month</strong>? We’re researching this idea. There’s no charge.</p></div>
+      <div><a class="primary" href="https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Give private feedback ↗</a>
+        <p class="tip">Google Forms · No sign-in needed. Leave a work email only if you want a pilot invitation.</p>
+        <p class="tip">Prefer a public reply? <a href="https://github.com/ariel-hi/release-crawl-check/issues/new?template=trial.yml" target="_blank" rel="noopener noreferrer">Discuss on GitHub ↗</a></p></div>
+    </section>
+  </main>
+  <footer><strong>Crawlmark</strong><a href="https://github.com/ariel-hi/release-crawl-check" target="_blank" rel="noopener noreferrer">Release checklist</a><a href="https://crawlmark.firebaseapp.com/" target="_blank" rel="noopener noreferrer">Explore sample dashboard ↗</a></footer>
+  <template id="page">
+    <fieldset>
+      <legend></legend>
+      <div class="pair">
+        <input class="date" type="datetime-local" step="1" aria-label="Last crawl" required>
+        <select class="index" aria-label="Index status"><option value="">Index unknown</option><option value="yes">Indexed</option><option value="no">Not indexed</option></select>
+      </div>
+      <div class="row-tools">
+        <label><input type="checkbox" class="missing"> No date</label>
+        <button type="button" class="text remove">Remove</button>
+      </div>
+    </fieldset>
+  </template>
+<script>(function (root) {
+  'use strict';
+
+  const releaseFields = ['site', 'name', 'releasedAt', 'checkedAt', 'note'];
+  const pageFields = ['url', 'lastCrawlTime', 'indexed', 'reason', 'fetch', 'indexing', 'robots', 'canonical'];
+  const columns = [...releaseFields, ...pageFields, 'status', 'detail'];
+
+  function fail(message) {
+    throw new Error(message);
+  }
+
+  function record(value, field) {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) {
+      fail(`${field} must be an object.`);
+    }
+  }
+
+  function string(value, field, fallback) {
+    if (value == null && fallback !== undefined) return fallback;
+    if (typeof value !== 'string') fail(`${field} must be text.`);
+    if (/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F]/.test(value)) {
+      fail(`${field} contains a control character.`);
+    }
+    if (value.trim()) return value;
+    if (fallback !== undefined) return fallback;
+    fail(`${field} is required.`);
+  }
+
+  function address(value, field) {
+    const raw = string(value, field);
+    let url;
+    try {
+      url = new URL(raw);
+    } catch {
+      fail(`${field} must be an absolute HTTP or HTTPS URL.`);
+    }
+    if (!/^https?:\/\/[^/?#]/i.test(raw) || /[\s\\]/.test(raw) ||
+        !['http:', 'https:'].includes(url.protocol) || !url.hostname) {
+      fail(`${field} must be an absolute HTTP or HTTPS URL without spaces.`);
+    }
+    if (url.username || url.password || raw.includes('#')) {
+      fail(`${field} must omit credentials and fragments.`);
+    }
+    return url;
+  }
+
+  // Parse the calendar separately so invalid dates cannot roll into the next month.
+  // Keep sub-millisecond precision for URL Inspection and deployment timestamps.
+  function instant(value, field) {
+    const raw = string(value, field);
+    const parts = /^(\d{4}-\d\d-\d\d)T(\d\d):(\d\d)(?::(\d\d)(?:\.(\d{1,9}))?)?(Z|[+-](\d\d):(\d\d))$/.exec(raw);
+    const invalid = () => fail(`${field} needs a valid ISO timestamp with a time zone, such as 2026-12-05T21:22:27Z.`);
+    if (!parts) invalid();
+    const [, day, hour, minute, second = '00', fraction = '', zone, zh = '0', zm = '0'] = parts;
+    const utc = Date.parse(`${day}T${hour}:${minute}:${second}Z`);
+    if (!Number.isFinite(utc) || new Date(utc).toISOString().slice(0, 10) !== day ||
+        +hour > 23 || +minute > 59 || +second > 59 || +zm > 59 || +zh > 14 || (+zh === 14 && +zm !== 0)) invalid();
+    const offset = (+zh * 60 + +zm) * (zone.startsWith('-') ? -1 : 1);
+    return BigInt(utc - offset * 60000) * 1000000n + BigInt(fraction.padEnd(9, '0'));
+  }
+
+  // An unknown state or an absent field is never itself proof of a failure.
+  const fetchFailures = new Map([
+    ['BLOCKED_ROBOTS_TXT', 'robots.txt blocked the fetch'],
+    ['BLOCKED_BY_ROBOTS_TXT', 'robots.txt blocked the fetch'],
+    ['NOT_FOUND', 'the URL returned a 404'],
+    ['SOFT_404', 'Google reported a soft 404'],
+    ['SERVER_ERROR', 'the server returned an error'],
+    ['ACCESS_DENIED', 'the server denied access'],
+    ['ACCESS_FORBIDDEN', 'the server forbade access'],
+    ['BLOCKED_DUE_TO_ACCESS_FORBIDDEN', 'the server forbade access'],
+    ['BLOCKED_DUE_TO_OTHER_4XX', 'the server returned a 4xx error'],
+    ['BLOCKED_4XX', 'the server returned a 4xx error'],
+    ['INTERNAL_CRAWL_ERROR', 'Google reported an internal crawl error'],
+    ['INVALID_URL', 'Google reported an invalid URL'],
+    ['REDIRECT_ERROR', 'a redirect failed'],
+    ['FAILED', 'the fetch failed'],
+    ['ERROR', 'Google reported a fetch error'],
+  ]);
+
+  function blocker(page) {
+    const fetch = page.fetch?.trim().toUpperCase();
+    const robots = page.robots?.trim().toUpperCase();
+    const indexing = page.indexing?.trim().toUpperCase();
+    if (fetchFailures.has(fetch)) return fetchFailures.get(fetch);
+    if (robots === 'DISALLOWED' || indexing === 'BLOCKED_BY_ROBOTS_TXT') return 'robots.txt blocked crawling';
+    if (indexing === 'BLOCKED_BY_META_TAG') return 'a meta tag blocked indexing';
+    if (indexing === 'BLOCKED_BY_HTTP_HEADER') return 'an HTTP header blocked indexing';
+    return null;
+  }
+
+  function classify(page, crawl, release) {
+    if (crawl == null) return { status: 'unknown', detail: 'No last crawl time was recorded.' };
+    const issue = blocker(page);
+    if (crawl < release) {
+      return { status: 'pending', detail: issue
+        ? `Before release, ${issue}. No newer crawl is recorded.`
+        : 'The last recorded crawl predates this release.' };
+    }
+    if (issue) return { status: 'failed', detail: `At the latest crawl, ${issue}.` };
+    if (page.indexed === true) return { status: 'indexed', detail: 'Google recorded a crawl since release and reports this URL indexed.' };
+    if (page.indexed === false) return { status: 'excluded', detail: 'Google recorded a crawl since release and reports this URL outside the index.' };
+    return { status: 'unknown', detail: 'Crawled since release. Index status is missing.' };
+  }
+
+  function normalize(input, withStatus) {
+    record(input, 'Release');
+    const site = address(input.site, 'site');
+    const name = string(input.name, 'name');
+    const released = instant(input.releasedAt, 'releasedAt');
+    const checked = instant(input.checkedAt, 'checkedAt');
+    if (checked < released) fail('checkedAt must be at or after releasedAt.');
+    const note = string(input.note, 'note', '');
+    if (!Array.isArray(input.pages) || !input.pages.length) fail('Provide at least one URL in pages.');
+    const seen = new Set();
+    const pages = Array.from(input.pages, (source, index) => {
+      const label = `Page ${index + 1}`;
+      record(source, label);
+      const url = address(source.url, `${label} url`);
+      if (url.origin !== site.origin) fail(`${label} url must have the same origin as site.`);
+      if (seen.has(url.href)) fail(`${label} duplicates an earlier URL.`);
+      seen.add(url.href);
+
+      const lastCrawlTime = string(source.lastCrawlTime, `${label} lastCrawlTime`, null);
+      const crawl = lastCrawlTime == null ? null : instant(lastCrawlTime, `${label} lastCrawlTime`);
+      if (crawl != null && crawl > checked) fail(`${label} lastCrawlTime is later than checkedAt.`);
+      const indexed = source.indexed ?? null;
+      if (indexed !== null && typeof indexed !== 'boolean') fail(`${label} indexed must be true, false or null.`);
+      const page = { url: source.url, lastCrawlTime, indexed };
+      for (const key of ['reason', 'fetch', 'indexing', 'robots', 'canonical']) {
+        page[key] = string(source[key], `${label} ${key}`, key === 'reason' ? '' : null);
+      }
+      if (page.canonical) address(page.canonical, `${label} canonical`);
+      return withStatus ? { ...page, ...classify(page, crawl, released) } : page;
+    });
+    return { site: input.site, name, releasedAt: input.releasedAt, checkedAt: input.checkedAt, note, pages };
+  }
+
+  function analyze(input) {
+    return normalize(input, true);
+  }
+
+  // RFC 4180 quoting, including escaped quotes and line breaks inside one cell.
+  function csvRows(text) {
+    const rows = [];
+    let row = [], cell = '', state = 'plain';
+    for (let i = 0; i <= text.length; i++) {
+      const ch = text[i];
+      if (state === 'quoted') {
+        if (ch === undefined) fail(`Unclosed quote in CSV record ${rows.length + 1}.`);
+        if (ch !== '"') cell += ch;
+        else if (text[i + 1] === '"') { cell += '"'; i++; }
+        else state = 'closed';
+      } else if (ch === ',' || ch === '\n' || ch === '\r' || ch === undefined) {
+        row.push(cell);
+        cell = '';
+        state = 'plain';
+        if (ch !== ',') {
+          if (row.length > 1 || row[0].trim()) rows.push(row);
+          row = [];
+          if (ch === '\r' && text[i + 1] === '\n') i++;
+        }
+      } else if (state === 'closed' || (ch === '"' && cell)) {
+        fail(`Unexpected text or quote in CSV record ${rows.length + 1}.`);
+      } else if (ch === '"') {
+        state = 'quoted';
+      } else {
+        cell += ch;
+      }
+    }
+    return rows;
+  }
+
+  function parseCSV(text) {
+    const [first, ...rows] = csvRows(text);
+    if (!first || !rows.length) fail('CSV needs a header and at least one page.');
+    const header = first.map(key => key.trim());
+    if (new Set(header).size !== header.length) fail('CSV has duplicate column names.');
+    for (const key of ['site', 'name', 'releasedAt', 'checkedAt', 'url']) {
+      if (!header.includes(key)) fail(`CSV needs a ${key} column.`);
+    }
+    const badColumn = header.findIndex(key => !columns.includes(key));
+    if (badColumn >= 0) fail(`Unknown CSV column ${badColumn + 1}. Check the header in example.csv.`);
+    const input = { pages: [] };
+    for (const [i, cells] of rows.entries()) {
+      const label = `CSV record ${i + 2}`;
+      if (cells.length !== header.length) fail(`${label} needs ${header.length} fields, found ${cells.length}.`);
+      const data = Object.fromEntries(header.map((key, j) => [key, cells[j]]));
+      for (const key of releaseFields) {
+        if (i && input[key] !== data[key]) fail(`${label} has a different ${key}. Use one release per file.`);
+        input[key] = data[key];
+      }
+      const flag = data.indexed?.trim().toLowerCase();
+      if (flag && flag !== 'true' && flag !== 'false') fail(`${label} indexed must be true, false or blank.`);
+      data.indexed = flag ? flag === 'true' : null;
+      input.pages.push(data);
+    }
+    return input;
+  }
+
+  function parse(text) {
+    if (typeof text !== 'string' || !text.trim()) fail('Provide JSON or CSV text for one release.');
+    text = text.replace(/^\uFEFF/, '');
+    let input;
+    if (/^\s*[\[{]/.test(text)) {
+      try { input = JSON.parse(text); }
+      catch { fail('Invalid JSON. Check the quotes, commas and brackets.'); }
+    } else {
+      input = parseCSV(text);
+    }
+    return normalize(input, false);
+  }
+
+  function csvCell(value) {
+    let text = String(value ?? '');
+    // Quoting alone does not stop spreadsheet applications evaluating formulas.
+    if (/^[\s\p{Cf}]*[=+\-@＝＋－＠]/u.test(text) || /^[ \p{Cf}]*[\t\r\n]/u.test(text)) {
+      text = "'" + text;
+    }
+    return /[",;\t\r\n]|^\s|\s$/.test(text) ? '"' + text.replaceAll('"', '""') + '"' : text;
+  }
+
+  function toCSV(report) {
+    const result = analyze(report);
+    const rows = [columns.join(',')];
+    for (const page of result.pages) {
+      const cells = [...releaseFields.map(key => result[key]), ...pageFields.map(key => page[key]), page.status, page.detail];
+      rows.push(cells.map(csvCell).join(','));
+    }
+    return rows.join('\r\n') + '\r\n';
+  }
+
+  const api = Object.freeze({ analyze, parse, toCSV, instant });
+  root.ReleaseIndex = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(globalThis);
+</script>
+<script>(function () {
+  'use strict';
+  const engine = typeof module === 'object' ? require('../engine.js') : globalThis.ReleaseIndex;
+
+  // A datetime-local input has no offset. Never silently normalize skipped or repeated local hours.
+  function toUTC(raw, zone, label, now) {
+    if (!raw) throw Error('Enter ' + label + ' or complete all date and time fields.');
+    // An offset copied from an inspection supersedes the zone for unmarked rows.
+    if (/(?:Z|[+-]\d\d:\d\d)$/.test(raw)) {
+      const at = engine.instant(raw, label);
+      if (at > BigInt(now) * 1000000n) throw Error('Check ' + label + ' and its time zone. It is in the future.');
+      return raw;
+    }
+    engine.instant(raw + 'Z', label);
+    const utc = Date.parse(raw + 'Z');
+    if (!['local', 'utc'].includes(zone)) throw Error('Select a time zone.');
+    const date = new Date(zone === 'utc' ? utc : Date.parse(raw));
+    if (zone === 'local') {
+      const wall = value => value.getTime() - value.getTimezoneOffset() * 60000;
+      const offsets = [-1, 0, 1].map(i => new Date(+date + i * 86400000).getTimezoneOffset());
+      if (wall(date) !== utc || offsets.some(offset => {
+        const other = new Date(utc + offset * 60000);
+        return +other !== +date && wall(other) === utc;
+      })) throw Error('A clock change makes ' + label + ' unclear. Use UTC for that time.');
+    }
+    if (+date > now) throw Error('Check ' + label + ' and its time zone. It is in the future.');
+    return date.toISOString();
+  }
+
+  function duration(ms) {
+    if (Math.abs(ms) < 1000) return 'Less than 1 second';
+    let remaining = Math.abs(ms);
+    const parts = [];
+    for (const [size, unit] of [[86400000, 'day'], [3600000, 'hour'], [60000, 'minute'], [1000, 'second']]) {
+      const n = Math.floor(remaining / size);
+      remaining %= size;
+      if (n) parts.push(n + ' ' + unit + (n === 1 ? '' : 's'));
+    }
+    return (parts.length > 2 ? 'About ' : '') + parts.slice(0, 2).join(' ');
+  }
+
+  // Only accept deliberately selected spreadsheet cells, never entire inspection exports.
+  const months='jan feb mar apr may jun jul aug sep oct nov dec'.split(' ');
+  const pad = n => String(n).padStart(2,'0');
+  const flags = new Map([['yes','yes'],['indexed','yes'],['no','no'],['not indexed','no'],['unknown',''],['','']]);
+  function pasteRows(raw) {
+    if (typeof raw !== 'string' || !raw.trim()) throw Error('Paste at least one crawl time. Use a dash for a missing date.');
+    if (raw.length > 8192) throw Error('Paste only crawl times and optional index status for up to 50 pages.');
+    const rows = raw.replace(/\r\n?/g,'\n').replace(/\n$/,'').split('\n');
+    if (rows.length > 50) throw Error('Paste at most 50 pages per report.');
+    return rows.map((line,i) => {
+      const label = 'Row ' + (i+1);
+      const cells = line.split('\t').map(s => s.trim());
+      if (cells.length > 2) throw Error(label + ' has extra columns. Paste only the date and optional index status.');
+      const [stamp, status=''] = cells;
+      const index = flags.get(status.toLowerCase());
+      if (index === undefined) throw Error(label + ' needs Yes, No, Unknown or a blank in the second column.');
+      if (!stamp && cells.length===1) throw Error(label + ' is blank. Use a dash for a missing date.');
+      if (!stamp || stamp === '-') return { missing:true, date:'', index };
+      const iso = /^(\d{4}-\d\d-\d\d)[ T](\d\d:\d\d(?::\d\d(?:\.\d{1,9})?)?(?:Z|[+-]\d\d:\d\d)?)$/.exec(stamp);
+      if (iso) return {date:iso[1]+'T'+iso[2],index};
+      const en = /^([a-z]{3}) (\d{1,2}), (\d{4}), (\d{1,2}):(\d\d)(?::(\d\d))? (am|pm)$/i.exec(stamp.replace(/\s+/g,' '));
+      const month = en ? months.indexOf(en[1].toLowerCase()) + 1 : 0;
+      if (!month || +en[4]<1 || +en[4]>12) throw Error(label + ' needs a date and time like 2026-01-26 14:30:00. Leave out headers, URLs and other data.');
+      const hour = +en[4] % 12 + (en[7].toLowerCase()==='pm' ? 12 : 0);
+      return {date:en[3]+'-'+pad(month)+'-'+pad(en[2])+'T'+pad(hour)+':'+en[5]+':'+(en[6]||'00'),index};
+    });
+  }
+
+  function report({ release, releaseZone, crawlZone, pages }, now = Date.now()) {
+    const releasedAt = toUTC(release, releaseZone, 'the production time', now);
+    if (!Array.isArray(pages) || pages.length < 1 || pages.length > 50) throw Error('Check between 1 and 50 pages.');
+    // Opaque placeholders keep the report model usable without collecting a URL.
+    const results = engine.analyze({
+      site: 'https://example.invalid', name: 'Manual check', checkedAt: new Date(now).toISOString(), releasedAt,
+      pages: pages.map(({ date, missing, index }, i) => {
+        if (!['yes', 'no', ''].includes(index)) throw Error('Select an index status.');
+        if (!missing && !date) throw Error('Page ' + (i+1) + ' needs a complete crawl time. Select No date if it is missing.');
+        return {
+          url: 'https://example.invalid/' + (i+1),
+          lastCrawlTime: missing ? null : toUTC(date, crawlZone, 'the crawl time for page ' + (i+1), now),
+          indexed: index === '' ? null : index === 'yes',
+        };
+      })
+    }).pages;
+    const rows = results.map((page, i) => {
+      const diff = page.lastCrawlTime ? Number(engine.instant(page.lastCrawlTime,'Last crawl') - engine.instant(releasedAt,'Release')) / 1e6 : null;
+      const when = diff === null ? 'missing' : diff < 0 ? 'older' : 'recent';
+      const label = diff === null ? 'No crawl date' : diff === 0 ? 'At the release time' :
+        duration(diff) + (diff < 0 ? ' before release' : ' after release');
+      const index = page.indexed === true ? 'Indexed' : page.indexed === false ? 'Not indexed' : 'Index status unknown';
+      const next = when === 'missing' ? 'Check the saved inspection again for a date.' :
+        when === 'older' ? 'Check later for a more recent crawl.' :
+        page.status === 'excluded' ? 'Review the exclusion reason in Page indexing.' :
+        page.status === 'indexed' ? 'Inspect the saved HTML to confirm the update.' : 'Check the index status separately.';
+      return {page: i+1, when, label, index, next, indexed: page.indexed};
+    });
+    const total = rows.length;
+    const recent = rows.filter(r => r.when === 'recent').length;
+    const older = rows.filter(r => r.when === 'older').length;
+    const missing = total - recent - older;
+    const answer = total > 1 ? recent + ' of ' + total + ' crawled since release' :
+      recent ? 'Crawled since release' : older ? 'No newer crawl recorded' : 'Crawl timing unknown';
+    const sub = total > 1 ? older + (older===1 ? ' with an older crawl' : ' with older crawls') + ' · ' + missing + ' without a date' :
+      recent ? 'The recorded crawl meets the release cutoff. The page version is still unconfirmed.' :
+      older ? 'The latest saved crawl predates your update.' : 'A missing date tells us nothing about when Google visited.';
+    // A release can have the same totals with completely different pages indexed.
+    // Keep the index breakdown attached to each crawl window in the shared text.
+    const breakdown = group => {
+      const yes = group.filter(r => r.indexed === true).length;
+      const no = group.filter(r => r.indexed === false).length;
+      const unknown = group.length - yes - no;
+      return [yes && yes + ' indexed', no && no + ' not indexed', unknown && unknown + ' unknown'].filter(Boolean).join(', ');
+    };
+    const windows = [
+      ['recent','Crawled at or after release'],
+      ['older','Only an older crawl'],
+      ['missing','No crawl date']
+    ].flatMap(([when,title]) => {
+      const group = rows.filter(r => r.when === when);
+      if (!group.length) return [];
+      return [title + ' · ' + group.length + (group.length === 1 ? ' page' : ' pages') + ' — ' + breakdown(group) + '.'];
+    });
+    const actions = [];
+    if (rows.some(r => r.when === 'recent' && r.indexed === false)) actions.push('Review the exclusion reasons for pages crawled since release.');
+    if (rows.some(r => r.when === 'recent' && r.indexed === null)) actions.push('Check the missing index status in Search Console.');
+    if (older || missing) actions.push('Recheck pages with older or missing crawl dates later.');
+    if (!actions.length) actions.push('Check the saved HTML for the update if available.');
+    const summary = [
+      'Release check · ' + releasedAt.replace('T',' ').replace('.000Z',' UTC'),
+      ...(total > 1 ? ['Of ' + total + ' pages checked, ' + recent + (recent === 1 ? ' has' : ' have') + ' a recorded crawl since release.'] : []),
+      ...windows,
+      ...(windows.length > 1 ? ['All pages — ' + breakdown(rows) + '.'] : []),
+      '',
+      ...actions,
+      'Timing alone cannot confirm the page version Google saw.'
+    ].join('\n');
+    return { rows, recent, older, missing, answer, sub, summary };
+  }
+  if (typeof module === 'object') {
+    module.exports = { toUTC, report, pasteRows };
+    return;
+  }
+
+  const $ = id => document.getElementById(id);
+  const pages = $('pages');
+  const all = () => Array.from(pages.children);
+  let sample = false;
+  function inputMode(bulk) {
+    $('single').hidden = bulk;
+    $('batch').hidden = !bulk;
+    $('type-dates').setAttribute('aria-pressed',String(!bulk));
+    $('paste-dates').setAttribute('aria-pressed',String(bulk));
+    clearReport();
+  }
+  function clearReport() {
+    $('error').hidden = true;
+    $('output').hidden = true;
+    $('empty').hidden = false;
+    $('preview').open = false;
+    $('manual').value = '';
+    $('copy-status').textContent = '';
+    $('rows').replaceChildren();
+  }
+  function numberPages() {
+    const list = all();
+    list.forEach((el,i) => {
+      el.querySelector('legend').textContent = 'Page ' + (i+1);
+      const remove = el.querySelector('button');
+      remove.hidden = list.length === 1;
+      remove.setAttribute('aria-label','Remove page ' + (i+1));
+    });
+    $('add').disabled = list.length >= 50;
+  }
+  function addPage(date='', index='', missing=false) {
+    const el = $('page').content.cloneNode(true).querySelector('fieldset');
+    const time = el.querySelector('.date');
+    const omit = el.querySelector('.missing');
+    time.value = date;
+    time.disabled = omit.checked = missing;
+    el.querySelector('.index').value = index;
+    omit.addEventListener('change', () => {
+      time.disabled = omit.checked;
+      if (omit.checked) time.value = '';
+    });
+    el.querySelector('button').addEventListener('click', () => {
+      el.remove();
+      numberPages();
+      clearReport();
+      $('add').focus();
+    });
+    pages.append(el);
+    numberPages();
+    return time;
+  }
+  function reset() {
+    sample = false;
+    $('check').reset();
+    $('example').hidden = false;
+    pages.replaceChildren();
+    addPage();
+    inputMode(false);
+  }
+  function compare() {
+    clearReport();
+    try {
+      const result = report({
+        release: $('release').value, releaseZone: $('release-zone').value, crawlZone: $('crawl-zone').value,
+        pages: !$('batch').hidden ? pasteRows($('pasted').value) : all().map(el => ({
+          date: el.querySelector('.date').value,
+          index: el.querySelector('.index').value,
+          missing: el.querySelector('.missing').checked
+        }))
+      });
+      $('mode').textContent = sample ? 'Example report · Reset to start yours' : 'Your release report';
+      $('answer').textContent = result.answer;
+      $('sub').textContent = result.sub;
+      $('rows').classList.toggle('long',result.rows.length>4);
+      if (result.rows.length>4) $('rows').tabIndex=0;
+      else $('rows').removeAttribute('tabindex');
+      for (const r of result.rows) {
+        const item = document.createElement('li');
+        item.className = r.when;
+        const title = document.createElement('strong');
+        title.textContent = 'Page ' + r.page + ' · ' + r.label;
+        const detail = document.createElement('p');
+        detail.textContent = r.index + '. ' + r.next;
+        item.append(title, detail);
+        $('rows').append(item);
+      }
+      $('manual').value = (sample ? 'Fictional example\n' : '') + result.summary;
+      $('empty').hidden = true;
+      $('output').hidden = false;
+      $('result').focus();
+    } catch (err) {
+      $('error').textContent = err.message;
+      $('error').hidden = false;
+    }
+  }
+  $('zone-note').textContent = 'Local time uses ' + Intl.DateTimeFormat().resolvedOptions().timeZone.replaceAll('_', ' ') + '.';
+  $('type-dates').addEventListener('click', () => { if ($('single').hidden) inputMode(false); });
+  $('paste-dates').addEventListener('click', () => {
+    if ($('batch').hidden) inputMode(true);
+    $('pasted').focus();
+  });
+  $('check').addEventListener('input', () => {
+    clearReport();
+    // The example replaces both modes. Never overwrite an entered batch with it.
+    if (!sample) $('example').hidden = !!($('release').value || $('pasted').value ||
+      all().some(el => el.querySelector('.date').value || el.querySelector('.missing').checked || el.querySelector('.index').value));
+  });
+  $('check').addEventListener('submit', e => { e.preventDefault(); compare(); });
+  $('example').addEventListener('click', () => {
+    const bulk = !$('batch').hidden;
+    reset();
+    sample = true;
+    $('release').value = '2024-09-02T14:00:00';
+    $('release-zone').value = $('crawl-zone').value = 'utc';
+    pages.replaceChildren();
+    addPage('2024-09-02T11:30:00','yes');
+    addPage('2024-09-03T09:00:00','no');
+    addPage('', '', true);
+    $('pasted').value = '2024-09-02T11:30:00Z\tYes\n2024-09-03T09:00:00Z\tNo\n-\tUnknown';
+    inputMode(bulk);
+    compare();
+  });
+  $('clear').addEventListener('click', () => { reset(); $('release').focus(); });
+  $('add').addEventListener('click', () => { clearReport(); addPage().focus(); });
+  $('copy').addEventListener('click', async () => {
+    const text = $('manual').value;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (text === $('manual').value) $('copy-status').textContent = 'Team update copied';
+    } catch {
+      if (text !== $('manual').value) return;
+      $('preview').open = true;
+      $('manual').select();
+      $('copy-status').textContent = 'Copy the selected text from the preview.';
+    }
+  });
+  reset();
+})();
+</script>
+</body>
+</html>
