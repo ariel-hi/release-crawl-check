@@ -14,6 +14,8 @@ In this [fictional weekly client report](https://crawlmark.firebaseapp.com/clien
 
 For your own report, [download the CSV templates](https://crawlmark.firebaseapp.com/client-report.html#try) and use two checks of the same release. For just the timing, use [one run from ROAST’s Google Sheet](#one-run-from-roasts-google-sheet) or a [bulk Excel export](#from-a-bulk-url-inspection-spreadsheet).
 
+If an inspection stopped early, [check what you can still tell a client](#did-indexing-improve-or-did-more-inspections-finish) using three totals.
+
 For a quick timing check, open the latest CSV in a spreadsheet and copy **F2:G57**. In [Release Crawl Check](https://crawlmark.firebaseapp.com/check.html), set the release to November 1, 2026 at noon UTC. Choose **Paste rows** and paste both columns. Of the 56 pages, 51 have a crawl since release and five have no recorded date. The total of 49 indexed pages answers a separate question.
 
 ### Work offline
@@ -105,6 +107,32 @@ For the [sundios Excel export](https://github.com/sundios/Google-URL-Inspection-
 The formulas use English function names and comma separators. Under [Google's page verdicts](https://developers.google.com/webmaster-tools/v1/urlInspection.index/UrlInspectionResult#Verdict), `PASS` maps to Yes, `FAIL` and `NEUTRAL` to No. All other verdicts stay unknown. A missing date stays missing even if the page has a verdict.
 
 [Did this save time on a real release?](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor) Tell us which step took longest. Please keep the workbook private.
+
+### Did indexing improve, or did more inspections finish?
+
+In this fictional example, a check stopped after 40 of 100 URLs. The next report showed twice as many indexed pages, up from 23 to 46. But the interrupted check left 60 unknown, so the earlier total could have been as high as 83.
+
+| A · URLs in scope | B · Known index statuses | C · Indexed | D · Most that could be indexed |
+| ---: | ---: | ---: | ---: |
+| 100 | 100 | 60 | 60 |
+| 100 | 40 | 23 | 83 |
+| 110 | 105 | 46 | 51 |
+
+Use one row per check, oldest first. Count each URL once. Include failed and skipped checks in A, leave them out of B and C. A missing crawl date can still have a known index status. Use the same definition of indexed throughout.
+
+In D2, add every unresolved URL to the confirmed count. Fill down. This formula uses English function names and commas.
+
+```text
+=IFERROR(IF(AND(COUNT(A2:C2)=3,A2>0,A2=INT(A2),B2=INT(B2),C2=INT(C2),C2>=0,C2<=B2,B2<=A2),C2+A2-B2,"Check counts"),"Check counts")
+```
+
+Compare the ranges **C to D**. If the newer minimum is above the older maximum, the count rose. If the newer maximum is below the older minimum, it fell. Where ranges overlap, the totals alone cannot prove an increase or decrease.
+
+**Client update**
+
+We confirmed 46 indexed pages and have five left to check. Even if all five are indexed, that leaves at least nine fewer than the 60 we confirmed at the last complete check. The list changed, so we’ll compare the same URLs before naming any losses.
+
+Would this change your next step, or would you need individual URLs first? [Tell us privately](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor) without including client details.
 
 ## Copy this checklist into a release issue
 
