@@ -1,0 +1,54 @@
+name: Release feedback
+description: Share a result, a blocker or feedback on a recurring report. Replies are public.
+title: "Release check feedback"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying Release Crawl Check. This is public. Leave out all links, names, credentials, exports, dates, screenshots and contact details. Update the same issue if you try a second release.
+  - type: dropdown
+    id: role
+    attributes:
+      label: Which best describes your work?
+      options:
+        - Developer or site owner
+        - In-house SEO professional
+        - Consultant or agency
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: trial
+    attributes:
+      label: How far did you get?
+      options:
+        - I looked at the example only
+        - I started a real release but got stuck
+        - I generated a report on one real release
+        - I generated reports on two or more different real releases
+        - I use a different approach
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What did you do next, or where did you get stuck?
+      description: A sentence is enough. If you use a different tool or a spreadsheet, what works better about it?
+    validations:
+      required: true
+  - type: dropdown
+    id: offer
+    attributes:
+      label: Would you buy a recurring, client-ready report for up to five sites at US$29 per month?
+      description: Optional research question. There is no purchase or commitment.
+      options:
+        - "No"
+        - "Unsure or depends on the features"
+        - "Yes, I would pay that price"
+        - "Yes, please reply here about a pilot"
+  - type: checkboxes
+    id: followup
+    attributes:
+      label: Optional follow-up
+      options:
+        - label: You may ask me one follow-up question in this public issue.
