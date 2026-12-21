@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9SdWJQbiFmSeCFrObvZW40uxbxWG3MutTNVOnHXtXrw=' 'sha256-ryjJPp53E0CrFWcjJqb9cmG45/wMHYzuRS20NfN1/TY='; style-src 'sha256-IqB0xpYJJcSs4qVcDGIoAckyVe1WmdUIEAnfK2Oj3kE='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9SdWJQbiFmSeCFrObvZW40uxbxWG3MutTNVOnHXtXrw=' 'sha256-libD30RiTtSLCxVE1iGIUY4TmvCsCuZxJ1QaSPflBAM='; style-src 'sha256-IqB0xpYJJcSs4qVcDGIoAckyVe1WmdUIEAnfK2Oj3kE='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Did Google recrawl your page? Free Release Crawl Check · Crawlmark</title>
   <meta name="description" content="Paste up to 200 Last crawl times from Google Search Console. Compare them with a release and copy a client update. Free, no uploads or sign-in.">
   <meta name="referrer" content="no-referrer">
@@ -191,7 +191,7 @@ footer strong{margin-right:auto}
 <body id="top">
   <header>
     <a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+CjxyZWN0IHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjciIGZpbGw9IiMxODI4MjciLz4KPHBhdGggZD0iTTI3IDlIMTVhOSA5IDAgMCAwIDAgMThoMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y3ZmFmOSIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KPHBhdGggZD0iTTE0IDE4aDEzIiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNC41Ii8+CjxwYXRoIGQ9Ik0yOCAxNHY4IiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNCIvPgo8L3N2Zz4K" alt="" width="32" height="32">Crawlmark</a>
-    <p class="tool-name">Release crawl check · Offline v0.4.1</p>
+    <p class="tool-name">Release crawl check · Offline v0.5.0</p>
     <nav aria-label="Main"><a href="#guide">How it works</a><a href="https://crawlmark.firebaseapp.com/" target="_blank" rel="noopener noreferrer">Dashboard <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a></nav>
   </header>
   <main>
@@ -234,6 +234,7 @@ footer strong{margin-right:auto}
           <details>
             <summary>Spreadsheet columns and date formats</summary>
             <p>Copy Last crawl alone or with the index status in the next column. Use Yes/No, True/False or Indexed/Not indexed. A tab separates the columns. Leave an unknown status blank or type Unknown.</p>
+            <p>Using Screaming Frog? In a working copy, put <strong>Last Crawl</strong> first and <strong>Summary</strong> second. Use the export’s time zone. English results such as “URL is on Google, but has issues” keep the warning. Leave out Coverage and Indexability.</p>
             <p>Use <code>2024-09-02 11:30:00</code>, <code>2024-09-02T11:30:00Z</code> or <code>Sep 2, 2024, 11:30:00 AM</code>. Omitted seconds count as zero. A date without a time on release day stays uncertain. If you don’t know the source time zone, look up the full timestamp or use a dash.</p>
             <p>For a missing date, use <code>-</code>, <code>–</code> or <code>—</code>. We also treat <code>never</code> and <code>No Data</code> as missing. Retry failed inspections separately.</p>
           </details>
@@ -589,8 +590,9 @@ footer strong{margin-right:auto}
   const pad = n => String(n).padStart(2,'0');
   const maxPages = 200;
   const flags = new Map([
-    ['yes','yes'], ['indexed','yes'], ['true','yes'],
-    ['no','no'], ['not indexed','no'], ['false','no'], ['unknown',''], ['','']
+    ['yes','yes'], ['indexed','yes'], ['true','yes'], ['url is on google','yes'],
+    ['no','no'], ['not indexed','no'], ['false','no'], ['url is not on google','no'],
+    ['unknown',''], ['','']
   ]);
   function pasteRows(raw) {
     if (typeof raw !== 'string' || !raw.trim()) throw Error('Paste at least one crawl time. Use a dash for a missing date.');
@@ -602,18 +604,22 @@ footer strong{margin-right:auto}
       const cells = line.split('\t').map(s => s.trim());
       if (cells.length > 2) throw Error(label + ' has extra columns. Paste only the date and optional index status.');
       const [stamp, status=''] = cells;
-      const index = flags.get(status.toLowerCase());
-      if (index === undefined) throw Error(label + ' needs Yes, No, True, False, Indexed, Not indexed, Unknown or a blank in the second column.');
+      // SEO Spider's Summary is independent of its Indexability and Coverage columns.
+      const verdict = status.toLowerCase().replace(/\s+/g,' ');
+      const issues = /^url is on google,? but has issues$/.test(verdict);
+      const index = issues ? 'yes' : flags.get(verdict);
+      if (index === undefined) throw Error(label + ' needs an index status in column two. Use Yes, No, True, False, Indexed, Not indexed, Unknown, a blank or an English URL Inspection Summary.');
+      const result = issues ? {index, issues:true} : {index};
       if (!stamp && cells.length===1) throw Error(label + ' is blank. Use a dash for a missing date.');
-      if (!stamp || /^(?:[-–—−]|never|no data)$/i.test(stamp)) return { missing:true, date:'', index };
-      if (/^\d{4}-\d\d-\d\d$/.test(stamp)) return { day:stamp, index };
+      if (!stamp || /^(?:[-–—−]|never|no data)$/i.test(stamp)) return { missing:true, date:'', ...result };
+      if (/^\d{4}-\d\d-\d\d$/.test(stamp)) return { day:stamp, ...result };
       const iso = /^(\d{4}-\d\d-\d\d)[ T](\d\d:\d\d(?::\d\d(?:\.\d{1,9})?)?(?:Z|[+-]\d\d:\d\d)?)$/.exec(stamp);
-      if (iso) return {date:iso[1]+'T'+iso[2],index};
+      if (iso) return {date:iso[1]+'T'+iso[2],...result};
       const en = /^([a-z]{3}) (\d{1,2}), (\d{4}), (\d{1,2}):(\d\d)(?::(\d\d))? (am|pm)$/i.exec(stamp.replace(/\s+/g,' '));
       const month = en ? months.indexOf(en[1].toLowerCase()) + 1 : 0;
       if (!month || +en[4]<1 || +en[4]>12) throw Error(label + ' needs a date like 2026-01-26 or a timestamp like 2026-01-26 14:30:00. Leave out headers, URLs and other data.');
       const hour = +en[4] % 12 + (en[7].toLowerCase()==='pm' ? 12 : 0);
-      return {date:en[3]+'-'+pad(month)+'-'+pad(en[2])+'T'+pad(hour)+':'+en[5]+':'+(en[6]||'00'),index};
+      return {date:en[3]+'-'+pad(month)+'-'+pad(en[2])+'T'+pad(hour)+':'+en[5]+':'+(en[6]||'00'),...result};
     });
   }
 
@@ -656,13 +662,16 @@ footer strong{margin-right:auto}
       const label = day ? {older:'Before the release day',recent:'After the release day',sameDay:'Release day · time unknown'}[when] :
         diff === null ? 'No crawl date' : diff === 0 ? 'At the release time' :
         duration(diff) + (diff < 0 ? ' before release' : ' after release');
-      const index = page.indexed === true ? 'Indexed' : page.indexed === false ? 'Not indexed' : 'Index status unknown';
+      const issues = page.indexed === true && pages[i].issues === true;
+      const index = issues ? 'Indexed with issues' :
+        page.indexed === true ? 'Indexed' : page.indexed === false ? 'Not indexed' : 'Index status unknown';
       const next = when === 'missing' ? 'Check the saved inspection again for a date.' :
         when === 'sameDay' ? 'Check the exact crawl time to tell which came first.' :
         when === 'older' ? 'Check later for a more recent crawl.' :
         page.indexed === false ? 'Review the exclusion reason in Page indexing.' :
+        issues ? 'Review the reported issues in URL Inspection.' :
         page.indexed === true ? 'Inspect the saved HTML to confirm the update.' : 'Check the index status separately.';
-      return {page: i+1, when, label, index, next, indexed: page.indexed};
+      return {page: i+1, when, label, index, next, indexed: page.indexed, issues};
     });
     const total = rows.length;
     const recent = rows.filter(r => r.when === 'recent').length;
@@ -680,9 +689,11 @@ footer strong{margin-right:auto}
     // Keep the index breakdown attached to each crawl window in the shared text.
     const breakdown = group => {
       const yes = group.filter(r => r.indexed === true).length;
+      const warnings = group.filter(r => r.issues).length;
       const no = group.filter(r => r.indexed === false).length;
       const unknown = group.length - yes - no;
-      return [yes && yes + ' indexed', no && no + ' not indexed', unknown && unknown + ' unknown'].filter(Boolean).join(', ');
+      return [yes && yes + ' indexed' + (warnings ? ' (' + warnings + ' with issues)' : ''),
+        no && no + ' not indexed', unknown && unknown + ' unknown'].filter(Boolean).join(', ');
     };
     const windows = [
       ['recent','Crawled at or after release'],
@@ -695,6 +706,7 @@ footer strong{margin-right:auto}
       return [title + ' · ' + group.length + (group.length === 1 ? ' page' : ' pages') + ' — ' + breakdown(group) + '.'];
     });
     const actions = [];
+    if (rows.some(r => r.issues)) actions.push('Review the reported issues on indexed pages in URL Inspection.');
     if (rows.some(r => r.when === 'recent' && r.indexed === false)) actions.push('Review the exclusion reasons for pages crawled since release.');
     if (rows.some(r => r.when === 'recent' && r.indexed === null)) actions.push('Check the missing index status in Search Console.');
     if (sameDay) actions.push('Check exact times for release-day visits before counting them as post-release.');

@@ -46,7 +46,7 @@ Did you use the report to close a release ticket or decide what to recheck? [Tel
 
 ### Work offline
 
-[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.4.1/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.4.1).
+[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.5.0/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.5.0).
 
 Try the three-page example below, then select **Check my release**. The example dates clear and the time zones you selected before the example return. Use **Preview team update** to review the text before sharing it. If automatic copying is unavailable for a local file, select and copy the text manually. The checker doesn't store your report when you close the tab.
 
@@ -97,6 +97,25 @@ never
 Only the September 3 visit clearly followed the release. September 1 was earlier. September 2 stays separate until you have the exact time. The last row has no recorded date. A missing date alone cannot establish whether Google visited.
 
 A timestamp alone cannot establish which version Google saw, whether it indexed the change, or whether rankings improved.
+
+### From Screaming Frog SEO Spider
+
+In the [Search Console tab](https://www.screamingfrog.co.uk/seo-spider/user-guide/tabs/), use the URL Inspection results. In a working copy, put **Last Crawl** first and **Summary** second for the same rows. Leave out addresses, headers, Coverage and Indexability. Use one successful inspection per page. Check for missing pages and retry API errors separately.
+
+In [Paste rows](https://crawlmark.firebaseapp.com/check.html), choose the time zone used by the person who ran the export. If it differs from your device, convert to UTC or use offsets. Format dates as `YYYY-MM-DD HH:MM:SS` only when the source includes a time. Use a dash for an unavailable date.
+
+For a fictional release on October 1, 2026 at noon UTC, try these tab-separated rows with both time zones set to UTC.
+
+```text
+2026-10-01 11:59:59	URL is on Google
+2026-10-01 12:00:00	URL is on Google, but has issues
+2026-10-01 12:00:01	URL is not on Google
+-	Unknown
+```
+
+Two visits meet the cutoff. The indexed page with issues needs a review of its warning. The other recent visit needs an exclusion check. The first visit predates the change and the last page has no crawl date.
+
+[What did you need to reformat?](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor) Mention SEO Spider and the step that took time. Keep the export and page addresses private.
 
 ### One run from ROAST's Google Sheet
 
