@@ -1,6 +1,6 @@
 # Release Crawl Check
 
-**Did Google revisit the pages you shipped?** A page can be indexed even when its last recorded crawl predates your update. If a client asks whether Google has seen a fix, separate those two answers.
+**Did Google revisit the pages you shipped?** A page can be indexed even when its last recorded crawl predates your update. [See which of four indexed pages still needed a recheck](#which-page-still-needed-a-recheck).
 
 [Run the free check](https://crawlmark.firebaseapp.com/check.html) · [Open a five-page sample](https://crawlmark.firebaseapp.com/) · [Share private feedback](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor)
 
@@ -203,6 +203,33 @@ never
 Only the September 3 visit clearly followed the release. September 1 was earlier. September 2 stays separate until you have the exact time. The last row has no recorded date. A missing date alone cannot establish whether Google visited.
 
 A timestamp alone cannot establish which version Google saw, whether it indexed the change, or whether rankings improved.
+
+### Which page still needed a recheck?
+
+All four pages showed **indexed** for three weeks. By the second weekly report, only the docs page still had a crawl date before the release.
+
+The Dota 2 Mod Manager project [changed two homepages, the facts page and the docs list](https://github.com/dota2modmanager/dota2-mod-manager/commit/dec62395a3bd246e25c040e6c5c1113fb2a0e7f6). Its [Cloudflare Pages deployment](https://github.com/dota2modmanager/dota2-mod-manager/actions/runs/42356742254/job/128356363508) finished on **November 7, 2026 at 08:49:07 UTC**. Here’s what the project’s public weekly reports showed for that release.
+
+| Report | Home | Russian home | Facts | Docs | Visited since release |
+| --- | --- | --- | --- | --- | --- |
+| [Nov 9](https://github.com/dota2modmanager/dota2-mod-manager/issues/3#issuecomment-6743863709) | Nov 9 | Nov 9 | Nov 5 | Nov 5 | 2 of 4 |
+| [Nov 16](https://github.com/dota2modmanager/dota2-mod-manager/issues/3#issuecomment-6920063378) | Nov 16 | Nov 16 | Nov 9 | Nov 5 | 3 of 4 |
+| [Nov 23](https://github.com/dota2modmanager/dota2-mod-manager/issues/3#issuecomment-7108831763) | Nov 23 | Nov 23 | Nov 21 | Nov 19 | 4 of 4 |
+
+**Try the November 16 report.** Open the [free checker](https://crawlmark.firebaseapp.com/check.html), select UTC for both time zones and enter the November 7 release time above. Choose **Paste rows**, copy these four lines and select **Check crawl times**.
+
+```text
+2026-11-16	Yes
+2026-11-16	Yes
+2026-11-09	Yes
+2026-11-05	Yes
+```
+
+Row 4 is the one to revisit. By November 23, the docs page had a November 19 visit on record. That settles the timing question. It can’t tell us which version Google saw or when the first visit happened.
+
+We ran this comparison independently from public data. The project’s [reporting script](https://github.com/dota2modmanager/dota2-mod-manager/blob/dec62395a3bd246e25c040e6c5c1113fb2a0e7f6/tools/seo-report.mjs) keeps only the date from Google’s [UTC timestamp](https://developers.google.com/webmaster-tools/v1/urlInspection.index/UrlInspectionResult#IndexStatusInspectionResult). A visit on release day would need an exact time.
+
+**Try one release of your own.** Set the time zones for your data, enter the actual release time and paste your saved dates and index results. [Did this change which pages you’d recheck?](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor) Mention the four-page example and what you decided, even if nothing changed. Leave out URLs and client details.
 
 ### From Screaming Frog SEO Spider
 
