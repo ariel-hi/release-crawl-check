@@ -22,7 +22,7 @@ Working in Google Sheets? [Compare the two lists with formulas](https://bettersh
 2. Choose **Compare snapshots** and select the **earlier** CSV. A second import would replace your latest report.
 3. Close the comparison and open **Client brief**. Under **What changed**, the sample should say “51 pages matched”.
 
-For just the timing, use [one run from ROAST’s Google Sheet](#one-run-from-roasts-google-sheet) or a [bulk Excel export](#from-a-bulk-url-inspection-spreadsheet).
+For just the timing, use [Screaming Frog’s Search Console tab](#from-screaming-frog-seo-spider), [one run from ROAST’s Google Sheet](#one-run-from-roasts-google-sheet) or a [bulk Excel export](#from-a-bulk-url-inspection-spreadsheet).
 
 If an inspection stopped early, [check what you can still tell a client](#did-indexing-improve-or-did-more-inspections-finish) using three totals. If you write the update for a client, [compare the free draft with a prepared report](#reporting-to-a-client).
 
@@ -164,7 +164,32 @@ A timestamp alone cannot establish which version Google saw, whether it indexed 
 
 ### From Screaming Frog SEO Spider
 
-In the [Search Console tab](https://www.screamingfrog.co.uk/seo-spider/user-guide/tabs/), use the URL Inspection results. In a working copy, put **Last Crawl** first and **Summary** second for the same rows. Leave out addresses, headers, Coverage and Indexability. Use one successful inspection per page. Check for missing pages and retry API errors separately.
+Check whether the person who ran the scan enabled **URL Inspection** in the [Search Console integration](https://www.screamingfrog.co.uk/seo-spider/user-guide/tabs/). A scan time tells you when the auditor visited. If the export lacks Google’s **Last Crawl**, ask the property owner to [check three pages privately](https://crawlmark.firebaseapp.com/indexed-before-update.html#client-access).
+
+<details>
+<summary>Would a fresh site scan close the ticket?</summary>
+
+On December 21, 2026, we added a quote link to three guides at 08:39:44.221 UTC. At 12:43 UTC all three pages returned HTTP 200 and the same `Last-Modified` time of 12:15:04 UTC. Had Google revisited any of them since we added the link?
+
+Here are the saved **Last crawl** and index results from Search Console at 12:44 UTC, in order for the [launch guide](https://crawlmark.firebaseapp.com/indexed-before-update.html), [client example](https://crawlmark.firebaseapp.com/client-report.html) and [migration guide](https://crawlmark.firebaseapp.com/page-with-redirect.html).
+
+```tsv
+2026-12-21T02:05:05Z	Yes
+2026-12-21T03:19:22Z	No
+2026-12-21T04:26:11Z	No
+```
+
+Save the three rows as `guides.tsv` and run this from the project folder with Node 22 or later.
+
+```sh
+node skills/release-crawl-check/scripts/check.cjs 2026-12-21T08:39:44.221Z guides.tsv
+```
+
+**Zero of three** had a recorded visit since the change. Using the server’s modification time as the visit would give three of three. We could confirm the link was live. We kept the Google check open.
+
+</details>
+
+In a working copy of the inspection results, put **Last Crawl** first and **Summary** second for the same rows. Leave out addresses, headers, Coverage and Indexability. Use one successful inspection per page. Check for missing pages and retry API errors separately.
 
 In [Paste rows](https://crawlmark.firebaseapp.com/check.html), choose the time zone used by the person who ran the export. If it differs from your device, convert to UTC or use offsets. Format dates as `YYYY-MM-DD HH:MM:SS` only when the source includes a time. Use a dash for an unavailable date.
 
@@ -179,7 +204,7 @@ For a fictional release on October 1, 2026 at noon UTC, try these tab-separated 
 
 Two visits meet the cutoff. The indexed page with issues needs a review of its warning. The other recent visit needs an exclusion check. The first visit predates the change and the last page has no crawl date.
 
-[What did you need to reformat?](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor) Mention SEO Spider and the step that took time. Keep the export and page addresses private.
+[What took the most time on your last release?](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor) Mention SEO Spider and whether you had to get the dates, reformat the export or explain the results. Keep the export and page addresses private.
 
 ### One run from ROAST's Google Sheet
 
