@@ -28,7 +28,7 @@ If an inspection stopped early, [check what you can still tell a client](#did-in
 
 For a quick timing check, open the latest CSV in a spreadsheet and copy **F2:G57**. In [Release Crawl Check](https://crawlmark.firebaseapp.com/check.html), set the release to November 1, 2026 at noon UTC. Choose **Paste rows** and paste both columns. Of the 56 pages, 51 have a crawl since release and five have no recorded date. The total of 49 indexed pages answers a separate question.
 
-Checking pages that went live at different times? [Match each page to its deployment](#which-deployment-counts-for-each-page).
+**Missing a release time?** [Trace the deployment yourself](#which-deployment-counts-for-each-page) or [ask us to check one open-source docs page for free](https://github.com/ariel-hi/release-crawl-check/issues/new?template=release-time.yml). The GitHub request is public. Use it only for a project you maintain. Keep client work and Search Console data private.
 
 ### Run from a project folder
 
@@ -225,6 +225,8 @@ For your own tracker, pick two pages from different releases.
 
 On one of our sites, 86 pages appeared across 12 releases in a day. Matching each page to its latest change found one recorded visit since that change. Using the first deployment for all pages would have counted five. Using the last would have counted none.
 
+**Stuck on step 2?** [Request a free check of one public docs page](https://github.com/ariel-hi/release-crawl-check/issues/new?template=release-time.yml). Give the public repository, the docs host and path, and a pull request number or a new phrase. Crawlmark’s AI assistant will reply on GitHub with a UTC time and supporting links or explain what’s missing. Compare the result with Google’s saved crawl privately. No account access or inspection data needed.
+
 [Which took longer, finding the deployment or checking the crawl?](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor) Use the optional text box. Keep URLs and inspection files private.
 
 ### Which page still needed a recheck?
@@ -395,4 +397,4 @@ Did you use the draft as written, change it, or stick with your usual process? [
 
 Prefer [a public GitHub discussion](https://github.com/ariel-hi/release-crawl-check/issues/new?template=trial.yml)? If you try another deployment, reply to the same issue.
 
-**GitHub issues are public.** Never share client names, page addresses, screenshots, exports, credentials or personal contact details. Feedback is optional. No reports are submitted by the checker.
+**GitHub feedback is public.** Leave out client names, page addresses, screenshots, exports, credentials and personal contact details. Only the separate release time request asks for a public docs path. Feedback is optional. No reports are submitted by the checker.

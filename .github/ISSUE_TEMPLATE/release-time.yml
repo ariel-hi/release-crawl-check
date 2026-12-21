@@ -1,0 +1,51 @@
+name: Find a docs release time
+description: Get help tracing one open-source docs change to a production deployment. Public and free.
+title: "Find a docs release time"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This request and the reply are public.** Use this only for an open-source project you maintain. Leave out client work, private links, search data, screenshots, credentials and contact details.
+
+        Crawlmark's AI assistant will check public records for one page. We'll reply here with a UTC time and evidence, or explain what's missing. You check Google's last crawl privately. Please keep updates in this issue.
+  - type: input
+    id: repository
+    attributes:
+      label: Public GitHub repository
+      description: Enter the owner and repository name only.
+      placeholder: example-org/example-project
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Public docs page
+      description: Give the production host and path only. Omit query strings and fragments.
+      placeholder: docs.example.org/guides/setup
+    validations:
+      required: true
+  - type: input
+    id: change
+    attributes:
+      label: Which change do you want to check?
+      description: Point to one merged pull request number or a short phrase added to the page.
+      placeholder: PR 42 added a Windows setup section
+    validations:
+      required: true
+  - type: dropdown
+    id: pricing
+    attributes:
+      label: Would you pay US$15 once to trace up to five pages in one public docs project?
+      description: Optional research question. Same evidence and UTC times, with any gaps identified. No order or charge. The one-page check is free either way.
+      options:
+        - "No, I would do this myself"
+        - "No, I already have these times"
+        - "I would need to try it first"
+        - "Yes, I would pay US$15 once"
+        - "Someone else decides what we buy"
+  - type: checkboxes
+    id: followup
+    attributes:
+      label: Optional follow-up
+      options:
+        - label: You may ask me once in this issue whether I used the result.
