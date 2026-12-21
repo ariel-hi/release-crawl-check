@@ -92,6 +92,27 @@ To reuse it with an agent, review and copy the whole [skill folder](skills/relea
 
 Give the agent the release time and a local file path. Ask for a two-sentence update and the row numbers to revisit. Your agent can see the prompt, file path and summary. Run the command yourself if those are confidential.
 
+<details>
+<summary>Try the skill in a GitHub Copilot project</summary>
+
+In a clean Git repository, use [GitHub CLI](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) with `gh skill` support. Preview the instructions and [review the Node script](https://github.com/ariel-hi/release-crawl-check/blob/v0.5.3/skills/release-crawl-check/scripts/check.cjs) before installing the project copy.
+
+```sh
+gh skill preview ariel-hi/release-crawl-check release-crawl-check@v0.5.3
+gh skill install ariel-hi/release-crawl-check release-crawl-check --agent github-copilot --scope project --pin v0.5.3
+gh skill list --agent github-copilot --scope project
+```
+
+GitHub CLI 2.96 placed the folder under `.agents/skills/`. With Node 22 or later, check the helper locally from the repository root.
+
+```sh
+node .agents/skills/release-crawl-check/scripts/check.cjs --demo
+```
+
+In this fictional run, row 1 is marked indexed but its last recorded visit predates the release. Row 2 has a newer visit and is outside the index. Row 3 has no crawl date. The demo runs without a model call. For your own check, replace `--demo` with your deployment timestamp and the path to your saved inspection file. Keep the file outside the repository.
+
+</details>
+
 Did you use the report to close a release ticket or decide what to recheck? [Tell us privately](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor). Mention the skill and the decision. Leave out paths, URLs and client data.
 
 <details>
@@ -129,7 +150,7 @@ Check the exit code before using the file. After a failure the saved report belo
 
 ### Work offline
 
-[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.5.2/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.5.1).
+[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.5.3/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.5.3).
 
 Try the three-page example below, then select **Check my release**. The example dates clear and the time zones you selected before the example return. Use **Preview team update** to review the text before sharing it. If automatic copying is unavailable for a local file, select and copy the text manually. The checker doesn't store your report when you close the tab.
 
