@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zqk7Zyxc0peDJDlEkWn/D7jp5LQd+VvvwNC2n4OvBFA=' 'sha256-1NcTd7n0hQFkFV4HPNzi3xtgPwAvTj8Y2KfxZ1v/AY0='; style-src 'sha256-IqB0xpYJJcSs4qVcDGIoAckyVe1WmdUIEAnfK2Oj3kE='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zqk7Zyxc0peDJDlEkWn/D7jp5LQd+VvvwNC2n4OvBFA=' 'sha256-nopq3QKAzSlifbTZNUajwBwpkD8X+4Ad2uqW0m9cPNw='; style-src 'sha256-IqB0xpYJJcSs4qVcDGIoAckyVe1WmdUIEAnfK2Oj3kE='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Did Google recrawl your page? Free Release Crawl Check · Crawlmark</title>
   <meta name="description" content="Paste up to 200 Last crawl times from Google Search Console. Compare them with a release and copy a client update. Free, no uploads or sign-in.">
   <meta name="referrer" content="no-referrer">
@@ -191,7 +191,7 @@ footer strong{margin-right:auto}
 <body id="top">
   <header>
     <a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+CjxyZWN0IHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjciIGZpbGw9IiMxODI4MjciLz4KPHBhdGggZD0iTTI3IDlIMTVhOSA5IDAgMCAwIDAgMThoMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y3ZmFmOSIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KPHBhdGggZD0iTTE0IDE4aDEzIiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNC41Ii8+CjxwYXRoIGQ9Ik0yOCAxNHY4IiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNCIvPgo8L3N2Zz4K" alt="" width="32" height="32">Crawlmark</a>
-    <p class="tool-name">Release crawl check · Offline v0.5.6</p>
+    <p class="tool-name">Release crawl check · Offline v0.5.7</p>
     <nav aria-label="Main"><a href="#guide">How it works</a><a href="https://crawlmark.firebaseapp.com/" target="_blank" rel="noopener noreferrer">Dashboard <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a></nav>
   </header>
   <main>
@@ -207,6 +207,7 @@ footer strong{margin-right:auto}
           <button type="button" id="example" class="text">Try an example</button>
           <button type="button" id="leave-sample" class="text" hidden>Exit example</button>
         </div>
+        <p class="tip" id="example-hint" hidden>Type or paste to start your report. The example entries will clear. Check both time zones.</p>
         <div class="release">
           <div class="pair">
             <input id="release" type="datetime-local" step="1" required>
@@ -777,8 +778,16 @@ footer strong{margin-right:auto}
   const $ = id => document.getElementById(id);
   const pages = $('pages');
   const all = () => Array.from(pages.children);
-  // While the fictional example is open, keep only the user's zone choices.
+  // Keep the example out of the editable paste buffer. Even an insertion at
+  // the end of a line must never append real observations to fictional rows.
+  const exampleRows = '2024-09-02T11:30:00Z\tYes\n2024-09-03T09:00:00Z\tNo\n-\tUnknown';
+  const pasteHint = $('pasted').placeholder;
   let sampleZones = null;
+  function exampleMode(zones) {
+    sampleZones = zones;
+    $('leave-sample').hidden = $('start-own').hidden = $('example-hint').hidden = !zones;
+    $('pasted').placeholder = zones ? exampleRows : pasteHint;
+  }
   const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone.replaceAll('_', ' ');
   function showZone() {
     $('zone-note').hidden = $('release-zone').value === 'utc' && $('crawl-zone').value === 'utc';
@@ -837,21 +846,41 @@ footer strong{margin-right:auto}
     if (sampleZones) {
       $('release-zone').value = sampleZones.release;
       $('crawl-zone').value = sampleZones.crawl;
-      sampleZones = null;
+      exampleMode(null);
     }
     $('example').hidden = false;
-    $('leave-sample').hidden = $('start-own').hidden = true;
     showZone();
     pages.replaceChildren();
     addPage();
     inputMode(keepPaste);
+  }
+  function startEditing(target) {
+    // Keep the control being typed into mounted and the visible zones intact.
+    // A native reset here would discard the first real keystroke or paste.
+    exampleMode(null);
+    if (target !== $('release')) $('release').value = '';
+    for (const row of all()) {
+      const time = row.querySelector('.date');
+      const index = row.querySelector('.index');
+      const omit = row.querySelector('.missing');
+      if (target !== time && target !== index && target !== omit) {
+        row.remove();
+        continue;
+      }
+      if (target !== time) time.value = '';
+      if (target !== index) index.value = '';
+      if (target !== omit) omit.checked = false;
+      time.disabled = omit.checked;
+    }
+    if (all().length) numberPages();
+    else addPage();
   }
   function compare() {
     clearReport();
     try {
       const result = report({
         release: $('release').value, releaseZone: $('release-zone').value, crawlZone: $('crawl-zone').value,
-        pages: !$('batch').hidden ? pasteRows($('pasted').value) : all().map(el => ({
+        pages: !$('batch').hidden ? pasteRows(sampleZones ? exampleRows : $('pasted').value) : all().map(el => ({
           date: el.querySelector('.date').value,
           index: el.querySelector('.index').value,
           missing: el.querySelector('.missing').checked
@@ -893,8 +922,9 @@ footer strong{margin-right:auto}
     if ($('batch').hidden) inputMode(true);
     $('pasted').focus();
   });
-  $('check').addEventListener('input', () => {
+  $('check').addEventListener('input', ({target}) => {
     clearReport();
+    if (sampleZones && target !== $('release-zone') && target !== $('crawl-zone')) startEditing(target);
     // The example replaces both modes. Never overwrite an entered batch with it.
     if (!sampleZones) $('example').hidden = !!($('release').value || $('pasted').value ||
       all().some(el => el.querySelector('.date').value || el.querySelector('.missing').checked || el.querySelector('.index').value));
@@ -904,9 +934,8 @@ footer strong{margin-right:auto}
     const bulk = !$('batch').hidden;
     const zones = { release:$('release-zone').value, crawl:$('crawl-zone').value };
     reset();
-    sampleZones = zones;
+    exampleMode(zones);
     $('example').hidden = true;
-    $('leave-sample').hidden = $('start-own').hidden = false;
     $('release').value = '2024-09-02T14:00:00';
     $('release-zone').value = $('crawl-zone').value = 'utc';
     showZone();
@@ -914,7 +943,6 @@ footer strong{margin-right:auto}
     addPage('2024-09-02T11:30:00','yes');
     addPage('2024-09-03T09:00:00','no');
     addPage('', '', true);
-    $('pasted').value = '2024-09-02T11:30:00Z\tYes\n2024-09-03T09:00:00Z\tNo\n-\tUnknown';
     inputMode(bulk);
     compare();
   });
