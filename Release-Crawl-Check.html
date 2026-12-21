@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9SdWJQbiFmSeCFrObvZW40uxbxWG3MutTNVOnHXtXrw=' 'sha256-NK03qwcY02/R+bg30lRxIEH+ltXM4ZGy/HzZqzGGRIQ='; style-src 'sha256-IqB0xpYJJcSs4qVcDGIoAckyVe1WmdUIEAnfK2Oj3kE='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9SdWJQbiFmSeCFrObvZW40uxbxWG3MutTNVOnHXtXrw=' 'sha256-ryjJPp53E0CrFWcjJqb9cmG45/wMHYzuRS20NfN1/TY='; style-src 'sha256-IqB0xpYJJcSs4qVcDGIoAckyVe1WmdUIEAnfK2Oj3kE='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Did Google recrawl your page? Free Release Crawl Check · Crawlmark</title>
   <meta name="description" content="Paste up to 200 Last crawl times from Google Search Console. Compare them with a release and copy a client update. Free, no uploads or sign-in.">
   <meta name="referrer" content="no-referrer">
@@ -191,7 +191,7 @@ footer strong{margin-right:auto}
 <body id="top">
   <header>
     <a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+CjxyZWN0IHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjciIGZpbGw9IiMxODI4MjciLz4KPHBhdGggZD0iTTI3IDlIMTVhOSA5IDAgMCAwIDAgMThoMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y3ZmFmOSIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KPHBhdGggZD0iTTE0IDE4aDEzIiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNC41Ii8+CjxwYXRoIGQ9Ik0yOCAxNHY4IiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNCIvPgo8L3N2Zz4K" alt="" width="32" height="32">Crawlmark</a>
-    <p class="tool-name">Release crawl check · Offline v0.4.0</p>
+    <p class="tool-name">Release crawl check · Offline v0.4.1</p>
     <nav aria-label="Main"><a href="#guide">How it works</a><a href="https://crawlmark.firebaseapp.com/" target="_blank" rel="noopener noreferrer">Dashboard <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a></nav>
   </header>
   <main>
@@ -720,7 +720,8 @@ footer strong{margin-right:auto}
   const $ = id => document.getElementById(id);
   const pages = $('pages');
   const all = () => Array.from(pages.children);
-  let sample = false;
+  // While the fictional example is open, keep only the user's zone choices.
+  let sampleZones = null;
   const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone.replaceAll('_', ' ');
   function showZone() {
     $('zone-note').hidden = $('release-zone').value === 'utc' && $('crawl-zone').value === 'utc';
@@ -774,14 +775,19 @@ footer strong{margin-right:auto}
     return time;
   }
   function reset() {
-    sample = false;
+    const keepPaste = sampleZones !== null && !$('batch').hidden;
     $('check').reset();
+    if (sampleZones) {
+      $('release-zone').value = sampleZones.release;
+      $('crawl-zone').value = sampleZones.crawl;
+      sampleZones = null;
+    }
     $('example').hidden = false;
     $('leave-sample').hidden = $('start-own').hidden = true;
     showZone();
     pages.replaceChildren();
     addPage();
-    inputMode(false);
+    inputMode(keepPaste);
   }
   function compare() {
     clearReport();
@@ -794,7 +800,7 @@ footer strong{margin-right:auto}
           missing: el.querySelector('.missing').checked
         }))
       });
-      $('mode').textContent = sample ? 'Example report' : 'Your release report';
+      $('mode').textContent = sampleZones ? 'Example report' : 'Your release report';
       $('answer').textContent = result.answer;
       $('sub').textContent = result.sub;
       $('rows').classList.toggle('long',result.rows.length>4);
@@ -810,7 +816,7 @@ footer strong{margin-right:auto}
         item.append(title, detail);
         $('rows').append(item);
       }
-      $('manual').value = (sample ? 'Fictional example\n' : '') + result.summary;
+      $('manual').value = (sampleZones ? 'Fictional example\n' : '') + result.summary;
       $('empty').hidden = true;
       $('output').hidden = false;
       const target = $('result');
@@ -833,14 +839,15 @@ footer strong{margin-right:auto}
   $('check').addEventListener('input', () => {
     clearReport();
     // The example replaces both modes. Never overwrite an entered batch with it.
-    if (!sample) $('example').hidden = !!($('release').value || $('pasted').value ||
+    if (!sampleZones) $('example').hidden = !!($('release').value || $('pasted').value ||
       all().some(el => el.querySelector('.date').value || el.querySelector('.missing').checked || el.querySelector('.index').value));
   });
   $('check').addEventListener('submit', e => { e.preventDefault(); compare(); });
   $('example').addEventListener('click', () => {
     const bulk = !$('batch').hidden;
+    const zones = { release:$('release-zone').value, crawl:$('crawl-zone').value };
     reset();
-    sample = true;
+    sampleZones = zones;
     $('example').hidden = true;
     $('leave-sample').hidden = $('start-own').hidden = false;
     $('release').value = '2024-09-02T14:00:00';
