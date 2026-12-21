@@ -1,0 +1,4 @@
+interface:
+  display_name: "Crawlmark Release Crawl Check"
+  short_description: "Compare saved Google crawls with a production release"
+  default_prompt: "Use $release-crawl-check to compare saved Search Console inspections with my release time and draft a short update."

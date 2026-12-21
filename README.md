@@ -6,6 +6,8 @@
 
 Release Crawl Check is a browser tool from Crawlmark. No account or Google connection is needed to do the comparison. Use a production timestamp and saved Last crawl times from your own Search Console property. The checker does its calculations in your browser. It doesn't request indexing.
 
+Already have URL Inspection JSON? [Run a local indexing report with Node, Codex or Claude Code](#run-from-a-project-folder).
+
 ### Would you report five new indexed pages or two?
 
 In this [fictional weekly client report](https://crawlmark.firebaseapp.com/client-report.html), the indexed total goes from 44 to 49. Only two previously tracked pages gained indexed status. Another three appeared in the new spreadsheet with an indexed result. The report separates these changes and lists the checks to run next.
@@ -17,6 +19,30 @@ For your own report, [download the CSV templates](https://crawlmark.firebaseapp.
 If an inspection stopped early, [check what you can still tell a client](#did-indexing-improve-or-did-more-inspections-finish) using three totals.
 
 For a quick timing check, open the latest CSV in a spreadsheet and copy **F2:G57**. In [Release Crawl Check](https://crawlmark.firebaseapp.com/check.html), set the release to November 1, 2026 at noon UTC. Choose **Paste rows** and paste both columns. Of the 56 pages, 51 have a crawl since release and five have no recorded date. The total of 49 indexed pages answers a separate question.
+
+### Run from a project folder
+
+The [Release Crawl Check skill](skills/release-crawl-check/SKILL.md) includes a small Node.js 22 script. It reads saved Google Search Console URL Inspection responses or a tab-separated file and prints counts and row numbers. It makes no network requests. No package install needed.
+
+Download or clone this repository. From its root, run the demo, then replace the time and path in the second command with your own.
+
+```sh
+node skills/release-crawl-check/scripts/check.cjs --demo
+node skills/release-crawl-check/scripts/check.cjs 2026-10-06T12:00:00Z /path/to/inspections.json
+```
+
+The demo has three checks. Only row 2 has a visit since release. Row 1 is indexed but has an older visit. Row 3 has no crawl date.
+
+To reuse it with an agent, review and copy the whole [skill folder](skills/release-crawl-check) into your project's skills directory. Keep private files out of version control.
+
+| Tool | Copy the folder to | Invoke with |
+| --- | --- | --- |
+| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/release-crawl-check/` | `$release-crawl-check` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/release-crawl-check/` | `/release-crawl-check` |
+
+Give the agent the release time and a local file path. Ask for a two-sentence update and the row numbers to revisit. Your agent can see the prompt, file path and summary. Run the command yourself if those are confidential.
+
+Did you use the report to close a release ticket or decide what to recheck? [Tell us privately](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor). Mention the skill and the decision. Leave out paths, URLs and client data.
 
 ### Work offline
 
