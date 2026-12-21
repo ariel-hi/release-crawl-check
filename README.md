@@ -14,6 +14,8 @@ In this [fictional weekly client report](https://crawlmark.firebaseapp.com/clien
 
 [Explore the 56 pages](https://crawlmark.firebaseapp.com/#client-example) and choose **Compare snapshots** to see the 51 URLs in both checks. Open **Client brief** to preview the update. No sign-in or files needed.
 
+Working in Google Sheets? [Compare the two lists with formulas](https://bettersheets.co/blog/catch-false-seo-win-google-sheets) or use the dashboard. For the dashboard, keep the original CSV headers and put Yes or No in the **indexed** column. Leave missing results blank. Import each check separately.
+
 For your own report, [download the CSV templates](https://crawlmark.firebaseapp.com/client-report.html#try) and use two checks of the same release. For just the timing, use [one run from ROAST’s Google Sheet](#one-run-from-roasts-google-sheet) or a [bulk Excel export](#from-a-bulk-url-inspection-spreadsheet).
 
 If an inspection stopped early, [check what you can still tell a client](#did-indexing-improve-or-did-more-inspections-finish) using three totals. If you write the update for a client, [compare the free draft with a prepared report](#reporting-to-a-client).
@@ -79,7 +81,7 @@ Check the exit code before using the file. After a failure the saved report belo
 
 ### Work offline
 
-[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.5.0/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.5.0).
+[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.5.1/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.5.1).
 
 Try the three-page example below, then select **Check my release**. The example dates clear and the time zones you selected before the example return. Use **Preview team update** to review the text before sharing it. If automatic copying is unavailable for a local file, select and copy the text manually. The checker doesn't store your report when you close the tab.
 

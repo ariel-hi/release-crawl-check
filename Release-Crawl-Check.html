@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9SdWJQbiFmSeCFrObvZW40uxbxWG3MutTNVOnHXtXrw=' 'sha256-libD30RiTtSLCxVE1iGIUY4TmvCsCuZxJ1QaSPflBAM='; style-src 'sha256-IqB0xpYJJcSs4qVcDGIoAckyVe1WmdUIEAnfK2Oj3kE='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nP/k8s28a87t78EB9E+cu9Qdf4IN9Lhg5C38Qo1csSM=' 'sha256-libD30RiTtSLCxVE1iGIUY4TmvCsCuZxJ1QaSPflBAM='; style-src 'sha256-IqB0xpYJJcSs4qVcDGIoAckyVe1WmdUIEAnfK2Oj3kE='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Did Google recrawl your page? Free Release Crawl Check · Crawlmark</title>
   <meta name="description" content="Paste up to 200 Last crawl times from Google Search Console. Compare them with a release and copy a client update. Free, no uploads or sign-in.">
   <meta name="referrer" content="no-referrer">
@@ -191,7 +191,7 @@ footer strong{margin-right:auto}
 <body id="top">
   <header>
     <a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+CjxyZWN0IHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjciIGZpbGw9IiMxODI4MjciLz4KPHBhdGggZD0iTTI3IDlIMTVhOSA5IDAgMCAwIDAgMThoMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y3ZmFmOSIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KPHBhdGggZD0iTTE0IDE4aDEzIiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNC41Ii8+CjxwYXRoIGQ9Ik0yOCAxNHY4IiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNCIvPgo8L3N2Zz4K" alt="" width="32" height="32">Crawlmark</a>
-    <p class="tool-name">Release crawl check · Offline v0.5.0</p>
+    <p class="tool-name">Release crawl check · Offline v0.5.1</p>
     <nav aria-label="Main"><a href="#guide">How it works</a><a href="https://crawlmark.firebaseapp.com/" target="_blank" rel="noopener noreferrer">Dashboard <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a></nav>
   </header>
   <main>
@@ -480,6 +480,12 @@ footer strong{margin-right:auto}
     return rows;
   }
 
+  // Spreadsheet dropdowns use Yes/No. Exports always use true/false or a blank.
+  const csvFlags = new Map([
+    ['true', true], ['yes', true], ['false', false], ['no', false],
+    ['', null], ['unknown', null]
+  ]);
+
   function parseCSV(text) {
     const [first, ...rows] = csvRows(text);
     if (!first || !rows.length) fail('CSV needs a header and at least one page.');
@@ -499,9 +505,9 @@ footer strong{margin-right:auto}
         if (i && input[key] !== data[key]) fail(`${label} has a different ${key}. Use one release per file.`);
         input[key] = data[key];
       }
-      const flag = data.indexed?.trim().toLowerCase();
-      if (flag && flag !== 'true' && flag !== 'false') fail(`${label} indexed must be true, false or blank.`);
-      data.indexed = flag ? flag === 'true' : null;
+      const flag = (data.indexed ?? '').trim().toLowerCase();
+      if (!csvFlags.has(flag)) fail(`${label} indexed must be Yes, No, true, false, Unknown or blank.`);
+      data.indexed = csvFlags.get(flag);
       input.pages.push(data);
     }
     return input;
