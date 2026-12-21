@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9SdWJQbiFmSeCFrObvZW40uxbxWG3MutTNVOnHXtXrw=' 'sha256-PDyy1fAzi6Ya/SWvDe1BWoooAmoYk7FIlWLjxDEjTLg='; style-src 'sha256-Vwx8GWZ2CkvArhTJDuHGAQAp1Me4PaOdp1MAyB3hqnE='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9SdWJQbiFmSeCFrObvZW40uxbxWG3MutTNVOnHXtXrw=' 'sha256-88mY99/eUTvf20YALdiB97rSyfrv3rEEw9y3D++cZJg='; style-src 'sha256-Vwx8GWZ2CkvArhTJDuHGAQAp1Me4PaOdp1MAyB3hqnE='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Did Google recrawl your page? Free Release Crawl Check · Crawlmark</title>
-  <meta name="description" content="Paste up to 50 Last crawl times from Google Search Console. Compare them with a release and copy a client update. Free, no uploads or sign-in.">
+  <meta name="description" content="Paste up to 200 Last crawl times from Google Search Console. Compare them with a release and copy a client update. Free, no uploads or sign-in.">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="x-dns-prefetch-control" content="off">
   <meta property="og:title" content="Did Google crawl your update?">
@@ -163,7 +163,7 @@ footer strong{margin-right:auto}
   </header>
   <main>
     <div class="intro">
-      <p class="eyebrow">Release crawl check · Offline v0.1.0</p>
+      <p class="eyebrow">Release crawl check · Offline v0.2.0</p>
       <h1>Did Google crawl<br> your <em>update?</em></h1>
       <p>Compare your release time with Google Search Console’s last recorded crawl. A page can be indexed even if Google hasn’t revisited it since you shipped.</p>
     </div>
@@ -195,13 +195,13 @@ footer strong{margin-right:auto}
           <button type="button" id="add" class="text">+ Add another page</button>
         </div>
         <div id="batch" hidden>
-          <label for="pasted">Paste up to 50 crawl times</label>
+          <label for="pasted">Paste up to 200 crawl times</label>
           <p class="tip" id="paste-help">One row per page. Use a dash for a missing date. Leave out URLs and headers.</p>
           <textarea id="pasted" aria-describedby="paste-help paste-zone" spellcheck="false" autocomplete="off" rows="4" placeholder="2024-09-02 11:30:00&#10;2024-09-03T09:00:00Z&#10;-"></textarea>
           <p id="paste-zone" class="tip">Times with Z or an offset use that zone. Other rows use the zone selected above.</p>
           <details>
             <summary>Spreadsheet columns and date formats</summary>
-            <p>Copy just Last crawl, or include an adjacent column with Indexed, Not indexed, Yes, No or Unknown. A tab separates the two columns. A blank status stays unknown.</p>
+            <p>Copy Last crawl alone or with the index status in the next column. Use Yes/No, True/False or Indexed/Not indexed. A tab separates the columns. Leave an unknown status blank or type Unknown.</p>
             <p>Use <code>2024-09-02 11:30:00</code>, <code>2024-09-02T11:30:00Z</code> or <code>Sep 2, 2024, 11:30:00 AM</code>. Omitted seconds count as zero. For a missing date, use <code>-</code>.</p>
           </details>
         </div>
@@ -554,19 +554,23 @@ footer strong{margin-right:auto}
   // Only accept deliberately selected spreadsheet cells, never entire inspection exports.
   const months='jan feb mar apr may jun jul aug sep oct nov dec'.split(' ');
   const pad = n => String(n).padStart(2,'0');
-  const flags = new Map([['yes','yes'],['indexed','yes'],['no','no'],['not indexed','no'],['unknown',''],['','']]);
+  const maxPages = 200;
+  const flags = new Map([
+    ['yes','yes'], ['indexed','yes'], ['true','yes'],
+    ['no','no'], ['not indexed','no'], ['false','no'], ['unknown',''], ['','']
+  ]);
   function pasteRows(raw) {
     if (typeof raw !== 'string' || !raw.trim()) throw Error('Paste at least one crawl time. Use a dash for a missing date.');
-    if (raw.length > 8192) throw Error('Paste only crawl times and optional index status for up to 50 pages.');
+    if (raw.length > 16384) throw Error('Paste only crawl times and optional index status for up to ' + maxPages + ' pages.');
     const rows = raw.replace(/\r\n?/g,'\n').replace(/\n$/,'').split('\n');
-    if (rows.length > 50) throw Error('Paste at most 50 pages per report.');
+    if (rows.length > maxPages) throw Error('Paste at most ' + maxPages + ' pages per report.');
     return rows.map((line,i) => {
       const label = 'Row ' + (i+1);
       const cells = line.split('\t').map(s => s.trim());
       if (cells.length > 2) throw Error(label + ' has extra columns. Paste only the date and optional index status.');
       const [stamp, status=''] = cells;
       const index = flags.get(status.toLowerCase());
-      if (index === undefined) throw Error(label + ' needs Yes, No, Unknown or a blank in the second column.');
+      if (index === undefined) throw Error(label + ' needs Yes, No, True, False, Indexed, Not indexed, Unknown or a blank in the second column.');
       if (!stamp && cells.length===1) throw Error(label + ' is blank. Use a dash for a missing date.');
       if (!stamp || stamp === '-') return { missing:true, date:'', index };
       const iso = /^(\d{4}-\d\d-\d\d)[ T](\d\d:\d\d(?::\d\d(?:\.\d{1,9})?)?(?:Z|[+-]\d\d:\d\d)?)$/.exec(stamp);
@@ -581,7 +585,7 @@ footer strong{margin-right:auto}
 
   function report({ release, releaseZone, crawlZone, pages }, now = Date.now()) {
     const releasedAt = toUTC(release, releaseZone, 'the production time', now);
-    if (!Array.isArray(pages) || pages.length < 1 || pages.length > 50) throw Error('Check between 1 and 50 pages.');
+    if (!Array.isArray(pages) || pages.length < 1 || pages.length > maxPages) throw Error('Check between 1 and ' + maxPages + ' pages.');
     // Opaque placeholders keep the report model usable without collecting a URL.
     const results = engine.analyze({
       site: 'https://example.invalid', name: 'Manual check', checkedAt: new Date(now).toISOString(), releasedAt,
@@ -682,7 +686,7 @@ footer strong{margin-right:auto}
       remove.hidden = list.length === 1;
       remove.setAttribute('aria-label','Remove page ' + (i+1));
     });
-    $('add').disabled = list.length >= 50;
+    $('add').disabled = list.length >= maxPages;
   }
   function addPage(date='', index='', missing=false) {
     const el = $('page').content.cloneNode(true).querySelector('fieldset');

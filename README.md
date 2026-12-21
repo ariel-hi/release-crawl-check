@@ -12,9 +12,11 @@ In this [fictional weekly client report](https://crawlmark.firebaseapp.com/clien
 
 [Download both CSV templates and try the comparison](https://crawlmark.firebaseapp.com/client-report.html#try) in your browser. No sign-in required. Use two checks of the same release. A later deployment is a separate report.
 
+For a quick timing check, open the latest CSV in a spreadsheet and copy **F2:G57**. In [Release Crawl Check](https://crawlmark.firebaseapp.com/check.html), set the release to November 1, 2026 at noon UTC. Choose **Paste rows** and paste both columns. Of the 56 pages, 51 have a crawl since release and five have no recorded date. The total of 49 indexed pages answers a separate question.
+
 ### Work offline
 
-[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.1.0/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.1.0).
+[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.2.0/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.2.0).
 
 Try the three-page example below, then select **Reset** to enter your own production time. Use **Preview team update** to review the text before sharing it. If automatic copying is unavailable for a local file, select and copy the text manually. The checker doesn't store your report when you close the tab.
 
@@ -28,7 +30,7 @@ If you send release updates, try the [free two-release pilot](https://crawlmark.
 
 1. Choose a few important pages that changed together. Record when the deployment finished in production, including the time zone.
 2. In [Google URL Inspection](https://support.google.com/webmasters/answer/9012289?hl=en), open the saved result for each URL. Find **Last crawl** in **Page indexing**. The live test answers a different question.
-3. In the checker, choose the time zones and enter the dates. If you have a spreadsheet, select **Paste rows** and copy up to 50 crawl times, with an optional index status column.
+3. In the checker, choose the time zones and enter the dates. If you have a spreadsheet, select **Paste rows** and copy up to 200 crawl times, with an optional index status column. The checker accepts True/False, Yes/No and Indexed/Not indexed. Leave an unknown status blank.
 4. Copy the summary to your release ticket. Recheck after a few days if the latest recorded crawls still predate the release.
 
 ### Worked example
@@ -61,7 +63,7 @@ For the [sundios Excel export](https://github.com/sundios/Google-URL-Inspection-
 
 1. In a working copy, keep the pages from one release together. Paste the two formulas below into empty cells starting at **Q2**. Fill both columns down to the last page.
 2. If you see **Retry**, check that inspection first. An API request error leaves the page's crawl history unresolved. Retry failed requests before counting the batch.
-3. Copy **Q and R only**, up to 50 results without headers, into [Paste rows](https://crawlmark.firebaseapp.com/check.html). Leave URLs and inspection links in the workbook.
+3. Copy **Q and R only**, up to 200 results without headers, into [Paste rows](https://crawlmark.firebaseapp.com/check.html). Leave URLs and inspection links in the workbook.
 
 ```text
 =IF(OR(O2<>200,P2<>""),"Retry",IF(OR(G2="",G2="No Data"),"-",G2))	=IF(Q2="Retry","Unknown",IF(C2="PASS","Yes",IF(OR(C2="FAIL",C2="NEUTRAL"),"No","Unknown")))
