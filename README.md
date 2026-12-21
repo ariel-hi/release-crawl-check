@@ -16,7 +16,7 @@ For a quick timing check, open the latest CSV in a spreadsheet and copy **F2:G57
 
 ### Work offline
 
-[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.3.0/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.3.0).
+[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.3.1/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.3.1).
 
 Try the three-page example below, then select **Reset** to enter your own production time. Use **Preview team update** to review the text before sharing it. If automatic copying is unavailable for a local file, select and copy the text manually. The checker doesn't store your report when you close the tab.
 
@@ -70,7 +70,7 @@ A timestamp alone cannot establish which version Google saw, whether it indexed 
 
 ### From a bulk URL Inspection spreadsheet
 
-Keep rows with missing dates so page numbers still line up. The checker accepts `No Data`, `never` and a dash in the date column. Retry any API errors separately.
+Keep rows with missing dates so page numbers still line up. The checker accepts `No Data`, `never` and a dash such as `-`, `–` or `—` in the date column. Retry any API errors separately.
 
 For the [sundios Excel export](https://github.com/sundios/Google-URL-Inspection-tool/blob/main/gsc_inspect.py#L283-L303), check the headers first. You need **C** `verdict`, **G** `lastCrawlTime`, **O** `_status_code` and **P** `_error`. Use the page verdict, never the mobile result.
 
