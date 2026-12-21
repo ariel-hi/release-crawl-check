@@ -6,6 +6,12 @@
 
 Release Crawl Check is a browser tool from Crawlmark. No account or Google connection is needed to do the comparison. Use a production timestamp and saved Last crawl times from your own Search Console property. The checker does its calculations in your browser. It doesn't request indexing.
 
+### One Google crawl, two releases
+
+In our own rollout, Search Console showed the checker as indexed. Google had fetched the page about 14 minutes after launch and 20 minutes before a later report update. We matched the saved response to the earlier HTML using Firebase Hosting records. [Switch between the two releases](https://crawlmark.firebaseapp.com/indexed-before-update.html) to see what a client could reasonably conclude from each.
+
+If you send release updates, try the [free two-release pilot](https://crawlmark.firebaseapp.com/indexed-before-update.html#pilot). Compare the time you spend writing a client update twice, on different deployments. Keep the worksheet and any project details on your own device.
+
 ## Try this on your next release
 
 1. Choose a few important pages that changed together. Record when the deployment finished in production, including the time zone.
