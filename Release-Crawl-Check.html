@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zqk7Zyxc0peDJDlEkWn/D7jp5LQd+VvvwNC2n4OvBFA=' 'sha256-FdVUYYJPlzyZu/4o4mZ0mZtBaPkn8tG1T44QW7wRE1Y='; style-src 'sha256-IqB0xpYJJcSs4qVcDGIoAckyVe1WmdUIEAnfK2Oj3kE='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zqk7Zyxc0peDJDlEkWn/D7jp5LQd+VvvwNC2n4OvBFA=' 'sha256-gR7w7bEHQUr7QVBh2lQiWxFIagzK3wsI9CPtBxuSC80='; style-src 'sha256-IqB0xpYJJcSs4qVcDGIoAckyVe1WmdUIEAnfK2Oj3kE='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Did Google recrawl your page? Free Release Crawl Check · Crawlmark</title>
   <meta name="description" content="Paste up to 200 Last crawl times from Google Search Console. Compare them with a release and copy a client update. Free, no uploads or sign-in.">
   <meta name="referrer" content="no-referrer">
@@ -191,7 +191,7 @@ footer strong{margin-right:auto}
 <body id="top">
   <header>
     <a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+CjxyZWN0IHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjciIGZpbGw9IiMxODI4MjciLz4KPHBhdGggZD0iTTI3IDlIMTVhOSA5IDAgMCAwIDAgMThoMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y3ZmFmOSIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KPHBhdGggZD0iTTE0IDE4aDEzIiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNC41Ii8+CjxwYXRoIGQ9Ik0yOCAxNHY4IiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNCIvPgo8L3N2Zz4K" alt="" width="32" height="32">Crawlmark</a>
-    <p class="tool-name">Release crawl check · Offline v0.5.4</p>
+    <p class="tool-name">Release crawl check · Offline v0.5.5</p>
     <nav aria-label="Main"><a href="#guide">How it works</a><a href="https://crawlmark.firebaseapp.com/" target="_blank" rel="noopener noreferrer">Dashboard <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a></nav>
   </header>
   <main>
@@ -280,7 +280,7 @@ footer strong{margin-right:auto}
       <h2>Where to find Last crawl in Search Console</h2>
       <ol>
         <li><h3>Inspect the changed URL</h3><p>Open <a href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer">Search Console</a> for your property. Paste the full page address into the inspection bar.</p></li>
-        <li><h3>Read the saved result</h3><p>Expand <strong>Page indexing</strong> and look under <strong>Crawl</strong>. Use the saved Last crawl date. A live test checks the page now.</p></li>
+        <li><h3>Read the saved result</h3><p>Use an inspection collected after the release. Expand <strong>Page indexing</strong> and find <strong>Last crawl</strong> under <strong>Crawl</strong>. A live test checks the page now.</p></li>
         <li><h3>Compare the times</h3><p>Use the time your release finished. A crawl at or after that time counts as recent. If the date is missing, select <strong>No date</strong>.</p></li>
       </ol>
       <p>Matching times can’t prove which version Google saw. Check the saved HTML when available. <a href="https://support.google.com/webmasters/answer/9012289?hl=en" target="_blank" rel="noopener noreferrer">Google’s URL Inspection guide ↗</a></p>
@@ -702,9 +702,13 @@ footer strong{margin-right:auto}
     const sameDay = rows.filter(r => r.when === 'sameDay').length;
     const sameMinute = rows.filter(r => r.when === 'sameMinute').length;
     const missing = total - recent - older - sameDay - sameMinute;
-    const answer = total > 1 ? recent + ' of ' + total + (sameDay || sameMinute ? ' with a confirmed crawl since release' : ' crawled since release') :
-      recent ? 'Crawled since release' : older ? 'No newer crawl recorded' : 'Crawl timing unknown';
-    const sub = total > 1 ? older + (older===1 ? ' with an older crawl' : ' with older crawls') +
+    const timingUnknown = !older && !recent;
+    const answer = timingUnknown ? 'Crawl timing unknown' :
+      !recent ? 'No newer crawl recorded' :
+      total === 1 ? 'Crawled since release' :
+      recent + ' of ' + total + (sameDay || sameMinute || missing ? ' with a confirmed crawl since release' : ' crawled since release');
+    const sub = total > 1 && missing === total ? 'All ' + total + ' pages are missing a crawl date.' :
+      total > 1 ? older + (older===1 ? ' with an older crawl' : ' with older crawls') +
       (sameDay ? ' · ' + sameDay + ' on release day without a time' : '') +
       (sameMinute ? ' · ' + sameMinute + ' in the release minute without seconds' : '') + ' · ' + missing + ' without a date' :
       sameMinute ? 'The crawl and release share a minute. We need the seconds to compare them.' :
@@ -740,13 +744,15 @@ footer strong{margin-right:auto}
     if (withIndex && rows.some(r => r.when === 'recent' && r.indexed === null)) actions.push('Check the missing index status in Search Console.');
     if (sameDay) actions.push('Check exact times for release-day visits before counting them as post-release.');
     if (sameMinute) actions.push('Check the seconds for visits in the release minute.');
-    if (older || missing) actions.push('Recheck pages with older or missing crawl dates later.');
+    if (older || missing) actions.push('Recheck pages with older or missing crawl dates. Use inspections collected after the release.');
     if (!actions.length) actions.push(withIndex ? 'Check the saved HTML for the update if available.' : 'Check indexing separately in Search Console.');
     const summary = [
       'Release check · ' + releasedAt.replace('T',' ').replace('.000Z',' UTC'),
-      ...(total > 1 ? ['Of ' + total + ' pages checked, ' + recent + (recent === 1 ? ' has' : ' have') +
+      ...(total > 1 ? [timingUnknown ? 'Crawl timing is unknown for all ' + total + ' pages.' :
+        'Of ' + total + ' pages checked, ' + recent + (recent === 1 ? ' has' : ' have') +
         (sameDay || sameMinute ? ' a confirmed crawl since release.' : ' a recorded crawl since release.')] : []),
       ...windows,
+      ...(missing && !timingUnknown ? ['A missing date cannot tell us whether Google visited.'] : []),
       ...(!withIndex ? ['Index status was not supplied.'] : windows.length > 1 ? ['All pages — ' + breakdown(rows) + '.'] : []),
       '',
       ...actions,
