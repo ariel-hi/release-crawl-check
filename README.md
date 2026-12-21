@@ -47,6 +47,24 @@ Use a dash for a missing time. Dates with a Z or a numeric offset use their own 
 
 A timestamp alone cannot establish which version Google saw, whether it indexed the change, or whether rankings improved.
 
+### From a bulk URL Inspection spreadsheet
+
+One missing crawl date can break a batch. If your export uses `No Data`, turn it into a dash and keep the row so page numbers still line up.
+
+For the [sundios Excel export](https://github.com/sundios/Google-URL-Inspection-tool/blob/main/gsc_inspect.py#L283-L303), check the headers first. You need **C** `verdict`, **G** `lastCrawlTime`, **O** `_status_code` and **P** `_error`. Use the page verdict, never the mobile result.
+
+1. In a working copy, keep the pages from one release together. Paste the two formulas below into empty cells starting at **Q2**. Fill both columns down to the last page.
+2. If you see **Retry**, check that inspection first. An API request error leaves the page's crawl history unresolved. Retry failed requests before counting the batch.
+3. Copy **Q and R only**, up to 50 results without headers, into [Paste rows](https://crawlmark.firebaseapp.com/check.html). Leave URLs and inspection links in the workbook.
+
+```text
+=IF(OR(O2<>200,P2<>""),"Retry",IF(OR(G2="",G2="No Data"),"-",G2))	=IF(Q2="Retry","Unknown",IF(C2="PASS","Yes",IF(OR(C2="FAIL",C2="NEUTRAL"),"No","Unknown")))
+```
+
+The formulas use English function names and comma separators. Under [Google's page verdicts](https://developers.google.com/webmaster-tools/v1/urlInspection.index/UrlInspectionResult#Verdict), `PASS` maps to Yes, `FAIL` and `NEUTRAL` to No. All other verdicts stay unknown. A missing date stays missing even if the page has a verdict.
+
+[Did this save time on a real release?](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor) Tell us which step took longest. Please keep the workbook private.
+
 ## Copy this checklist into a release issue
 
 - [ ] Record the production time, time zone and changed pages.
