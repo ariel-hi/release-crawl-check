@@ -6,6 +6,12 @@
 
 Release Crawl Check is a browser tool from Crawlmark. No account or Google connection is needed to do the comparison. Use a production timestamp and saved Last crawl times from your own Search Console property. The checker does its calculations in your browser. It doesn't request indexing.
 
+### Work offline
+
+[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.1.0/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.1.0).
+
+Try the three-page example below, then select **Reset** to enter your own production time. Use **Preview team update** to review the text before sharing it. If automatic copying is unavailable for a local file, select and copy the text manually. The checker doesn't store your report when you close the tab.
+
 ### One Google crawl, two releases
 
 In our own rollout, Search Console showed the checker as indexed. Google had fetched the page about 14 minutes after launch and 20 minutes before a later report update. We matched the saved response to the earlier HTML using Firebase Hosting records. [Switch between the two releases](https://crawlmark.firebaseapp.com/indexed-before-update.html) to see what a client could reasonably conclude from each.
