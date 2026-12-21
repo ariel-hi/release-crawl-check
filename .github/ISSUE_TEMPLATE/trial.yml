@@ -5,7 +5,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for trying Release Crawl Check. This is public. Leave out all links, names, credentials, exports, dates, screenshots and contact details. Update the same issue if you try a second release.
+        **This issue is public.** Leave out links, names, credentials, exports, dates, screenshots and contact details. You can use the [private feedback form](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor) instead.
+
+        If you already opened an issue, add a comment there when you try a different release. Tell us what you reused or what changed.
   - type: dropdown
     id: role
     attributes:
@@ -21,6 +23,7 @@ body:
     id: trial
     attributes:
       label: How far did you get?
+      description: Checking the same deployment again counts as one release.
       options:
         - I looked at the example only
         - I started a real release but got stuck
@@ -33,22 +36,24 @@ body:
     id: outcome
     attributes:
       label: What did you do next, or where did you get stuck?
-      description: A sentence is enough. If you use a different tool or a spreadsheet, what works better about it?
+      description: One sentence is enough. What did you send, edit or skip? If you use a different method, what works better?
     validations:
       required: true
   - type: dropdown
     id: offer
     attributes:
-      label: Would you buy a recurring, client-ready report for up to five sites at US$29 per month?
-      description: Optional research question. There is no purchase or commitment.
+      label: Would you pay US$29 per month for a weekly client report for up to five sites?
+      description: You would supply release times and saved Search Console results. You would get an editable draft per site to review and send. This is research only. No purchase or commitment.
       options:
-        - "No"
-        - "Unsure or depends on the features"
-        - "Yes, I would pay that price"
-        - "Yes, please reply here about a pilot"
+        - "No, I would keep my current process"
+        - "Maybe, I would need to test it first"
+        - "Yes, I would pay US$29 per month"
+        - "Someone else decides what we buy"
   - type: checkboxes
     id: followup
     attributes:
-      label: Optional follow-up
+      label: Optional public replies
+      description: You can try the free pilot regardless of your answer about price. Leave both boxes empty if you want no follow-up.
       options:
+        - label: Please reply here with the free two-release pilot instructions.
         - label: You may ask me one follow-up question in this public issue.
