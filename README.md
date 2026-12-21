@@ -16,7 +16,7 @@ If you send release updates, try the [free two-release pilot](https://crawlmark.
 
 1. Choose a few important pages that changed together. Record when the deployment finished in production, including the time zone.
 2. In [Google URL Inspection](https://support.google.com/webmasters/answer/9012289?hl=en), open the saved result for each URL. Find **Last crawl** in **Page indexing**. The live test answers a different question.
-3. In the checker, choose the time zones and enter the dates. Mark missing dates as unknown. Add index status if available.
+3. In the checker, choose the time zones and enter the dates. If you have a spreadsheet, select **Paste rows** and copy up to 50 crawl times, with an optional index status column.
 4. Copy the summary to your release ticket. Recheck after a few days if the latest recorded crawls still predate the release.
 
 ### Worked example
@@ -28,6 +28,16 @@ A documentation release finished on September 2 at 14:00 UTC. All dates below ar
 | Install | Sep 2, 11:30 | Yes | The latest recorded crawl was before the release. |
 | Guides | Sep 3, 09:00 | No | Google crawled after release. Check why the page was excluded. |
 | Reference | No date | Unknown | There is no recorded time to compare. |
+
+Choose **Paste rows** and **Try an example** in the [checker](https://crawlmark.firebaseapp.com/check.html) to see these three rows. To use your own release, choose **Reset** first. Paste the dates without headers or URLs. A tab separates the optional second column.
+
+```text
+2024-09-02T11:30:00Z	Yes
+2024-09-03T09:00:00Z	No
+-	Unknown
+```
+
+Use a dash for a missing time. Dates with a Z or a numeric offset use their own time zone. For times like `2024-09-03 09:00:00` or `Sep 3, 2024, 9:00:00 AM`, select the matching zone above the rows. If your spreadsheet contains only a day, look up the time in the saved inspection or mark it missing. Guessing midnight can change the answer.
 
 A timestamp alone cannot establish which version Google saw, whether it indexed the change, or whether rankings improved.
 
