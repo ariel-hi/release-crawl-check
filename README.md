@@ -94,6 +94,15 @@ The formulas use English function names and comma separators. Under [Google's pa
 - [ ] Schedule the next inspection for older or missing crawl times.
 - [ ] Send an aggregate update without private URLs.
 
+### If the release moved URLs
+
+In this [three-product migration example](https://crawlmark.firebaseapp.com/page-with-redirect.html), every redirect works. Two destinations are indexed and two have a crawl since the switch. Only one meets both conditions. Try the three rows before deciding what to tell the client.
+
+- [ ] Verify that each old link reaches its intended destination. A “Page with redirect” result on the source can be expected.
+- [ ] Check the saved inspection of the destination separately. Compare its last crawl with the time the redirect went live.
+- [ ] Group destinations by switch time. Paste only dates and optional index statuses into the checker.
+- [ ] Separate pages waiting for a newer visit from those already crawled and excluded. Review canonical choices before closing the task.
+
 ## Help shape the next version
 
 We want to learn from developers, SEO consultants and agencies that ship frequently. [Tell us privately in Google Forms](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor) what happened after a release, even if you gave up. No sign-in is needed. Optionally leave a work email if you want a pilot invitation and one follow-up. Would a recurring, client-ready report for up to five sites be worth US$29 per month? There is no checkout or paid commitment.
