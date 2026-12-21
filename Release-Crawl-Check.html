@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9SdWJQbiFmSeCFrObvZW40uxbxWG3MutTNVOnHXtXrw=' 'sha256-mU8HRklkcPH/LCt/KBE5+sS3PqEJhoq6uD4j2WXgoFQ='; style-src 'sha256-Vwx8GWZ2CkvArhTJDuHGAQAp1Me4PaOdp1MAyB3hqnE='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9SdWJQbiFmSeCFrObvZW40uxbxWG3MutTNVOnHXtXrw=' 'sha256-qytfAqZP6Lx3P9ir/feP5Sh80dNpEfbFRAviiNglcg4='; style-src 'sha256-Vwx8GWZ2CkvArhTJDuHGAQAp1Me4PaOdp1MAyB3hqnE='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Did Google recrawl your page? Free Release Crawl Check · Crawlmark</title>
   <meta name="description" content="Paste up to 200 Last crawl times from Google Search Console. Compare them with a release and copy a client update. Free, no uploads or sign-in.">
   <meta name="referrer" content="no-referrer">
@@ -163,7 +163,7 @@ footer strong{margin-right:auto}
   </header>
   <main>
     <div class="intro">
-      <p class="eyebrow">Release crawl check · Offline v0.3.0</p>
+      <p class="eyebrow">Release crawl check · Offline v0.3.1</p>
       <h1>Did Google crawl<br> your <em>update?</em></h1>
       <p>Compare your release time with Google Search Console’s last recorded crawl. A page can be indexed even if Google hasn’t revisited it since you shipped.</p>
     </div>
@@ -203,7 +203,7 @@ footer strong{margin-right:auto}
             <summary>Spreadsheet columns and date formats</summary>
             <p>Copy Last crawl alone or with the index status in the next column. Use Yes/No, True/False or Indexed/Not indexed. A tab separates the columns. Leave an unknown status blank or type Unknown.</p>
             <p>Use <code>2024-09-02 11:30:00</code>, <code>2024-09-02T11:30:00Z</code> or <code>Sep 2, 2024, 11:30:00 AM</code>. Omitted seconds count as zero. A date without a time on release day stays uncertain. If you don’t know the source time zone, look up the full timestamp or use a dash.</p>
-            <p>For a missing date, use <code>-</code>. We also treat <code>never</code> and <code>No Data</code> as missing. Retry failed inspections separately.</p>
+            <p>For a missing date, use <code>-</code>, <code>–</code> or <code>—</code>. We also treat <code>never</code> and <code>No Data</code> as missing. Retry failed inspections separately.</p>
           </details>
         </div>
         <p id="error" role="alert" hidden></p>
@@ -573,7 +573,7 @@ footer strong{margin-right:auto}
       const index = flags.get(status.toLowerCase());
       if (index === undefined) throw Error(label + ' needs Yes, No, True, False, Indexed, Not indexed, Unknown or a blank in the second column.');
       if (!stamp && cells.length===1) throw Error(label + ' is blank. Use a dash for a missing date.');
-      if (!stamp || /^(?:-|never|no data)$/i.test(stamp)) return { missing:true, date:'', index };
+      if (!stamp || /^(?:[-–—−]|never|no data)$/i.test(stamp)) return { missing:true, date:'', index };
       if (/^\d{4}-\d\d-\d\d$/.test(stamp)) return { day:stamp, index };
       const iso = /^(\d{4}-\d\d-\d\d)[ T](\d\d:\d\d(?::\d\d(?:\.\d{1,9})?)?(?:Z|[+-]\d\d:\d\d)?)$/.exec(stamp);
       if (iso) return {date:iso[1]+'T'+iso[2],index};
@@ -637,7 +637,7 @@ footer strong{margin-right:auto}
     const older = rows.filter(r => r.when === 'older').length;
     const sameDay = rows.filter(r => r.when === 'sameDay').length;
     const missing = total - recent - older - sameDay;
-    const answer = total > 1 ? recent + ' of ' + total + (sameDay ? ' confirmed crawled since release' : ' crawled since release') :
+    const answer = total > 1 ? recent + ' of ' + total + (sameDay ? ' with a confirmed crawl since release' : ' crawled since release') :
       recent ? 'Crawled since release' : older ? 'No newer crawl recorded' : 'Crawl timing unknown';
     const sub = total > 1 ? older + (older===1 ? ' with an older crawl' : ' with older crawls') +
       (sameDay ? ' · ' + sameDay + ' on release day without a time' : '') + ' · ' + missing + ' without a date' :
