@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zqk7Zyxc0peDJDlEkWn/D7jp5LQd+VvvwNC2n4OvBFA=' 'sha256-gR7w7bEHQUr7QVBh2lQiWxFIagzK3wsI9CPtBxuSC80='; style-src 'sha256-IqB0xpYJJcSs4qVcDGIoAckyVe1WmdUIEAnfK2Oj3kE='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zqk7Zyxc0peDJDlEkWn/D7jp5LQd+VvvwNC2n4OvBFA=' 'sha256-1NcTd7n0hQFkFV4HPNzi3xtgPwAvTj8Y2KfxZ1v/AY0='; style-src 'sha256-IqB0xpYJJcSs4qVcDGIoAckyVe1WmdUIEAnfK2Oj3kE='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Did Google recrawl your page? Free Release Crawl Check · Crawlmark</title>
   <meta name="description" content="Paste up to 200 Last crawl times from Google Search Console. Compare them with a release and copy a client update. Free, no uploads or sign-in.">
   <meta name="referrer" content="no-referrer">
@@ -191,7 +191,7 @@ footer strong{margin-right:auto}
 <body id="top">
   <header>
     <a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+CjxyZWN0IHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjciIGZpbGw9IiMxODI4MjciLz4KPHBhdGggZD0iTTI3IDlIMTVhOSA5IDAgMCAwIDAgMThoMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y3ZmFmOSIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KPHBhdGggZD0iTTE0IDE4aDEzIiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNC41Ii8+CjxwYXRoIGQ9Ik0yOCAxNHY4IiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNCIvPgo8L3N2Zz4K" alt="" width="32" height="32">Crawlmark</a>
-    <p class="tool-name">Release crawl check · Offline v0.5.5</p>
+    <p class="tool-name">Release crawl check · Offline v0.5.6</p>
     <nav aria-label="Main"><a href="#guide">How it works</a><a href="https://crawlmark.firebaseapp.com/" target="_blank" rel="noopener noreferrer">Dashboard <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a></nav>
   </header>
   <main>
@@ -235,7 +235,7 @@ footer strong{margin-right:auto}
             <summary>Spreadsheet columns and date formats</summary>
             <p>Copy Last crawl alone or with the index status in the next column. Use Yes/No, True/False or Indexed/Not indexed. A tab separates the columns. Leave an unknown status blank or type Unknown.</p>
             <p>Using Screaming Frog? In a working copy, put <strong>Last Crawl</strong> first and <strong>Summary</strong> second. Use the export’s time zone. English results such as “URL is on Google, but has issues” keep the warning. Leave out Coverage and Indexability.</p>
-            <p>Use <code>2024-09-02 11:30:00</code>, <code>2024-09-02T11:30:00Z</code> or <code>Sep 2, 2024, 11:30:00 AM</code>. If the release falls inside a pasted minute, include seconds to tell which came first. A date without a time on release day stays uncertain. If you don’t know the source time zone, look up the full timestamp or use a dash.</p>
+            <p>Use <code>2024-09-02 11:30:00</code>, <code>2024-09-02T11:30:00Z</code> or <code>Sep 2, 2024, 11:30:00 AM</code>. Day first works too, as in <code>2 Sep 2024, 11:30 am</code> or <code>2 September 2024, 14:30:00</code>. Spell out the month or use year-month-day to avoid mixing up day and month. If the release falls inside a pasted minute, include seconds to tell which came first. A date without a time on release day stays uncertain. If you don’t know the source time zone, look up the full timestamp or use a dash.</p>
             <p>For a missing date, use <code>-</code>, <code>–</code> or <code>—</code>. We also treat <code>never</code> and <code>No Data</code> as missing. Retry failed inspections separately.</p>
           </details>
         </div>
@@ -599,7 +599,9 @@ footer strong{margin-right:auto}
   }
 
   // Only accept deliberately selected spreadsheet cells, never entire inspection exports.
-  const months='jan feb mar apr may jun jul aug sep oct nov dec'.split(' ');
+  const months=new Map([['sept',9]]);
+  'january february march april may june july august september october november december'
+    .split(' ').forEach((name,i)=>months.set(name,i+1).set(name.slice(0,3),i+1));
   const pad = n => String(n).padStart(2,'0');
   const maxPages = 200;
   const flags = new Map([
@@ -633,11 +635,18 @@ footer strong{margin-right:auto}
         const time=minute ? iso[2].slice(0,5)+':00'+iso[2].slice(5) : iso[2];
         return {date:iso[1]+'T'+time,minute,...result};
       }
-      const en = /^([a-z]{3}) (\d{1,2}), (\d{4}), (\d{1,2}):(\d\d)(?::(\d\d))? (am|pm)$/i.exec(stamp.replace(/\s+/g,' '));
-      const month = en ? months.indexOf(en[1].toLowerCase()) + 1 : 0;
-      if (!month || +en[4]<1 || +en[4]>12) throw Error(label + ' needs a date like 2026-01-26 or a timestamp like 2026-01-26 14:30:00. Leave out headers, URLs and other data.');
-      const hour = +en[4] % 12 + (en[7].toLowerCase()==='pm' ? 12 : 0);
-      return {date:en[3]+'-'+pad(month)+'-'+pad(en[2])+'T'+pad(hour)+':'+en[5]+':'+(en[6]||'00'),minute:!en[6],...result};
+      // A written month makes the day order explicit. Never guess for 05/11/2026.
+      const text=stamp.replace(/\s+/g,' ');
+      const named=/^(?:(\d{1,2}) ([a-z]{3,9})|([a-z]{3,9}) (\d{1,2}),) (\d{4})(?:(?:, | at | )(\d{1,2}):(\d\d)(?::(\d\d))?(?: ([ap]m|[ap]\.m\.))?)?$/i.exec(text);
+      if (!named) throw Error(label + ' needs a date like 2026-01-26 or a timestamp like 2026-01-26 14:30:00. Leave out headers, URLs and other data.');
+      const [,dayFirst,monthAfter,monthBefore,dayAfter,year,hour,minutes,seconds,period]=named;
+      const month=months.get((monthAfter||monthBefore).toLowerCase());
+      if (!month) throw Error(label + ' needs an English month name or a date like 2026-01-26.');
+      const day=year+'-'+pad(month)+'-'+pad(dayFirst||dayAfter);
+      if (hour===undefined) return {day,...result};
+      if (period && (+hour<1 || +hour>12)) throw Error(label + ' needs an hour from 1 to 12 with AM or PM.');
+      const h=period ? +hour%12 + (period[0].toLowerCase()==='p' ? 12 : 0) : +hour;
+      return {date:day+'T'+pad(h)+':'+minutes+':'+(seconds||'00'),minute:!seconds,...result};
     });
   }
 

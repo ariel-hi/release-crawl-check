@@ -99,11 +99,11 @@ Give the agent the release time and a local file path. Ask for a two-sentence up
 <details>
 <summary>Try the skill in a GitHub Copilot project</summary>
 
-In a clean Git repository, use [GitHub CLI](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) with `gh skill` support. Preview the instructions and [review the Node script](https://github.com/ariel-hi/release-crawl-check/blob/v0.5.5/skills/release-crawl-check/scripts/check.cjs) before installing the project copy.
+In a clean Git repository, use [GitHub CLI](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) with `gh skill` support. Preview the instructions and [review the Node script](https://github.com/ariel-hi/release-crawl-check/blob/v0.5.6/skills/release-crawl-check/scripts/check.cjs) before installing the project copy.
 
 ```sh
-gh skill preview ariel-hi/release-crawl-check release-crawl-check@v0.5.5
-gh skill install ariel-hi/release-crawl-check release-crawl-check --agent github-copilot --scope project --pin v0.5.5
+gh skill preview ariel-hi/release-crawl-check release-crawl-check@v0.5.6
+gh skill install ariel-hi/release-crawl-check release-crawl-check --agent github-copilot --scope project --pin v0.5.6
 gh skill list --agent github-copilot --scope project
 ```
 
@@ -154,7 +154,7 @@ Check the exit code before using the file. After a failure the saved report belo
 
 ### Work offline
 
-[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.5.5/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.5.5).
+[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.5.6/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.5.6).
 
 Try the three-page example below, then select **Check my release**. The example dates clear and the time zones you selected before the example return. Use **Preview team update** to review the text before sharing it. If automatic copying is unavailable for a local file, select and copy the text manually. The checker doesn't store your report when you close the tab.
 
@@ -189,7 +189,7 @@ Choose **Paste rows** and **Try an example** in the [checker](https://crawlmark.
 -	Unknown
 ```
 
-For times like `2024-09-03 09:00:00` or `Sep 3, 2024, 9:00:00 AM`, select the source time zone above the rows. Times with a Z or a numeric offset use their own zone. Use a dash if the date or time zone is unknown.
+For times like `2024-09-03 09:00:00` or `Sep 3, 2024, 9:00:00 AM`, select the source time zone above the rows. Times with a Z or a numeric offset use their own zone. You can also paste `3 Sep 2024, 9:00 am` or `3 September 2024, 09:00:00`. Numeric dates with slashes are ambiguous. Use YYYY-MM-DD instead. Use a dash if the date or time zone is unknown.
 
 ### When a spreadsheet shows dates without times
 

@@ -104,6 +104,8 @@ function readLine(row, label) {
   const flags = new Map([['yes','indexed'],['no','outside'],['','unknown'],['unknown','unknown']]);
   const flag = flags.get(value.toLowerCase());
   if (cells.length>2 || !flag || !stamp) reject(label + ' needs a timestamp or dash and optional tab-separated Yes, No or Unknown.');
+  if (/^(?:\d{1,2}\s+[a-z]{3,9}|[a-z]{3,9}\s+\d{1,2},)\s+\d{4}\b/i.test(stamp))
+    reject(label + ' needs an ISO timestamp with Z or a numeric offset. For a local date, use Paste rows in the browser and select the source time zone.');
   return [stamp === '-' ? null : stamp, flag];
 }
 
