@@ -59,6 +59,9 @@ function inspections(raw) {
   const data=parseSavedJSON(raw);
   const single=record(data) && ('inspectionResult' in data || 'error' in data);
   if (!record(data) && !Array.isArray(data)) reject('Expected a response, an array of responses or a URL-to-response map.');
+  if (!single && record(data) && 'rowCount' in data && Array.isArray(data.data)) {
+    reject('This JSON is a batch table. Use raw URL Inspection responses, or resolve any errors and save lastCrawlTime as a headerless .tsv with a dash for a missing date.');
+  }
   const keys=record(data) && !single ? Object.keys(data) : null;
   const rows=keys ? Object.values(data) : single ? [data] : data;
   if (rows.length>200) reject('Use 1 to 200 checks from one release.');

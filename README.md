@@ -6,7 +6,7 @@
 
 Release Crawl Check is a browser tool from Crawlmark. No account or Google connection is needed to do the comparison. Use a production timestamp and saved Last crawl times from your own Search Console property. The checker does its calculations in your browser. It doesn't request indexing.
 
-Already have URL Inspection JSON? [Run a local indexing report with Node, Codex or Claude Code](#run-from-a-project-folder).
+**Try it on your own release** · [Check three pages without a file](https://crawlmark.firebaseapp.com/client-report.html#own) · [Use a saved inspection with Node, Codex or Claude Code](#run-from-a-project-folder) · [Compare client reporting options](#reporting-to-a-client)
 
 ### Would you report five new indexed pages or two?
 
@@ -37,7 +37,26 @@ The demo has three checks. Only row 2 has a visit since release. Row 1 is indexe
 
 Use one result per changed page. When retrying a failed inspection, replace that entry in your local file. Appending the retry can hide a failure or count one page twice.
 
-For JSON, use a map keyed by the requested URL or an array with an `inspectionUrl` on each response. The checker stops on duplicate JSON keys, repeated inspection URLs and conflicts between a map key and its `inspectionUrl`. It leaves the addresses out of the error message. If you only have raw responses without addresses or anonymous spreadsheet rows, check for duplicates in the source list first.
+For JSON, start with one saved Google response containing `inspectionResult.indexStatusResult`. For several pages, use a map keyed by the requested URL or an array with an `inspectionUrl` on each response. The checker stops on duplicate JSON keys, repeated inspection URLs and conflicts between a map key and its `inspectionUrl`. It leaves the addresses out of the error message. For anonymous rows, check for duplicates in the source list first.
+
+<details>
+<summary>Which gsccli file can I use?</summary>
+
+With [gsccli’s single URL command](https://github.com/yoda-digital/gsccli/blob/ee61255c622edf1cbe2df416478c511932e4edeb/src/commands/inspect/url.ts), the `-f json` option returns the Google response. Give that saved JSON file to the checker.
+
+The [batch command](https://github.com/yoda-digital/gsccli/blob/ee61255c622edf1cbe2df416478c511932e4edeb/src/commands/inspect/batch.ts) produces a table. For a timing check, first resolve any rows with an `error`. Confirm one successful check per changed page. Copy only the `lastCrawlTime` column in the same order to a local `.tsv` file without a header. Keep each time zone. Use a dash for a successful inspection without a date.
+
+For example, save these fictional rows as `visits.tsv`.
+
+```text
+2026-10-06T11:59:59Z
+2026-10-06T12:15:00Z
+-
+```
+
+Run `node skills/release-crawl-check/scripts/check.cjs 2026-10-06T12:00:00Z visits.tsv`. Only the second visit came after deployment. All three index statuses are unknown because this file contains dates alone. Keep the source table private to match row numbers later.
+
+</details>
 
 To reuse it with an agent, review and copy the whole [skill folder](skills/release-crawl-check) into your project's skills directory. Keep private files out of version control.
 
