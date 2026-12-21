@@ -44,6 +44,39 @@ Give the agent the release time and a local file path. Ask for a two-sentence up
 
 Did you use the report to close a release ticket or decide what to recheck? [Tell us privately](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor). Mention the skill and the decision. Leave out paths, URLs and client data.
 
+<details>
+<summary>Keep the last successful report when a job fails</summary>
+
+An API error in even one row stops the checker with exit code 1 and empty output. A valid inspection without a crawl date still counts. In Bash, a pipeline can hide the checker's exit code. Redirecting straight to `report.json` empties that file before the check starts.
+
+For scheduled jobs, save this as `save-report.cjs` in the project root. Run one job at a time. It replaces **report.json** in the working directory only after a successful check. Keep the input in a different file.
+
+```js
+const fs = require('node:fs');
+const { spawnSync } = require('node:child_process');
+const checker = 'skills/release-crawl-check/scripts/check.cjs';
+const args = process.argv.slice(2);
+const { resolve } = require('node:path');
+if (args.length !== 2 || resolve(args[1]).toLowerCase() === resolve('report.json').toLowerCase()) {
+  console.error('Supply a release time and an input file separate from report.json.');
+  process.exit(1);
+}
+const result = spawnSync(process.execPath, [checker, ...args],
+  { stdio: ['ignore', 'pipe', 'inherit'] });
+if (result.status !== 0 || !result.stdout?.length) process.exit(result.status || 1);
+const temp = './report.json.' + require('node:crypto').randomUUID();
+fs.writeFileSync(temp, result.stdout, { flag: 'wx', mode: 0o600 });
+fs.renameSync(temp, './report.json');
+```
+
+```sh
+node save-report.cjs 2026-10-06T12:00:00Z /path/to/inspections.json
+```
+
+Check the exit code before using the file. After a failure the saved report belongs to an earlier run. Row numbers only identify entries in the original file. Use a stable local identifier to retry the right page in your inspection tool, then rerun the full batch. Keep the mapping private.
+
+</details>
+
 ### Work offline
 
 [Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.5.0/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.5.0).
