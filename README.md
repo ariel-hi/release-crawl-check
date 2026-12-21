@@ -10,7 +10,9 @@ Release Crawl Check is a browser tool from Crawlmark. No account or Google conne
 
 In this [fictional weekly client report](https://crawlmark.firebaseapp.com/client-report.html), the indexed total goes from 44 to 49. Only two previously tracked pages gained indexed status. Another three appeared in the new spreadsheet with an indexed result. The report separates these changes and lists the checks to run next.
 
-[Download both CSV templates and try the comparison](https://crawlmark.firebaseapp.com/client-report.html#try) in your browser. No sign-in required. Use two checks of the same release. A later deployment is a separate report.
+[Explore the 56 pages](https://crawlmark.firebaseapp.com/#client-example) and choose **Compare snapshots** to see the 51 URLs in both checks. Open **Client brief** to preview the update. No sign-in or files needed.
+
+For your own report, [download the CSV templates](https://crawlmark.firebaseapp.com/client-report.html#try) and use two checks of the same release. For just the timing, use [one run from ROAST’s Google Sheet](#one-run-from-roasts-google-sheet) or a [bulk Excel export](#from-a-bulk-url-inspection-spreadsheet).
 
 For a quick timing check, open the latest CSV in a spreadsheet and copy **F2:G57**. In [Release Crawl Check](https://crawlmark.firebaseapp.com/check.html), set the release to November 1, 2026 at noon UTC. Choose **Paste rows** and paste both columns. Of the 56 pages, 51 have a crawl since release and five have no recorded date. The total of 49 indexed pages answers a separate question.
 
@@ -67,6 +69,24 @@ never
 Only the September 3 visit clearly followed the release. September 1 was earlier. September 2 stays separate until you have the exact time. The last row has no recorded date. A missing date alone cannot establish whether Google visited.
 
 A timestamp alone cannot establish which version Google saw, whether it indexed the change, or whether rankings improved.
+
+### One run from ROAST's Google Sheet
+
+[ROAST’s inspection tool](https://weareroast.com/resources/tools/google-inspection-api-tool/) adds a row for each check. A page checked daily can appear seven times in a week. To count each changed page once, start with a single completed run after deployment.
+
+1. On a new tab in the same workbook, copy the **Data** headers and up to 200 rows as values in **A:V**. Include only the URLs from one release and one Run ID. Compare the list with your deployment log to catch omitted pages. Leave the original Data tab intact.
+2. Check the [column layout](https://github.com/Roast-Labs/Search-Console-URL-Inspection-API-Google-Sheet/blob/2fe8d70ba1813391654c4f28329b6a27f97c4ef5/src/00_Constants.gs#L162-L185). **A** is Run ID, **C** URL, **F** Indexing Verdict, **M** Last Crawl Time, **T** HTTP Status and **V** Error. **B** records when the inspection ran.
+3. Paste the three tab-separated formulas below into **W2**. Fill **W:Y** down to the last result. They use English function names and comma separators.
+
+```text
+=IF(OR(A2="",C2=""),"Missing key",IF(A2<>$A$2,"Mixed runs",IF(SUMPRODUCT(--EXACT($C$2:$C$201,C2))>1,"Duplicate",IF(OR(T2<>200,V2<>""),"Retry",IF(AND(M2<>"",OR(COUNT(M2)=0,M2<=0)),"Check date","Ready")))))	=IF(W2<>"Ready",W2,IF(M2="","-",TEXT(M2,"yyyy-mm-dd hh:mm:ss")))	=IF(W2<>"Ready","Unknown",IF(F2="PASS","Yes",IF(OR(F2="FAIL",F2="NEUTRAL"),"No","Unknown")))
+```
+
+Every row in **W** should say **Ready**. Resolve mixed runs, missing keys, exact duplicate URLs and invalid dates first. **Retry** means the inspection needs review. A blank crawl time in a successful result stays unknown.
+
+Copy **X:Y** without headers into [Paste rows](https://crawlmark.firebaseapp.com/check.html). Leave the URLs in Sheets. Choose UTC for a UTC sheet, or Local time if the spreadsheet and your device use the same time zone. If neither applies, get timestamps with explicit offsets first.
+
+For example, if you shipped at 14:00:00, a crawl at 13:59:59 is too early even if the page is indexed. A crawl at 14:00:00 counts. If the date was lost during export, check the original cell before drawing a conclusion.
 
 ### From a bulk URL Inspection spreadsheet
 
