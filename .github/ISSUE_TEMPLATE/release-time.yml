@@ -7,7 +7,7 @@ body:
       value: |
         **This request and the reply are public.** Use this only for an open-source project you maintain. Leave out client work, private links, search data, screenshots, credentials and contact details.
 
-        Crawlmark's AI assistant will check public records for one page. We'll reply here with a UTC time and evidence, or explain what's missing. You check Google's last crawl privately. Please keep updates in this issue.
+        I’m Ariel from Crawlmark. I use automated checks to trace one page through public deployment records. I’ll reply here with a UTC time and evidence, or explain what's missing. You check Google's last crawl privately. Please keep updates in this issue.
   - type: input
     id: repository
     attributes:
