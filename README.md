@@ -14,7 +14,9 @@ In this [fictional weekly client report](https://crawlmark.firebaseapp.com/clien
 
 [Explore the 56 pages](https://crawlmark.firebaseapp.com/#client-example) and choose **Compare snapshots** to see the 51 URLs in both checks. Open **Client brief** to preview the update. No sign-in or files needed.
 
-Working in Google Sheets? [Compare the two lists with formulas](https://bettersheets.co/blog/catch-false-seo-win-google-sheets) or use the dashboard. Keep the original CSV headers. For **indexed**, use Yes/No or true/false. Leave missing results blank.
+[Download both sample CSVs](https://crawlmark.firebaseapp.com/client-report.html#try) and open **Compare these files in Google Sheets**. I included a formula for all 56 rows. Look for **Gained** on articles 45 and 46.
+
+For your own files, keep the original CSV headers. For **indexed**, use Yes/No or true/false. Leave missing results blank.
 
 **Compare two saved checks of one release** · [Download the CSV templates](https://crawlmark.firebaseapp.com/client-report.html#try). To try your own pages, [replace the sample rows](https://crawlmark.firebaseapp.com/client-report.html#own) in both files. Keep them on your device.
 
