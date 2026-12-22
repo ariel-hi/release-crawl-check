@@ -261,7 +261,15 @@ The Dota 2 Mod Manager project [changed two homepages, the facts page and the do
 
 Row 4 is the one to revisit. By November 23, the docs page had a November 19 visit on record. That settles the timing question. It can’t tell us which version Google saw or when the first visit happened.
 
-We ran this comparison independently from public data. The project’s [reporting script](https://github.com/dota2modmanager/dota2-mod-manager/blob/dec62395a3bd246e25c040e6c5c1113fb2a0e7f6/tools/seo-report.mjs) keeps only the date from Google’s [UTC timestamp](https://developers.google.com/webmaster-tools/v1/urlInspection.index/UrlInspectionResult#IndexStatusInspectionResult). A visit on release day would need an exact time.
+**Did Google visit all four pages in the first 14 days?** Start with the November 23 report alone.
+
+I can confirm only the docs page from that row. The cutoff was November 21 at 08:49:07 UTC. Both homepages show later dates. The facts page shows November 21 without a time.
+
+Now look at November 16. Both homepages had a visit that day and the facts page had one on November 9. Together, the two reports confirm all four.
+
+Save each dated check. A newer visit can replace the one you need to show a client.
+
+I used public data for this Crawlmark example. The project’s [reporting script](https://github.com/dota2modmanager/dota2-mod-manager/blob/dec62395a3bd246e25c040e6c5c1113fb2a0e7f6/tools/seo-report.mjs) keeps only the date from Google’s [UTC timestamp](https://developers.google.com/webmaster-tools/v1/urlInspection.index/UrlInspectionResult#IndexStatusInspectionResult). A visit on release day would need an exact time.
 
 **Try one release of your own.** Set the time zones for your data, enter the actual release time and paste your saved dates and index results. [Did this change which pages you’d recheck?](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor) Mention the four-page example and what you decided, even if nothing changed. Leave out URLs and client details.
 
