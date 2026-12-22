@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zqk7Zyxc0peDJDlEkWn/D7jp5LQd+VvvwNC2n4OvBFA=' 'sha256-6Dcx2pTKpzEvxTbUpPJQYGthdUcD+1UBL/dA7kHh1SE='; style-src 'sha256-IqB0xpYJJcSs4qVcDGIoAckyVe1WmdUIEAnfK2Oj3kE='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zqk7Zyxc0peDJDlEkWn/D7jp5LQd+VvvwNC2n4OvBFA=' 'sha256-a0c2qgBcjqchagNpdAl/GKcMN2xdpx1KZ2lo1PCNQJ0='; style-src 'sha256-F1ZvFLZU6OEkR7EGbIJTpe9ZyAu8FOc6Jlp9ysCd1WY='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Did Google recrawl your page? Free Release Crawl Check · Crawlmark</title>
-  <meta name="description" content="Paste up to 200 Last crawl times from Google Search Console. Compare them with a release and copy a client update. Free, no uploads or sign-in.">
+  <meta name="description" content="Paste up to 200 URLs and Last crawl dates from Search Console. See which pages still need a recrawl check and copy a summary without URLs.">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="x-dns-prefetch-control" content="off">
   <meta property="og:title" content="Did Google crawl your update?">
@@ -111,6 +111,9 @@ aside a{display:inline-block;font-size:.9rem;font-weight:550;margin-top:20px}
 #answer{margin-top:18px}
 ul{list-style:none;padding:0;margin:16px 0}
 #rows.long{max-height:19rem;overflow-y:auto;scrollbar-color:var(--mint) var(--panel);padding-right:8px}
+#rows bdi{display:block;overflow-wrap:anywhere;margin-bottom:4px;color:var(--pale);font-size:.875rem}
+#unconfirmed{color:var(--mint);font-size:.9rem;text-align:left;text-decoration:underline;text-underline-offset:3px;min-height:40px}
+@media print{#rows bdi,#pasted,#unconfirmed{display:none}}
 ul li{position:relative;font-size:.9375rem;border-top:1px solid #ffffff31;padding:12px 0 12px 18px}
 ul li:before{content:"";background:#c7d1d5;position:absolute;left:0;top:19px;width:8px;height:8px;border-radius:50%}
 ul li.recent:before{background:var(--mint)}
@@ -191,7 +194,7 @@ footer strong{margin-right:auto}
 <body id="top">
   <header>
     <a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+CjxyZWN0IHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjciIGZpbGw9IiMxODI4MjciLz4KPHBhdGggZD0iTTI3IDlIMTVhOSA5IDAgMCAwIDAgMThoMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y3ZmFmOSIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KPHBhdGggZD0iTTE0IDE4aDEzIiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNC41Ii8+CjxwYXRoIGQ9Ik0yOCAxNHY4IiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNCIvPgo8L3N2Zz4K" alt="" width="32" height="32">Crawlmark</a>
-    <p class="tool-name">Release crawl check · Offline v0.5.8</p>
+    <p class="tool-name">Release crawl check · Offline v0.5.9</p>
     <nav aria-label="Main"><a href="#guide">How it works</a><a href="https://crawlmark.firebaseapp.com/" target="_blank" rel="noopener noreferrer">Dashboard <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a></nav>
   </header>
   <main>
@@ -228,12 +231,13 @@ footer strong{margin-right:auto}
           <button type="button" id="add" class="text">+ Add another page</button>
         </div>
         <div id="batch" hidden>
-          <label for="pasted">Paste up to 200 crawl dates or times</label>
-          <p class="tip" id="paste-help">One row per page. Leave out URLs and headers. Use a dash for a missing date.</p>
+          <label for="pasted">Paste up to 200 pages from one release</label>
+          <p class="tip" id="paste-help">Copy <strong>URL</strong> and <strong>Last crawl</strong> from a spreadsheet, or paste just the dates. Use a dash for a missing date. Crawlmark doesn’t look up dates.</p>
           <textarea id="pasted" aria-describedby="paste-help paste-zone" spellcheck="false" autocomplete="off" rows="4" placeholder="2024-09-02 11:30:00&#10;2024-09-03T09:00:00Z&#10;-"></textarea>
           <p id="paste-zone" class="tip">Choose the source time zone above. Times with Z or an offset use their own zone. A date like 2024-09-02 counts only if it falls before or after release day.</p>
           <details>
             <summary>Spreadsheet columns and date formats</summary>
+            <p>For page labels, start each row with a full URL like <code>https://example.org/guide</code>. Leave out login details, queries and fragments. Use each URL once. The URLs appear only in your results.</p>
             <p>Copy Last crawl alone or with the index status in the next column. Use Yes/No, True/False or Indexed/Not indexed. A tab separates the columns. Leave an unknown status blank or type Unknown.</p>
             <p>Using Screaming Frog? In a working copy, put <strong>Last Crawl</strong> first and <strong>Summary</strong> second. Use the export’s time zone. English results such as “URL is on Google, but has issues” keep the warning. Leave out Coverage and Indexability.</p>
             <p>Use <code>2024-09-02 11:30:00</code>, <code>2024-09-02T11:30:00Z</code> or <code>Sep 2, 2024, 11:30:00 AM</code>. Day first works too, as in <code>2 Sep 2024, 11:30 am</code> or <code>2 September 2024, 14:30:00</code>. Spell out the month or use year-month-day to avoid mixing up day and month. If the release falls inside a pasted minute, include seconds to tell which came first. A date without a time on release day stays uncertain. If you don’t know the source time zone, look up the full timestamp or use a dash.</p>
@@ -265,6 +269,7 @@ footer strong{margin-right:auto}
           <div class="example-title"><p id="mode"></p><button type="button" id="start-own" hidden>Check my release</button></div>
           <h2 id="answer"></h2>
           <p id="sub"></p>
+          <button type="button" id="unconfirmed" aria-controls="rows" hidden></button>
           <ul id="rows"></ul>
           <details id="preview">
             <summary>Preview team update</summary>
@@ -272,7 +277,7 @@ footer strong{margin-right:auto}
           </details>
           <button type="button" id="copy">Copy team update</button>
           <p id="copy-status" role="status"></p>
-          <p class="tip">Includes counts and next steps. Individual crawl times stay private.</p>
+          <p class="tip">The update covers all pages. URLs and individual crawl times stay private.</p>
           <a href="https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">How did it go? Give private feedback ↗</a>
         </div>
       </aside>
@@ -624,7 +629,7 @@ footer strong{margin-right:auto}
       const verdict = status.toLowerCase().replace(/\s+/g,' ');
       const issues = /^url is on google,? but has issues$/.test(verdict);
       const index = issues ? 'yes' : flags.get(verdict);
-      if (index === undefined) throw Error(label + ' needs an index status in column two. Use Yes, No, True, False, Indexed, Not indexed, Unknown, a blank or an English URL Inspection Summary.');
+      if (index === undefined) throw Error(label + ' needs an index status after Last crawl. Use Yes, No, True, False, Indexed, Not indexed, Unknown, a blank or an English URL Inspection Summary.');
       const result = issues ? {index, issues:true} : {index};
       if (!stamp && cells.length===1) throw Error(label + ' is blank. Use a dash for a missing date.');
       if (!stamp || /^(?:[-–\u2014−]|never|no data)$/i.test(stamp)) return { missing:true, date:'', ...result };
@@ -639,7 +644,7 @@ footer strong{margin-right:auto}
       // A written month makes the day order explicit. Never guess for 05/11/2026.
       const text=stamp.replace(/\s+/g,' ');
       const named=/^(?:(\d{1,2}) ([a-z]{3,9})|([a-z]{3,9}) (\d{1,2}),) (\d{4})(?:(?:, | at | )(\d{1,2}):(\d\d)(?::(\d\d))?(?: ([ap]m|[ap]\.m\.))?)?$/i.exec(text);
-      if (!named) throw Error(label + ' needs a date like 2026-01-26 or a timestamp like 2026-01-26 14:30:00. Leave out headers, URLs and other data.');
+      if (!named) throw Error(label + ' needs a date like 2026-01-26 or a timestamp like 2026-01-26 14:30:00.');
       const [,dayFirst,monthAfter,monthBefore,dayAfter,year,hour,minutes,seconds,period]=named;
       const month=months.get((monthAfter||monthBefore).toLowerCase());
       if (!month) throw Error(label + ' needs an English month name or a date like 2026-01-26.');
@@ -649,6 +654,41 @@ footer strong{margin-right:auto}
       const h=period ? +hour%12 + (period[0].toLowerCase()==='p' ? 12 : 0) : +hour;
       return {date:day+'T'+pad(h)+':'+minutes+':'+(seconds||'00'),minute:!seconds,...result};
     });
+  }
+
+  // Keep page labels separate from the dates used for calculations and sharing.
+  function readBatch(raw) {
+    if (typeof raw !== 'string' || !/^\s*(?:https?:\/\/|(?:url|address)\s*\t)/i.test(raw))
+      return {pages:pasteRows(raw)};
+    if (raw.length > 450000) throw Error('Paste up to 200 pages with short, plain URLs.');
+    const lines = raw.replace(/\r\n?/g,'\n').replace(/\n$/,'').split('\n');
+    if (/^(?:url|address)\s*\t/i.test(lines[0].trim())) {
+      if (!/^(?:url|address) *\t *last *crawl(?:time)?(?: *\t *(?:summary|indexed|index status|status))?$/i.test(lines.shift().trim()))
+        throw Error('Use URL, Last crawl and optional index status as the column headings.');
+    }
+    if (!lines.length || lines.length > maxPages) throw Error('Paste between 1 and 200 pages below the headings.');
+    const seen = new Map(), addresses = [];
+    const dates = lines.map((line,i)=>{
+      const label = 'Row ' + (i+1);
+      const fields = line.trimStart().split('\t');
+      if (fields.length === 1) {
+        const pair = /^(\S+) +(.+)$/.exec(fields[0]);
+        if (pair) fields.splice(0,1,pair[1],pair[2]);
+      }
+      if (fields.length < 2 || fields.length > 3)
+        throw Error(label + ' needs a URL, Last crawl and optional index status. Use a dash for a missing date.');
+      const address = fields.shift().trim();
+      const invalid = () => Error(label + ' needs a full http or https page URL without login details, a query or a fragment.');
+      if (address.length > 2048 || !/^https?:\/\/[^/]/i.test(address) ||
+          /[\s\p{C}\\<>"?#]/u.test(address) || address.split('/')[2].includes('@')) throw invalid();
+      let key;
+      try { key = new URL(address).href; } catch { throw invalid(); }
+      if (seen.has(key)) throw Error(label + ' repeats row ' + seen.get(key) + '. Keep one result per URL.');
+      seen.set(key,i+1);
+      addresses.push(address);
+      return fields.join('\t').trim() ? fields.join('\t') : '-';
+    });
+    return {addresses, pages:pasteRows(dates.join('\n'))};
   }
 
   // Compare calendar days in the source's zone. Never turn a partial observation
@@ -771,7 +811,7 @@ footer strong{margin-right:auto}
     return { rows, recent, older, sameDay, sameMinute, missing, answer, sub, summary };
   }
   if (typeof module === 'object') {
-    module.exports = { toUTC, report, pasteRows };
+    module.exports = { toUTC, report, pasteRows, readBatch };
     return;
   }
 
@@ -808,6 +848,7 @@ footer strong{margin-right:auto}
     $('manual').value = '';
     $('copy-status').textContent = '';
     $('rows').replaceChildren();
+    $('unconfirmed').hidden = true;
   }
   function numberPages() {
     const list = all();
@@ -878,9 +919,10 @@ footer strong{margin-right:auto}
   function compare() {
     clearReport();
     try {
+      const batch = !$('batch').hidden ? readBatch(sampleZones ? exampleRows : $('pasted').value) : null;
       const result = report({
         release: $('release').value, releaseZone: $('release-zone').value, crawlZone: $('crawl-zone').value,
-        pages: !$('batch').hidden ? pasteRows(sampleZones ? exampleRows : $('pasted').value) : all().map(el => ({
+        pages: batch ? batch.pages : all().map(el => ({
           date: el.querySelector('.date').value,
           index: el.querySelector('.index').value,
           missing: el.querySelector('.missing').checked
@@ -895,12 +937,21 @@ footer strong{margin-right:auto}
       for (const r of result.rows) {
         const item = document.createElement('li');
         item.className = r.when;
+        if (batch?.addresses) {
+          const address = document.createElement('bdi');
+          address.textContent = batch.addresses[r.page-1];
+          item.append(address);
+        }
         const title = document.createElement('strong');
         title.textContent = 'Page ' + r.page + ' · ' + r.label;
         const detail = document.createElement('p');
         detail.textContent = r.index + '. ' + r.next;
         item.append(title, detail);
         $('rows').append(item);
+      }
+      if (result.recent && result.recent < result.rows.length) {
+        $('unconfirmed').hidden = false;
+        filterRows(false);
       }
       $('manual').value = (sampleZones ? 'Fictional example\n' : '') + result.summary;
       $('empty').hidden = true;
@@ -915,6 +966,15 @@ footer strong{margin-right:auto}
       $('error').hidden = false;
     }
   }
+  function filterRows(active) {
+    const rows = Array.from($('rows').children);
+    const pending = rows.filter(row=>row.className !== 'recent').length;
+    for (const row of rows) row.hidden = active && row.className === 'recent';
+    $('unconfirmed').textContent = active ? 'Show all ' + rows.length + ' pages' :
+      'Show only pages without a confirmed recrawl (' + pending + ')';
+    $('rows').scrollTop = 0;
+  }
+  $('unconfirmed').addEventListener('click', () => filterRows(!Array.from($('rows').children).some(row=>row.hidden)));
   $('release-zone').addEventListener('change', showZone);
   $('crawl-zone').addEventListener('change', showZone);
   $('type-dates').addEventListener('click', () => { if ($('single').hidden) inputMode(false); });

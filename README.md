@@ -110,11 +110,11 @@ Give the agent the release time and a local file path. Ask for a two-sentence up
 <details>
 <summary>Try the skill in a GitHub Copilot project</summary>
 
-In a clean Git repository, use [GitHub CLI](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) with `gh skill` support. Preview the instructions and [review the Node script](https://github.com/ariel-hi/release-crawl-check/blob/v0.5.8/skills/release-crawl-check/scripts/check.cjs) before installing the project copy.
+In a clean Git repository, use [GitHub CLI](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) with `gh skill` support. Preview the instructions and [review the Node script](https://github.com/ariel-hi/release-crawl-check/blob/v0.5.9/skills/release-crawl-check/scripts/check.cjs) before installing the project copy.
 
 ```sh
-gh skill preview ariel-hi/release-crawl-check release-crawl-check@v0.5.8
-gh skill install ariel-hi/release-crawl-check release-crawl-check --agent github-copilot --scope project --pin v0.5.8
+gh skill preview ariel-hi/release-crawl-check release-crawl-check@v0.5.9
+gh skill install ariel-hi/release-crawl-check release-crawl-check --agent github-copilot --scope project --pin v0.5.9
 gh skill list --agent github-copilot --scope project
 ```
 
@@ -165,7 +165,7 @@ Check the exit code before using the file. After a failure the saved report belo
 
 ### Work offline
 
-[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.5.8/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.5.8).
+[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.5.9/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.5.9).
 
 Try the three-page example below, then select **Check my release**. The example dates clear and your original time zones return. If you start typing a date or paste rows directly into the example, the checker keeps your new entry, clears the other example data and uses the time zones on screen. Use **Preview team update** to review the text before sharing it. If automatic copying is unavailable for a local file, select and copy the text manually. The checker doesn't store your report when you close the tab.
 
@@ -181,6 +181,21 @@ If you send release updates, try the [free two-release pilot](https://crawlmark.
 2. In [Google URL Inspection](https://support.google.com/webmasters/answer/9012289?hl=en), open the saved result for each URL. Find **Last crawl** in **Page indexing**. The live test answers a different question.
 3. In the checker, choose the time zones and enter the dates. If you have a spreadsheet, select **Paste rows** and copy up to 200 crawl times, with an optional index status column. The checker accepts True/False, Yes/No and Indexed/Not indexed. Leave an unknown status blank.
 4. Copy the summary to your release ticket. Recheck after a few days if the latest recorded crawls still predate the release.
+
+### Which pages should I check again?
+
+In [Crawlmark](https://crawlmark.firebaseapp.com/check.html), enter one production release time and choose **Paste rows**. I use these fictional rows for a September 2, 2024 release at 14:00 UTC. Set both time zones to UTC and paste the block below.
+
+```text
+URL	Last crawl
+https://example.org/guide	2024-09-01
+https://example.org/docs	2024-09-03
+https://example.org/faq	-
+```
+
+Choose **Check crawl times** and filter to pages without a confirmed recrawl. The guide has an older crawl and the FAQ has no date. The docs page has a later crawl. The team update still covers all three pages and leaves out URLs and individual crawl times.
+
+For your own batch, copy up to 200 distinct URLs and saved **Last crawl** dates from a spreadsheet. Add index status in a third column if available. Omit login details, queries and fragments. If a query identifies the page, paste dates alone. Crawlmark compares dates you supply and never visits the pasted pages.
 
 ### Worked example
 
