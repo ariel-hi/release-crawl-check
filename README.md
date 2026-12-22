@@ -45,7 +45,16 @@ The demo has three checks. Only row 2 has a visit since release. Row 1 is indexe
 
 Use one result per changed page. When retrying a failed inspection, replace that entry in your local file. Appending the retry can hide a failure or count one page twice.
 
-For JSON, start with one saved Google response containing `inspectionResult.indexStatusResult`. For several pages, use a map keyed by the requested URL or an array with an `inspectionUrl` on each response. The checker stops on duplicate JSON keys, repeated inspection URLs and conflicts between a map key and its `inspectionUrl`. It leaves the addresses out of the error message. For anonymous rows, check for duplicates in the source list first.
+For JSON, start with one saved Google response containing `inspectionResult.indexStatusResult`. For several pages, use a map keyed by the requested URL or an array with `inspectionUrl` or `url` on each response. The checker stops on duplicate JSON keys, repeated addresses or conflicting addresses on a single response. It leaves the addresses out of the error message. For anonymous rows, check for duplicates in the source list first.
+
+<details>
+<summary>Can I use a saved google-search-console-cli batch?</summary>
+
+[`inspect-batch`](https://github.com/Bin-Huang/google-search-console-cli/blob/ece6022a48fab153618ee5cc5629bfd57a6dad09/src/commands/inspect-batch.ts#L41-L80) puts the requested address in `url`. In Crawlmark I use that address to catch retries. Two different pages can share a Google canonical and still count as two checks.
+
+Use the default JSON array with the command above. The compact format writes separate JSON lines. If the batch reported an API error, replace that row with a successful retry before using the report. Keep the original file private. Row numbers start at 1 in the saved array.
+
+</details>
 
 <details>
 <summary>Which gsccli file can I use?</summary>
@@ -99,11 +108,11 @@ Give the agent the release time and a local file path. Ask for a two-sentence up
 <details>
 <summary>Try the skill in a GitHub Copilot project</summary>
 
-In a clean Git repository, use [GitHub CLI](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) with `gh skill` support. Preview the instructions and [review the Node script](https://github.com/ariel-hi/release-crawl-check/blob/v0.5.7/skills/release-crawl-check/scripts/check.cjs) before installing the project copy.
+In a clean Git repository, use [GitHub CLI](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) with `gh skill` support. Preview the instructions and [review the Node script](https://github.com/ariel-hi/release-crawl-check/blob/v0.5.8/skills/release-crawl-check/scripts/check.cjs) before installing the project copy.
 
 ```sh
-gh skill preview ariel-hi/release-crawl-check release-crawl-check@v0.5.7
-gh skill install ariel-hi/release-crawl-check release-crawl-check --agent github-copilot --scope project --pin v0.5.7
+gh skill preview ariel-hi/release-crawl-check release-crawl-check@v0.5.8
+gh skill install ariel-hi/release-crawl-check release-crawl-check --agent github-copilot --scope project --pin v0.5.8
 gh skill list --agent github-copilot --scope project
 ```
 
@@ -154,7 +163,7 @@ Check the exit code before using the file. After a failure the saved report belo
 
 ### Work offline
 
-[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.5.7/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.5.7).
+[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.5.8/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.5.8).
 
 Try the three-page example below, then select **Check my release**. The example dates clear and your original time zones return. If you start typing a date or paste rows directly into the example, the checker keeps your new entry, clears the other example data and uses the time zones on screen. Use **Preview team update** to review the text before sharing it. If automatic copying is unavailable for a local file, select and copy the text manually. The checker doesn't store your report when you close the tab.
 
@@ -320,7 +329,7 @@ For example, if you shipped at 14:00:00, a crawl at 13:59:59 is too early even i
 
 ### From a bulk URL Inspection spreadsheet
 
-Keep rows with missing dates so page numbers still line up. The checker accepts `No Data`, `never` and a dash such as `-`, `–` or `—` in the date column. Retry any API errors separately.
+Keep rows with missing dates so page numbers still line up. The checker accepts `No Data`, `never` or a single dash in the date column. Retry any API errors separately.
 
 For the [sundios Excel export](https://github.com/sundios/Google-URL-Inspection-tool/blob/main/gsc_inspect.py#L283-L303), check the headers first. You need **C** `verdict`, **G** `lastCrawlTime`, **O** `_status_code` and **P** `_error`. Use the page verdict, never the mobile result.
 

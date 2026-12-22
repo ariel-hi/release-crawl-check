@@ -77,10 +77,14 @@ function inspections(raw) {
   const seen=new Map();
   rows.forEach((row,i)=>{
     const label='Row '+(i+1);
-    const key=keys && inspectionAddress(keys[i],label);
-    const stated=row?.inspectionUrl==null ? null : inspectionAddress(row.inspectionUrl,label);
-    if (key && stated && key!==stated) reject(label+' has a different inspectionUrl from its URL key.');
-    const url=key||stated;
+    let url=keys && inspectionAddress(keys[i],label);
+    // google-search-console-cli inspect-batch calls the requested address "url".
+    for (const field of ['inspectionUrl','url']) {
+      if (!record(row) || !Object.hasOwn(row,field)) continue;
+      const stated=inspectionAddress(row[field],label);
+      if (url && url!==stated) reject(label+' has a different '+field+' from its other inspection address.');
+      url=stated;
+    }
     if (!url) return;
     if (seen.has(url)) reject(label+' repeats the inspection URL from row '+seen.get(url)+'. Keep one result per URL.');
     seen.set(url,i+1);
