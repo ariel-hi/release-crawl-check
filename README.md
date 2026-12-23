@@ -1,16 +1,18 @@
 # Release Crawl Check
 
-**Did Google revisit the pages you shipped?** A page can be indexed even when its last recorded crawl predates your update. [See which of four indexed pages still needed a recheck](#which-page-still-needed-a-recheck).
+**Did Google revisit the page you changed?** A page can still show as indexed from a visit before your update.
 
-[Run the free check](https://crawlmark.firebaseapp.com/check.html) · [Open a five-page sample](https://crawlmark.firebaseapp.com/) · [Share private feedback](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor)
+[Check one page](https://crawlmark.firebaseapp.com/check.html) · [See a five-page example](https://crawlmark.firebaseapp.com/) · [Share private feedback](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor)
 
-Release Crawl Check is a browser tool from Crawlmark. No account or Google connection is needed to do the comparison. Use a production timestamp and saved Last crawl times from your own Search Console property. The checker does its calculations in your browser. It doesn't request indexing.
+I built Crawlmark to compare two times. Find **Last crawl** under **URL Inspection** in Search Console. Enter it alongside the time your change went live, then choose **Check crawl times**. If Google shows no date, choose **No date**.
+
+The comparison runs in your browser. No URL, file or sign-in required. It doesn't request indexing. [See the steps](https://crawlmark.firebaseapp.com/client-report.html#own) or [see which of four indexed pages still needed a recheck](#which-page-still-needed-a-recheck).
 
 **Have a Page indexing export?** [Check the example URLs without a script](#check-an-export-from-search-console). The checker flags dates too close to call so you can inspect those pages first.
 
 **Have URLs but no dates?** I made an optional [Google Sheets script for collecting Last crawl](get-dates/). It uses your own Search Console access and takes one URL per row. Choose two columns for a quick check or [download a dashboard CSV with index results](get-dates/#compare-index-results).
 
-**Try it on your own release** · [Check three pages without a file](https://crawlmark.firebaseapp.com/client-report.html#own) · [Use a saved inspection with Node, Codex or Claude Code](#run-from-a-project-folder) · [Compare client reporting options](#reporting-to-a-client)
+[Use a saved inspection with Node, Codex or Claude Code](#run-from-a-project-folder) · [Compare client reporting options](#reporting-to-a-client)
 
 ### Would you report five new indexed pages or two?
 
