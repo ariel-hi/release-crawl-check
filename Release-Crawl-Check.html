@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zqk7Zyxc0peDJDlEkWn/D7jp5LQd+VvvwNC2n4OvBFA=' 'sha256-a0c2qgBcjqchagNpdAl/GKcMN2xdpx1KZ2lo1PCNQJ0='; style-src 'sha256-F1ZvFLZU6OEkR7EGbIJTpe9ZyAu8FOc6Jlp9ysCd1WY='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zqk7Zyxc0peDJDlEkWn/D7jp5LQd+VvvwNC2n4OvBFA=' 'sha256-yxLlas63IBCwr2jP/8AZGtWqx7auHAVqcNVI1KE7Yvw='; style-src 'sha256-F1ZvFLZU6OEkR7EGbIJTpe9ZyAu8FOc6Jlp9ysCd1WY='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Did Google recrawl your page? Free Release Crawl Check · Crawlmark</title>
   <meta name="description" content="Paste up to 200 URLs and Last crawl dates from Search Console. See which pages still need a recrawl check and copy a summary without URLs.">
   <meta name="referrer" content="no-referrer">
@@ -194,7 +194,7 @@ footer strong{margin-right:auto}
 <body id="top">
   <header>
     <a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+CjxyZWN0IHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjciIGZpbGw9IiMxODI4MjciLz4KPHBhdGggZD0iTTI3IDlIMTVhOSA5IDAgMCAwIDAgMThoMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y3ZmFmOSIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KPHBhdGggZD0iTTE0IDE4aDEzIiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNC41Ii8+CjxwYXRoIGQ9Ik0yOCAxNHY4IiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNCIvPgo8L3N2Zz4K" alt="" width="32" height="32">Crawlmark</a>
-    <p class="tool-name">Release crawl check · Offline v0.5.9</p>
+    <p class="tool-name">Release crawl check · Offline v0.6.0</p>
     <nav aria-label="Main"><a href="#guide">How it works</a><a href="https://crawlmark.firebaseapp.com/" target="_blank" rel="noopener noreferrer">Dashboard <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a></nav>
   </header>
   <main>
@@ -233,6 +233,12 @@ footer strong{margin-right:auto}
         <div id="batch" hidden>
           <label for="pasted">Paste up to 200 pages from one release</label>
           <p class="tip" id="paste-help">Copy <strong>URL</strong> and <strong>Last crawl</strong> from a spreadsheet, or paste just the dates. Use a dash for a missing date. Crawlmark doesn’t look up dates.</p>
+          <details id="page-export">
+            <summary>Get dates from Search Console without a script</summary>
+            <p>Open <strong>Indexing → Pages</strong> and choose one reason under <strong>Why pages aren’t indexed</strong>. Choose <strong>Export → Download CSV</strong>. Open <code>Table.csv</code> in a spreadsheet. Keep only pages from this release.</p>
+            <p>Copy <strong>URL</strong> and <strong>Last crawled</strong> together, including those headings. Use dates like <code>2026-10-06</code>. I treat <code>1970-01-01</code> as a missing date. These dates have no time zone, so Crawlmark checks all possible zones regardless of the selector above.</p>
+            <p>Google lists a sample. Check missing pages and dates close to release in URL Inspection.</p>
+          </details>
           <textarea id="pasted" aria-describedby="paste-help paste-zone" spellcheck="false" autocomplete="off" rows="4" placeholder="2024-09-02 11:30:00&#10;2024-09-03T09:00:00Z&#10;-"></textarea>
           <p id="paste-zone" class="tip">Choose the source time zone above. Times with Z or an offset use their own zone. A date like 2024-09-02 counts only if it falls before or after release day.</p>
           <details>
@@ -632,7 +638,8 @@ footer strong{margin-right:auto}
       if (index === undefined) throw Error(label + ' needs an index status after Last crawl. Use Yes, No, True, False, Indexed, Not indexed, Unknown, a blank or an English URL Inspection Summary.');
       const result = issues ? {index, issues:true} : {index};
       if (!stamp && cells.length===1) throw Error(label + ' is blank. Use a dash for a missing date.');
-      if (!stamp || /^(?:[-–\u2014−]|never|no data)$/i.test(stamp)) return { missing:true, date:'', ...result };
+      // Search Console's example export can use the Unix epoch for an absent crawl.
+      if (!stamp || /^(?:[-–\u2014−]|never|no data|1970-01-01)$/i.test(stamp)) return { missing:true, date:'', ...result };
       if (/^\d{4}-\d\d-\d\d$/.test(stamp)) return { day:stamp, ...result };
       const iso = /^(\d{4}-\d\d-\d\d)[ T](\d\d:\d\d(?::\d\d(?:\.\d{1,9})?)?(?:Z|[+-]\d\d:\d\d)?)$/.exec(stamp);
       if (iso) {
@@ -649,6 +656,7 @@ footer strong{margin-right:auto}
       const month=months.get((monthAfter||monthBefore).toLowerCase());
       if (!month) throw Error(label + ' needs an English month name or a date like 2026-01-26.');
       const day=year+'-'+pad(month)+'-'+pad(dayFirst||dayAfter);
+      if (day==='1970-01-01' && hour===undefined) return {missing:true,date:'',...result};
       if (hour===undefined) return {day,...result};
       if (period && (+hour<1 || +hour>12)) throw Error(label + ' needs an hour from 1 to 12 with AM or PM.');
       const h=period ? +hour%12 + (period[0].toLowerCase()==='p' ? 12 : 0) : +hour;
@@ -658,11 +666,13 @@ footer strong{margin-right:auto}
 
   // Keep page labels separate from the dates used for calculations and sharing.
   function readBatch(raw) {
-    if (typeof raw !== 'string' || !/^\s*(?:https?:\/\/|(?:url|address)\s*\t)/i.test(raw))
+    if (typeof raw !== 'string' || !/^\s*(?:https?:\/\/|(?:url|address) *\t|url *, *last crawled)/i.test(raw))
       return {pages:pasteRows(raw)};
     if (raw.length > 450000) throw Error('Paste up to 200 pages with short, plain URLs.');
     const lines = raw.replace(/\r\n?/g,'\n').replace(/\n$/,'').split('\n');
-    if (/^(?:url|address)\s*\t/i.test(lines[0].trim())) {
+    const examples = /^url *([,\t]) *last crawled$/i.exec(lines[0].trim());
+    if (examples) lines.shift();
+    else if (/^(?:url|address)\s*\t/i.test(lines[0].trim())) {
       if (!/^(?:url|address) *\t *last *crawl(?:time)?(?: *\t *(?:summary|indexed|index status|status))?$/i.test(lines.shift().trim()))
         throw Error('Use URL, Last crawl and optional index status as the column headings.');
     }
@@ -670,7 +680,9 @@ footer strong{margin-right:auto}
     const seen = new Map(), addresses = [];
     const dates = lines.map((line,i)=>{
       const label = 'Row ' + (i+1);
-      const fields = line.trimStart().split('\t');
+      const fields = line.trimStart().split(examples ? examples[1] : '\t');
+      if (examples && (fields.length !== 2 || line.includes('"') || (examples[1] === ',' && line.includes('\t'))))
+        throw Error(label + ' needs just URL and Last crawled. Copy both columns from a spreadsheet.');
       if (fields.length === 1) {
         const pair = /^(\S+) +(.+)$/.exec(fields[0]);
         if (pair) fields.splice(0,1,pair[1],pair[2]);
@@ -688,13 +700,30 @@ footer strong{margin-right:auto}
       addresses.push(address);
       return fields.join('\t').trim() ? fields.join('\t') : '-';
     });
-    return {addresses, pages:pasteRows(dates.join('\n'))};
+    const pages = pasteRows(dates.join('\n'));
+    if (examples) for (const [i, page] of pages.entries()) {
+      if (!page.missing && !page.day) throw Error('Row ' + (i+1) + ' needs a date like 2026-01-26. Use Last crawl for exact times.');
+      page.exampleExport = true;
+    }
+    return {addresses, pages};
   }
 
   // Compare calendar days in the source's zone. Never turn a partial observation
   // into a midnight crawl or pass a fabricated time to the inspection engine.
   function dayWindow(day, zone, releasedAt, now, page) {
-    if (!['local','utc'].includes(zone)) throw Error('Select a time zone.');
+    if (!['local','utc','unmarked'].includes(zone)) throw Error('Select a time zone.');
+    // An exported date has no time or zone. Compare the entire range of possible
+    // instants, from midnight in UTC+14 to the next midnight in UTC-12 (exclusive).
+    if (zone === 'unmarked') {
+      const midnight = Date.parse(day+'T00:00:00Z');
+      if (!Number.isFinite(midnight) || new Date(midnight).toISOString().slice(0,10) !== day)
+        throw Error('Page ' + page + ' needs a valid date in YYYY-MM-DD format.');
+      const earliest = midnight - 14*3600000;
+      if (earliest > now) throw Error('The crawl date for page ' + page + ' is in the future.');
+      const release = engine.instant(releasedAt, 'Release');
+      return BigInt(earliest)*1000000n >= release ? 'recent' :
+        BigInt(midnight + 36*3600000)*1000000n <= release ? 'older' : 'overlap';
+    }
     const calendar = d => zone === 'utc' ? d.toISOString().slice(0,10) :
       String(d.getFullYear()).padStart(4,'0') + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
     const check = new Date(day+'T12:00:00'+(zone === 'utc' ? 'Z' : ''));
@@ -725,11 +754,11 @@ footer strong{margin-right:auto}
     const rows = results.map((page, i) => {
       const diff = page.lastCrawlTime ? Number(engine.instant(page.lastCrawlTime,'Last crawl') - engine.instant(releasedAt,'Release')) / 1e6 : null;
       const {day,minute} = pages[i];
-      const when = day ? dayWindow(day, crawlZone, releasedAt, now, i+1) :
+      const when = day ? dayWindow(day, pages[i].exampleExport ? 'unmarked' : crawlZone, releasedAt, now, i+1) :
         minute && diff < 0 && diff > -60000 ? 'sameMinute' :
         diff === null ? 'missing' : diff < 0 ? 'older' : 'recent';
       const gap = minute ? 'About ' + duration(Math.round(Math.abs(diff)/60000)*60000).replace(/^About /,'') : duration(diff);
-      const label = day ? {older:'Before the release day',recent:'After the release day',sameDay:'Release day · time unknown'}[when] :
+      const label = day ? {older:'Before the release day',recent:'After the release day',sameDay:'Release day · time unknown',overlap:'Date could fall either side of release'}[when] :
         when === 'sameMinute' ? 'Release minute · seconds unknown' :
         minute && diff===0 ? 'In the release minute' : minute && diff>0 && diff<60000 ? 'In the minute after release' :
         diff === null ? 'No crawl date' : diff === 0 ? 'At the release time' :
@@ -738,6 +767,7 @@ footer strong{margin-right:auto}
       const index = issues ? 'Indexed with issues' :
         page.indexed === true ? 'Indexed' : page.indexed === false ? 'Not indexed' : 'Index status unknown';
       const next = when === 'missing' ? 'Check the saved inspection again for a date.' :
+        when === 'overlap' ? 'Look up the exact Last crawl time in URL Inspection.' :
         when === 'sameDay' ? 'Check the exact crawl time to tell which came first.' :
         when === 'sameMinute' ? 'Check the seconds in the saved crawl time to tell which came first.' :
         when === 'older' ? 'Check later for a more recent crawl.' :
@@ -751,16 +781,19 @@ footer strong{margin-right:auto}
     const older = rows.filter(r => r.when === 'older').length;
     const sameDay = rows.filter(r => r.when === 'sameDay').length;
     const sameMinute = rows.filter(r => r.when === 'sameMinute').length;
-    const missing = total - recent - older - sameDay - sameMinute;
+    const overlap = rows.filter(r => r.when === 'overlap').length;
+    const missing = total - recent - older - sameDay - sameMinute - overlap;
     const timingUnknown = !older && !recent;
     const answer = timingUnknown ? 'Crawl timing unknown' :
       !recent ? 'No newer crawl recorded' :
       total === 1 ? 'Crawled since release' :
-      recent + ' of ' + total + (sameDay || sameMinute || missing ? ' with a confirmed crawl since release' : ' crawled since release');
+      recent + ' of ' + total + (sameDay || sameMinute || missing || overlap ? ' with a confirmed crawl since release' : ' crawled since release');
     const sub = total > 1 && missing === total ? 'All ' + total + ' pages are missing a crawl date.' :
       total > 1 ? older + (older===1 ? ' with an older crawl' : ' with older crawls') +
       (sameDay ? ' · ' + sameDay + ' on release day without a time' : '') +
+      (overlap ? ' · ' + overlap + ' with inconclusive dates' : '') +
       (sameMinute ? ' · ' + sameMinute + ' in the release minute without seconds' : '') + ' · ' + missing + ' without a date' :
+      overlap ? 'The exported date has no time zone. Check the exact time in URL Inspection.' :
       sameMinute ? 'The crawl and release share a minute. We need the seconds to compare them.' :
       sameDay ? 'The visit was on release day. We need the exact time to count it.' :
       recent ? 'The recorded crawl meets the release cutoff. The page version is still unconfirmed.' :
@@ -780,6 +813,7 @@ footer strong{margin-right:auto}
       ['recent','Crawled at or after release'],
       ['older','Only an older crawl'],
       ['sameDay','Release day, time unknown'],
+      ['overlap','Could fall either side of release'],
       ['sameMinute','Release minute, seconds unknown'],
       ['missing','No crawl date']
     ].flatMap(([when,title]) => {
@@ -793,6 +827,7 @@ footer strong{margin-right:auto}
     if (rows.some(r => r.when === 'recent' && r.indexed === false)) actions.push('Review the exclusion reasons for pages crawled since release.');
     if (withIndex && rows.some(r => r.when === 'recent' && r.indexed === null)) actions.push('Check the missing index status in Search Console.');
     if (sameDay) actions.push('Check exact times for release-day visits before counting them as post-release.');
+    if (overlap) actions.push('Check URL Inspection for exact times where the exported dates are inconclusive.');
     if (sameMinute) actions.push('Check the seconds for visits in the release minute.');
     if (older || missing) actions.push('Recheck pages with older or missing crawl dates. Use inspections collected after the release.');
     if (!actions.length) actions.push(withIndex ? 'Check the saved HTML for the update if available.' : 'Check indexing separately in Search Console.');
@@ -800,15 +835,16 @@ footer strong{margin-right:auto}
       'Release check · ' + releasedAt.replace('T',' ').replace('.000Z',' UTC'),
       ...(total > 1 ? [timingUnknown ? 'Crawl timing is unknown for all ' + total + ' pages.' :
         'Of ' + total + ' pages checked, ' + recent + (recent === 1 ? ' has' : ' have') +
-        (sameDay || sameMinute ? ' a confirmed crawl since release.' : ' a recorded crawl since release.')] : []),
+        (sameDay || sameMinute || overlap ? ' a confirmed crawl since release.' : ' a recorded crawl since release.')] : []),
       ...windows,
+      ...(pages.some(p=>p.exampleExport) ? ['Only the supplied examples were checked. Pages missing from the export remain unverified.'] : []),
       ...(missing && !timingUnknown ? ['A missing date cannot tell us whether Google visited.'] : []),
       ...(!withIndex ? ['Index status was not supplied.'] : windows.length > 1 ? ['All pages · ' + breakdown(rows) + '.'] : []),
       '',
       ...actions,
       'Timing alone cannot confirm the page version Google saw.'
     ].join('\n');
-    return { rows, recent, older, sameDay, sameMinute, missing, answer, sub, summary };
+    return { rows, recent, older, sameDay, sameMinute, overlap, missing, answer, sub, summary };
   }
   if (typeof module === 'object') {
     module.exports = { toUTC, report, pasteRows, readBatch };

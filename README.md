@@ -6,6 +6,8 @@
 
 Release Crawl Check is a browser tool from Crawlmark. No account or Google connection is needed to do the comparison. Use a production timestamp and saved Last crawl times from your own Search Console property. The checker does its calculations in your browser. It doesn't request indexing.
 
+**Have a Page indexing export?** [Check the example URLs without a script](#check-an-export-from-search-console). The checker flags dates too close to call so you can inspect those pages first.
+
 **Have URLs but no dates?** I made an optional [Google Sheets script for collecting Last crawl](get-dates/). It uses your own Search Console access and takes one URL per row. Choose two columns for a quick check or [download a dashboard CSV with index results](get-dates/#compare-index-results).
 
 **Try it on your own release** · [Check three pages without a file](https://crawlmark.firebaseapp.com/client-report.html#own) · [Use a saved inspection with Node, Codex or Claude Code](#run-from-a-project-folder) · [Compare client reporting options](#reporting-to-a-client)
@@ -112,11 +114,11 @@ Give the agent the release time and a local file path. Ask for a two-sentence up
 <details>
 <summary>Try the skill in a GitHub Copilot project</summary>
 
-In a clean Git repository, use [GitHub CLI](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) with `gh skill` support. Preview the instructions and [review the Node script](https://github.com/ariel-hi/release-crawl-check/blob/v0.5.9/skills/release-crawl-check/scripts/check.cjs) before installing the project copy.
+In a clean Git repository, use [GitHub CLI](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) with `gh skill` support. Preview the instructions and [review the Node script](https://github.com/ariel-hi/release-crawl-check/blob/v0.6.0/skills/release-crawl-check/scripts/check.cjs) before installing the project copy.
 
 ```sh
-gh skill preview ariel-hi/release-crawl-check release-crawl-check@v0.5.9
-gh skill install ariel-hi/release-crawl-check release-crawl-check --agent github-copilot --scope project --pin v0.5.9
+gh skill preview ariel-hi/release-crawl-check release-crawl-check@v0.6.0
+gh skill install ariel-hi/release-crawl-check release-crawl-check --agent github-copilot --scope project --pin v0.6.0
 gh skill list --agent github-copilot --scope project
 ```
 
@@ -167,7 +169,7 @@ Check the exit code before using the file. After a failure the saved report belo
 
 ### Work offline
 
-[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.5.9/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.5.9).
+[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.6.0/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.6.0).
 
 Try the three-page example below, then select **Check my release**. The example dates clear and your original time zones return. If you start typing a date or paste rows directly into the example, the checker keeps your new entry, clears the other example data and uses the time zones on screen. Use **Preview team update** to review the text before sharing it. If automatic copying is unavailable for a local file, select and copy the text manually. The checker doesn't store your report when you close the tab.
 
@@ -291,6 +293,28 @@ Save each dated check. A newer visit can replace the one you need to show a clie
 I used public data for this Crawlmark example. The project’s [reporting script](https://github.com/dota2modmanager/dota2-mod-manager/blob/dec62395a3bd246e25c040e6c5c1113fb2a0e7f6/tools/seo-report.mjs) keeps only the date from Google’s [UTC timestamp](https://developers.google.com/webmaster-tools/v1/urlInspection.index/UrlInspectionResult#IndexStatusInspectionResult). A visit on release day would need an exact time.
 
 **Try one release of your own.** Set the time zones for your data, enter the actual release time and paste your saved dates and index results. [Did this change which pages you’d recheck?](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor) Mention the four-page example and what you decided, even if nothing changed. Leave out URLs and client details.
+
+### Check an export from Search Console
+
+If Google lists several pages from one release under the same indexing issue, I’d start with one export. This works without setting up Google Cloud or connecting an account to Crawlmark.
+
+1. In [Page indexing](https://support.google.com/webmasters/answer/7440203?hl=en), open one reason under **Why pages aren’t indexed**. Choose **Export → Download CSV**. Open **Table.csv** from the ZIP in a spreadsheet.
+2. Keep the pages from one release. Copy the **URL** and **Last crawled** columns together, including both English headings. Use year-month-day dates. Leave out URLs with query strings, login details or fragments.
+3. In the [checker](https://crawlmark.firebaseapp.com/check.html), enter the production time and its zone. Choose **Paste rows**, paste the two columns and choose **Check crawl times**.
+
+Try this fictional export with a release at **noon UTC on October 6, 2026**.
+
+```csv
+URL,Last crawled
+https://example.org/guide,2026-10-04
+https://example.org/faq,2026-10-07
+https://example.org/pricing,2026-10-08
+https://example.org/help,1970-01-01
+```
+
+The guide had an older visit. Pricing had a later one. Check the FAQ in URL Inspection. October 7 in UTC+14 began two hours before the release. The export gives no time zone, so I check the full range from UTC+14 to UTC-12. The crawl zone selector has no effect on this export. The 1970 placeholder on Help counts as a missing date.
+
+Google lists up to 1,000 examples and can omit pages even on smaller sites. Check absent pages separately. This comparison uses only the supplied rows and makes no assumption about current index status.
 
 ### From Screaming Frog SEO Spider
 
