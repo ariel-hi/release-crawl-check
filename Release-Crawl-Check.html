@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zqk7Zyxc0peDJDlEkWn/D7jp5LQd+VvvwNC2n4OvBFA=' 'sha256-yxLlas63IBCwr2jP/8AZGtWqx7auHAVqcNVI1KE7Yvw='; style-src 'sha256-F1ZvFLZU6OEkR7EGbIJTpe9ZyAu8FOc6Jlp9ysCd1WY='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zqk7Zyxc0peDJDlEkWn/D7jp5LQd+VvvwNC2n4OvBFA=' 'sha256-tJJcr6o4EZBYlY8e0HF9Cr+0Fa6Tqm+gS9WP5c6gN5s='; style-src 'sha256-F1ZvFLZU6OEkR7EGbIJTpe9ZyAu8FOc6Jlp9ysCd1WY='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Did Google recrawl your page? Free Release Crawl Check · Crawlmark</title>
   <meta name="description" content="Paste up to 200 URLs and Last crawl dates from Search Console. See which pages still need a recrawl check and copy a summary without URLs.">
   <meta name="referrer" content="no-referrer">
@@ -194,7 +194,7 @@ footer strong{margin-right:auto}
 <body id="top">
   <header>
     <a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+CjxyZWN0IHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjciIGZpbGw9IiMxODI4MjciLz4KPHBhdGggZD0iTTI3IDlIMTVhOSA5IDAgMCAwIDAgMThoMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y3ZmFmOSIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KPHBhdGggZD0iTTE0IDE4aDEzIiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNC41Ii8+CjxwYXRoIGQ9Ik0yOCAxNHY4IiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNCIvPgo8L3N2Zz4K" alt="" width="32" height="32">Crawlmark</a>
-    <p class="tool-name">Release crawl check · Offline v0.6.0</p>
+    <p class="tool-name">Release crawl check · Offline v0.6.1</p>
     <nav aria-label="Main"><a href="#guide">How it works</a><a href="https://crawlmark.firebaseapp.com/" target="_blank" rel="noopener noreferrer">Dashboard <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a></nav>
   </header>
   <main>
@@ -670,6 +670,8 @@ footer strong{margin-right:auto}
       return {pages:pasteRows(raw)};
     if (raw.length > 450000) throw Error('Paste up to 200 pages with short, plain URLs.');
     const lines = raw.replace(/\r\n?/g,'\n').replace(/\n$/,'').split('\n');
+    if (/^url *[,\t] *last crawled *[,\t]/i.test(lines[0].trimStart()))
+      throw Error('This export has extra columns. Copy only URL and Last crawled, including both headings.');
     const examples = /^url *([,\t]) *last crawled$/i.exec(lines[0].trim());
     if (examples) lines.shift();
     else if (/^(?:url|address)\s*\t/i.test(lines[0].trim())) {
@@ -690,6 +692,8 @@ footer strong{margin-right:auto}
       if (fields.length < 2 || fields.length > 3)
         throw Error(label + ' needs a URL, Last crawl and optional index status. Use a dash for a missing date.');
       const address = fields.shift().trim();
+      if (examples && /[?#]/.test(address))
+        throw Error(label + ' contains a query or fragment. Leave this row out and check the full URL separately in URL Inspection.');
       const invalid = () => Error(label + ' needs a full http or https page URL without login details, a query or a fragment.');
       if (address.length > 2048 || !/^https?:\/\/[^/]/i.test(address) ||
           /[\s\p{C}\\<>"?#]/u.test(address) || address.split('/')[2].includes('@')) throw invalid();
