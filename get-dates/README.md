@@ -2,7 +2,9 @@
 
 If you’re opening URL Inspection one page at a time, I wrote this Google Sheets script for Crawlmark. Paste a URL list into a private sheet. Run `getDates` to get two columns you can paste into the [release checker](https://crawlmark.firebaseapp.com/check.html).
 
-**What you need** · A Google account with access to the Search Console property and permission to configure an Apps Script project. The one-time setup uses Google Cloud. If you already have the dates, skip setup and paste them straight into the checker.
+**Can I skip setup?** If the pages share an indexing issue, I’d try [one Search Console export](../README.md#check-an-export-from-search-console) first. It gives dates for a sample of pages. Use the script below if pages are missing, you need exact times or you want to rerun the same list.
+
+**What you need for the script** · A Google account with access to the Search Console property and permission to configure an Apps Script project. The one-time setup uses Google Cloud.
 
 **Test status** · I tested both exports with simulated Google responses. I also replayed 73 saved checks and verified the 41 comparisons between consecutive checks. A live run in Google Sheets still needs verification. Start with two pages and compare the results with the saved inspections.
 
