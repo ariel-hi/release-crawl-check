@@ -4,7 +4,7 @@ If you’re opening URL Inspection one page at a time, I wrote this Google Sheet
 
 **What you need** · A Google account with access to the Search Console property and permission to configure an Apps Script project. The one-time setup uses Google Cloud. If you already have the dates, skip setup and paste them straight into the checker.
 
-**Test status** · I tested the script with simulated Google responses and checked its output in Crawlmark. A live run in Google Sheets still needs verification. Start with two pages and compare the results with the saved inspections.
+**Test status** · I tested both exports with simulated Google responses. I also replayed 73 saved checks and verified the 41 comparisons between consecutive checks. A live run in Google Sheets still needs verification. Start with two pages and compare the results with the saved inspections.
 
 ## Set up once
 
@@ -13,9 +13,11 @@ If you’re opening URL Inspection one page at a time, I wrote this Google Sheet
 3. Open **Extensions → Apps Script**. Review [Code.gs](Code.gs) and replace the starter function with the full file. In **Project Settings**, [show the manifest in the editor](https://developers.google.com/apps-script/concepts/manifests). Return to **Editor**, replace the contents of `appsscript.json` with [this manifest](appsscript.json) and save.
 4. Use a [standard Google Cloud project](https://developers.google.com/apps-script/guides/cloud-platform-projects) you control. Enable the [Google Search Console API](https://console.cloud.google.com/apis/library/searchconsole.googleapis.com) in that project. Configure the Google Auth Platform consent screen for your own use. If the audience is external and the app is in testing, add your Google account as a test user. No billing setup, API key or service account file is needed for this script.
 5. In Apps Script **Project Settings → Google Cloud Platform Project → Change project**, enter the Cloud project **number** and select **Set project**. Use a new script for this. Changing the project of an existing integration can disrupt it.
-6. In **Editor**, select **getDates** and click **Run**. Review Google’s permission prompt. The manifest requests access to this spreadsheet, external requests and read-only Search Console data. Only authorize your own reviewed copy. If your organization blocks access, stop and check with your administrator.
+6. Choose one export below. In **Editor**, select its function and click **Run**. Review Google’s permission prompt. The manifest requests access to this spreadsheet, external requests and read-only Search Console data. Only authorize your own reviewed copy. If your organization blocks access, stop and check with your administrator.
 
-## Check a release
+## Check crawl dates
+
+Run **getDates** with only column A filled in. If you need index results too, go straight to [the dashboard export](#compare-index-results) to avoid inspecting the same pages twice.
 
 After a successful run, open the new **Crawls** tab with the UTC run timestamp. Select columns A and B through the last populated row, including the header. For example, a two-page result might look like this.
 
@@ -27,7 +29,18 @@ https://example.org/faq	-
 
 Enter the production time for those pages in [Crawlmark](https://crawlmark.firebaseapp.com/check.html). Choose **Paste rows**, paste the two columns and choose **Check crawl times**. The timestamps ending in Z are UTC. The dash means Google supplied no crawl time. The exported columns say nothing about whether a page is indexed.
 
-For another check, clear the old addresses below A1 on **URLs**, paste up to 200 addresses from one release, then run **getDates** again. A new tab preserves the previous result. Google stores your sheet and its history. Use a private spreadsheet and delete results you no longer need.
+## Compare index results
+
+This option keeps the crawl dates and index results together. Use it when a client wants to know which launch pages gained or lost indexed status.
+
+1. On **URLs**, use A1 and A2 onward as above. Use one protocol and host per report. Set **B1** to **Plain text** and enter the actual time the change went live in UTC, including seconds. For example, `2026-10-06T12:00:00Z`. Leave the rest of column B empty.
+2. Run **getReport**. Select the new **Report** tab and choose **File → Download → Comma Separated Values (.csv)**. Keep the file private. It contains the page addresses.
+3. Open the [Crawlmark dashboard](https://crawlmark.firebaseapp.com/) and choose **Import report**. Select the CSV. For a quick check instead, copy columns E through G including the headings into **Paste rows** in the [checker](https://crawlmark.firebaseapp.com/check.html). Enter the same release time there.
+4. On your next check, leave the original launch time in B1. Run **getReport** again and download the new tab. Import the newer CSV first, then use **Compare snapshots** with the older CSV. Close the comparison and choose **Client brief**. [See the weekly example](https://crawlmark.firebaseapp.com/client-report.html#weekly).
+
+The script uses the time the batch finished for `checkedAt`. A blank crawl date stays unknown. For [Google’s page verdicts](https://developers.google.com/webmaster-tools/v1/urlInspection.index/UrlInspectionResult#Verdict), PASS becomes Yes, FAIL and NEUTRAL become No, and other verdicts stay blank. The CSV leaves out technical diagnosis. Check Search Console for exclusion reasons, fetch errors and canonical choices before recommending a fix.
+
+For a new release, clear the old inputs on **URLs** first. Use up to 200 addresses per run. Each run creates a new tab. Google stores your sheet and its history. Use a private spreadsheet and delete results you no longer need.
 
 ## What leaves the sheet
 

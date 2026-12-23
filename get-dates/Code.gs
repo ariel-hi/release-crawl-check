@@ -1,19 +1,41 @@
 // Crawlmark | Run getDates in a private spreadsheet. No triggers or web app.
 // The URLs tab contains your Search Console property in A1 and page URLs from A2.
 function getDates() {
+  collect_(false);
+}
+
+// For a dashboard CSV, put the production time in B1 and run getReport instead.
+function getReport() {
+  collect_(true);
+}
+
+function collect_(report) {
   const book = SpreadsheetApp.getActiveSpreadsheet();
   const input = book.getSheetByName('URLs');
   if (!input) throw Error('Name the input tab URLs. Put the property in A1 and page URLs below it.');
   const size = input.getLastRow();
-  if (size < 2 || size > 201 || input.getLastColumn() !== 1) {
-    throw Error('Use column A only. Put the property in A1 and 1 to 200 URLs below it.');
+  const width = report ? 2 : 1;
+  if (size < 2 || size > 201 || input.getLastColumn() !== width) {
+    throw Error(report ? 'Use A1 for the property, B1 for the release time and A2 down for 1 to 200 URLs.' :
+      'Use column A only. Put the property in A1 and 1 to 200 URLs below it.');
   }
-  const range = input.getRange(1, 1, size, 1);
-  if (range.getFormulas().some(row => row[0])) throw Error('Paste plain values without formulas.');
-  const [siteUrl, ...urls] = range.getDisplayValues().map(row => row[0].trim());
+  const range = input.getRange(1, 1, size, width);
+  if (range.getFormulas().some(row => row.some(Boolean))) throw Error('Paste plain values without formulas.');
+  const values = range.getDisplayValues();
+  const [siteUrl, ...urls] = values.map(row => row[0].trim());
   validateList_(siteUrl, urls);
+  const releasedAt = report ? values[0][1].trim() : '';
+  const origin = urls[0].split('/').slice(0,3).join('/');
+  if (report) {
+    if (!validTime_(releasedAt) || values.slice(1).some(row => row[1])) {
+      throw Error('Put the production time in B1 as plain UTC text like 2025-09-30T12:00:00Z. Leave the rest of column B empty.');
+    }
+    if (urls.some(url => url !== origin && !url.startsWith(origin + '/'))) {
+      throw Error('Use one protocol and host per report. Split different sites into separate runs.');
+    }
+  }
   const token = ScriptApp.getOAuthToken();
-  const rows = [['URL', 'Last crawl']];
+  const results = [];
   // Check access on one URL before spending more of the property's daily quota.
   for (let i = 0; i < urls.length;) {
     const part = urls.slice(i, i + (i ? 10 : 1));
@@ -30,16 +52,20 @@ function getDates() {
       throw Error('Could not reach Search Console. Check the script permissions and try again later.');
     }
     if (responses.length !== part.length) throw Error('Incomplete response. No report created.');
-    responses.forEach((response, j) => rows.push([part[j], crawlDate_(response, i + j + 2)]));
+    responses.forEach((response, j) => results.push(inspection_(response, i + j + 2)));
     i += part.length;
   }
   // A separate, timestamped tab preserves earlier checks and the exact addresses sent.
-  const stamp = new Date().toISOString().replace(/:/g, '-');
-  const output = book.insertSheet('Crawls ' + stamp);
-  output.getRange(1, 1, rows.length, 2).setNumberFormat('@').setValues(rows);
+  const checkedAt = new Date().toISOString();
+  const rows = [report ? ['site','name','releasedAt','checkedAt','url','lastCrawlTime','indexed'] : ['URL','Last crawl']];
+  results.forEach(({date, indexed}, i) => rows.push(report ?
+    [origin, 'Release ' + releasedAt, releasedAt, checkedAt, urls[i], date, indexed] :
+    [urls[i], date || '-']));
+  const output = book.insertSheet((report ? 'Report ' : 'Crawls ') + checkedAt.replace(/:/g, '-'));
+  output.getRange(1, 1, rows.length, rows[0].length).setNumberFormat('@').setValues(rows);
   output.setFrozenRows(1);
-  output.setColumnWidth(1, 420);
-  output.setColumnWidth(2, 255);
+  output.setColumnWidth(report ? 5 : 1, 420);
+  output.setColumnWidth(report ? 6 : 2, 255);
 }
 
 function validateList_(site, urls) {
@@ -72,7 +98,12 @@ function validateList_(site, urls) {
   });
 }
 
-function crawlDate_(response, row) {
+function validTime_(date) {
+  return typeof date === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,9})?Z$/.test(date) &&
+    Date.parse(date) <= Date.now() && new Date(date).toISOString().slice(0,19) === date.slice(0,19);
+}
+
+function inspection_(response, row) {
   const code = response.getResponseCode();
   const prefix = 'A' + row + ' · ';
   if (code !== 200) {
@@ -87,9 +118,8 @@ function crawlDate_(response, row) {
   if (data?.error || !result || ![result.verdict, result.coverageState, result.lastCrawlTime]
       .some(value => typeof value === 'string' && value.trim())) throw invalid();
   const date = result.lastCrawlTime;
-  if (date === undefined) return '-';
-  if (typeof date !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,9})?Z$/.test(date) ||
-      !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0,19) !== date.slice(0,19) ||
-      Date.parse(date) > Date.now()) throw invalid();
-  return date;
+  if (date !== undefined && !validTime_(date)) throw invalid();
+  const indexed = result.verdict === 'PASS' ? 'Yes' :
+    result.verdict === 'FAIL' || result.verdict === 'NEUTRAL' ? 'No' : '';
+  return {date:date || '', indexed};
 }
