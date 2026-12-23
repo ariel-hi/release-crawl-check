@@ -1,0 +1,12 @@
+{
+  "timeZone": "Etc/UTC",
+  "runtimeVersion": "V8",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/spreadsheets.currentonly",
+    "https://www.googleapis.com/auth/script.external_request",
+    "https://www.googleapis.com/auth/webmasters.readonly"
+  ],
+  "urlFetchWhitelist": [
+    "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect"
+  ]
+}

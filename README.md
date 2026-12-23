@@ -6,6 +6,8 @@
 
 Release Crawl Check is a browser tool from Crawlmark. No account or Google connection is needed to do the comparison. Use a production timestamp and saved Last crawl times from your own Search Console property. The checker does its calculations in your browser. It doesn't request indexing.
 
+**Have URLs but no dates?** I made an optional [Google Sheets script for collecting Last crawl](get-dates/). It uses your own Search Console access and takes one URL per row. The setup guide includes a two-page test.
+
 **Try it on your own release** · [Check three pages without a file](https://crawlmark.firebaseapp.com/client-report.html#own) · [Use a saved inspection with Node, Codex or Claude Code](#run-from-a-project-folder) · [Compare client reporting options](#reporting-to-a-client)
 
 ### Would you report five new indexed pages or two?
