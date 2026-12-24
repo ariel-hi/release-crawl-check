@@ -114,6 +114,23 @@ To reuse it with an agent, review and copy the whole [skill folder](skills/relea
 Give the agent the release time and a local file path. Ask for a two-sentence update and the row numbers to revisit. Your agent can see the prompt, file path and summary. Run the command yourself if those are confidential.
 
 <details>
+<summary>Install from GitHub with the Vercel Skills CLI for Codex</summary>
+
+I tested this in a fresh Git project with Node 22. Start in an empty project to avoid overwriting an existing copy. The first command lists the available skills. Review [the instructions](skills/release-crawl-check/SKILL.md) and [the script](skills/release-crawl-check/scripts/check.cjs) before installing.
+
+The [Skills CLI](https://skills.sh/docs/cli) uses install telemetry by default. I turned it off for this test. In PowerShell, run `$env:DISABLE_TELEMETRY='1'` first. In bash or zsh, use `export DISABLE_TELEMETRY=1`.
+
+```sh
+npx --yes skills@1.12.2 add ariel-hi/release-crawl-check --list
+npx --yes skills@1.12.2 add ariel-hi/release-crawl-check --skill release-crawl-check --agent codex --copy --yes
+node .agents/skills/release-crawl-check/scripts/check.cjs --demo
+```
+
+The installer downloads the repository’s current version and records the commit in `skills-lock.json`. The fictional demo should show one visit since release, one earlier visit and one missing date. To try your own release, replace `--demo` with the production timestamp and the path to your saved file.
+
+</details>
+
+<details>
 <summary>Try the skill in a GitHub Copilot project</summary>
 
 In a clean Git repository, use [GitHub CLI](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) with `gh skill` support. Preview the instructions and [review the Node script](https://github.com/ariel-hi/release-crawl-check/blob/v0.6.1/skills/release-crawl-check/scripts/check.cjs) before installing the project copy.
