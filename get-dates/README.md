@@ -12,7 +12,11 @@ If you’re opening URL Inspection one page at a time, I wrote this Google Sheet
 
 I checked a Search Console issue list with 715 examples against a release of 143 pages. Only 86 matched. I could compare those dates immediately. The other 57 pages needed a separate check.
 
-To try this without a script, use two tabs in a private spreadsheet. Keep one exact URL per row, including the same capitalization and trailing slash. Remove duplicates first. These Google Sheets formulas cover up to 200 release pages and 1,000 exported examples. Make sure the Examples tab has at least 1,001 rows including the headings.
+For a quick comparison, open [Crawlmark](https://crawlmark.firebaseapp.com/check.html), choose **Paste rows** and expand **Match a release list to a Search Console export**. Paste the changed URLs first and the export with both headings second. [Try three pages](../README.md#check-an-export-from-search-console) to see how a missing match appears. Both lists stay in your browser.
+
+### Keep the comparison in Sheets
+
+Use two tabs in a private spreadsheet. Keep one exact URL per row, including the same capitalization and trailing slash. Remove duplicates first. These Google Sheets formulas cover up to 200 release pages and 1,000 exported examples. Make sure the Examples tab has at least 1,001 rows including the headings.
 
 1. In **Release**, put the pages you changed in A2 down. In **Examples**, paste the [two export columns](../README.md#check-an-export-from-search-console) in A and B with their headings in row 1.
 2. In **Release** B2, fill this formula down your list. Save the rows marked **Check separately**. An absent URL tells you nothing about its index status.

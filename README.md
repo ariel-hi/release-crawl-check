@@ -8,7 +8,7 @@ I built Crawlmark to compare two times. Find **Last crawl** under **URL Inspecti
 
 The comparison runs in your browser. No URL, file or sign-in required. It doesn't request indexing. [See the steps](https://crawlmark.firebaseapp.com/client-report.html#own) or [see which of four indexed pages still needed a recheck](#which-page-still-needed-a-recheck).
 
-**Have a Page indexing export?** [Check the example URLs without a script](#check-an-export-from-search-console). The checker flags dates too close to call so you can inspect those pages first.
+**Have a Page indexing export?** [Match up to 200 changed URLs against 1,000 export rows](#check-an-export-from-search-console). I’ll show which pages are missing and which dates need a closer look. Both lists stay in your browser.
 
 **Have URLs but no dates?** I made an optional [Google Sheets script for collecting Last crawl](get-dates/). It uses your own Search Console access and takes one URL per row. Choose two columns for a quick check or [download a dashboard CSV with index results](get-dates/#compare-index-results).
 
@@ -318,10 +318,18 @@ I used public data for this Crawlmark example. The project’s [reporting script
 If Google lists several pages from one release under the same indexing issue, I’d start with one export. This works without setting up Google Cloud or connecting an account to Crawlmark.
 
 1. In [Page indexing](https://support.google.com/webmasters/answer/7440203?hl=en), open one reason under **Why pages aren’t indexed**. Choose **Export → Download CSV**. Open **Table.csv** from the ZIP in a spreadsheet.
-2. Keep the pages from one release. Copy the **URL** and **Last crawled** columns together, including both English headings. Use year-month-day dates. Leave out URLs with query strings, login details or fragments.
-3. In the [checker](https://crawlmark.firebaseapp.com/check.html), enter the production time and its zone. Choose **Paste rows**, paste the two columns and choose **Check crawl times**.
+2. In the [hosted checker](https://crawlmark.firebaseapp.com/check.html), enter the production time and its zone. Choose **Paste rows**. Open **Match a release list to a Search Console export** and paste one changed URL per line. Keep capitalization and trailing slashes exact. Leave out URLs with query strings, login details or fragments.
+3. In the second box, paste the **URL** and **Last crawled** columns together, including both English headings. Use year-month-day dates. Choose **Check crawl times**. If you already filtered the export to one release, you can leave the first box empty and check up to 200 rows.
 
-Try this fictional export with a release at **noon UTC on October 6, 2026**.
+Try this fictional release at **noon UTC on October 6, 2026**. Paste these three changed URLs in the first box.
+
+```text
+https://example.org/pricing
+https://example.org/contact
+https://example.org/guide
+```
+
+Paste this export in the second box.
 
 ```csv
 URL,Last crawled
@@ -331,7 +339,9 @@ https://example.org/pricing,2026-10-08
 https://example.org/help,1970-01-01
 ```
 
-The guide had an older visit. Pricing had a later one. Check the FAQ in URL Inspection. October 7 in UTC+14 began two hours before the release. The export gives no time zone, so I check the full range from UTC+14 to UTC-12. The crawl zone selector has no effect on this export. The 1970 placeholder on Help counts as a missing date.
+Look for **2 of 3** matches. Pricing had a later visit. Contact is missing from the export, so I’d inspect it separately. The guide had an older visit. The FAQ and Help stay out of this report.
+
+Clear just the changed URLs and run the check again to see all four export rows. Check the FAQ in URL Inspection. October 7 in UTC+14 began two hours before the release. The export gives no time zone, so I check the full range from UTC+14 to UTC-12. The crawl zone selector has no effect on this export. The 1970 placeholder on Help counts as a missing date.
 
 Google lists up to 1,000 examples and can omit pages even on smaller sites. Check absent pages separately. This comparison uses only the supplied rows and makes no assumption about current index status.
 
