@@ -506,6 +506,18 @@ In this [three-product migration example](https://crawlmark.firebaseapp.com/page
 - [ ] Group destinations by switch time. Paste only dates and optional index statuses into the checker.
 - [ ] Separate pages waiting for a newer visit from those already crawled and excluded. Review canonical choices before closing the task.
 
+### Can I tell a client there were no 404s for 28 days?
+
+Suppose all 14 pages in a move work today. None appears in the **Not found (404)** examples in Search Console. Can you close a ticket that requires 28 days without a Googlebot 404?
+
+Consider two possible histories for one page. In both, Google got a 200 on day 27. On day 9 it got a 200 in one history and a 404 in the other. Both give the checker the same latest visit. Google’s [Page indexing examples](https://support.google.com/webmasters/answer/7440203?hl=en) can omit affected URLs, even below the 1,000-row limit.
+
+I’d send this update if those were the only checks available.
+
+> All 14 pages worked when we checked today. None appeared in Google’s 404 examples. We still need the request history to verify the full 28 days.
+
+For the historical check, agree on the exact addresses, dates and time zone. Use complete server or CDN logs covering those requests and [verify Googlebot](https://developers.google.com/search/docs/crawling-indexing/verifying-googlebot). Count 404 responses and list pages with no recorded requests separately. If logs are missing for part of the window, say which dates you could verify. Keep raw logs private.
+
 ## Help shape the next version
 
 Did you use the draft as written, change it, or stick with your usual process? [Tell us privately in Google Forms](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor). A sentence about your last release is useful even if you got stuck. No sign-in is needed. Leave a work email only if you want a free pilot invitation and one follow-up.
