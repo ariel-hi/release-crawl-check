@@ -8,6 +8,29 @@ If you’re opening URL Inspection one page at a time, I wrote this Google Sheet
 
 **Test status** · I tested both exports with simulated Google responses. I also replayed 73 saved checks and verified the 41 comparisons between consecutive checks. A live run in Google Sheets still needs verification. Start with two pages and compare the results with the saved inspections.
 
+## Which rows belong to my release?
+
+I checked a Search Console issue list with 715 examples against a release of 143 pages. Only 86 matched. I could compare those dates immediately. The other 57 pages needed a separate check.
+
+To try this without a script, use two tabs in a private spreadsheet. Keep one exact URL per row, including the same capitalization and trailing slash. Remove duplicates first. These Google Sheets formulas cover up to 200 release pages and 1,000 exported examples. Make sure the Examples tab has at least 1,001 rows including the headings.
+
+1. In **Release**, put the pages you changed in A2 down. In **Examples**, paste the [two export columns](../README.md#check-an-export-from-search-console) in A and B with their headings in row 1.
+2. In **Release** B2, fill this formula down your list. Save the rows marked **Check separately**. An absent URL tells you nothing about its index status.
+
+```text
+=IF(A2="","",IF(SUM(ARRAYFORMULA(--EXACT(Examples!$A$2:$A$1001,A2)))>0,"In export","Check separately"))
+```
+
+3. In **Examples** C2, fill this formula down the export.
+
+```text
+=IF(A2="","",IF(SUM(ARRAYFORMULA(--EXACT(Release!$A$2:$A$201,A2)))>0,"Keep",""))
+```
+
+4. Filter column C to **Keep**. Copy the visible cells in A and B, including **URL** and **Last crawled**. Use dates like `2026-10-06`. In [Crawlmark](https://crawlmark.firebaseapp.com/check.html), enter the release time and choose **Paste rows**. Check the page count against **In export**.
+
+For the 86 matches, 15 dates fell after launch, 65 before and six were too close to call. I’d look up those six exact times before reporting a figure to a client. I tested the formulas in HyperFormula with substitute URLs and the matched dates. I haven’t verified them in Google Sheets. The formulas compare text only. They don’t connect to Google or request indexing.
+
 ## Set up once
 
 1. Create a new, private Google spreadsheet. Rename the first tab **URLs**. In **A1** enter the exact property name. Use `sc-domain:example.org` for a Domain property or a prefix such as `https://www.example.org/` with the trailing slash. Replace the example with your own property.
