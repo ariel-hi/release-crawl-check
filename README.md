@@ -69,6 +69,30 @@ node skills/release-crawl-check/scripts/check.cjs 2026-10-06T12:00:00Z /path/to/
 
 The demo has three checks. Only row 2 has a visit since release. Row 1 is indexed but has an older visit. Row 3 has no crawl date.
 
+<details>
+<summary>Did Google revisit the page after my correction?</summary>
+
+Suppose you changed a title at 09:00 UTC and corrected it at 14:00. At 15:00 you open Search Console. The saved **Last crawl** is 10:00. Does that cover the correction?
+
+For this fictional check, save the single line below in a local file named `visit.tsv`. You can leave out the index result.
+
+```text
+2026-10-06T10:00:00Z
+```
+
+```sh
+node skills/release-crawl-check/scripts/check.cjs 2026-10-06T09:00:00Z visit.tsv
+node skills/release-crawl-check/scripts/check.cjs 2026-10-06T14:00:00Z visit.tsv
+```
+
+The first run shows `sinceRelease.total` of 1. The second shows `beforeRelease.total` of 1. The visit followed the original edit and predates the correction. I’d wait for a newer visit before evaluating the correction. Neither result tells me which title Google displayed.
+
+For your own page, substitute the two production times and the saved Last crawl. Keep the run labels with your local notes. The JSON summary omits timestamps. With the skill installed, adapt this example prompt to your dates and file.
+
+> Use release-crawl-check with visit.tsv. Compare the same saved visit with the 09:00 and 14:00 UTC deployments on October 6, 2026. Label each result with its cutoff. Tell me whether I can evaluate the correction yet. Keep the file contents private.
+
+</details>
+
 Use one result per changed page. When retrying a failed inspection, replace that entry in your local file. Appending the retry can hide a failure or count one page twice.
 
 For JSON, start with one saved Google response containing `inspectionResult.indexStatusResult`. For several pages, use a map keyed by the requested URL or an array with `inspectionUrl` or `url` on each response. The checker stops on duplicate JSON keys, repeated addresses or conflicting addresses on a single response. It leaves the addresses out of the error message. For anonymous rows, check for duplicates in the source list first.
