@@ -212,11 +212,11 @@ The installer downloads the repository’s current version and records the commi
 <details>
 <summary>Try the skill in a GitHub Copilot project</summary>
 
-In a clean Git repository, use [GitHub CLI](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) with `gh skill` support. Preview the instructions and [review the Node script](https://github.com/ariel-hi/release-crawl-check/blob/v0.6.1/skills/release-crawl-check/scripts/check.cjs) before installing the project copy.
+In a clean Git repository, use [GitHub CLI](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) with `gh skill` support. Preview the instructions and [review the Node script](https://github.com/ariel-hi/release-crawl-check/blob/v0.6.2/skills/release-crawl-check/scripts/check.cjs) before installing the project copy.
 
 ```sh
-gh skill preview ariel-hi/release-crawl-check release-crawl-check@v0.6.1
-gh skill install ariel-hi/release-crawl-check release-crawl-check --agent github-copilot --scope project --pin v0.6.1
+gh skill preview ariel-hi/release-crawl-check release-crawl-check@v0.6.2
+gh skill install ariel-hi/release-crawl-check release-crawl-check --agent github-copilot --scope project --pin v0.6.2
 gh skill list --agent github-copilot --scope project
 ```
 
@@ -267,7 +267,7 @@ Check the exit code before using the file. After a failure the saved report belo
 
 ### Work offline
 
-[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.6.1/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.6.1).
+[Download Release-Crawl-Check.html](https://github.com/ariel-hi/release-crawl-check/releases/download/v0.6.2/Release-Crawl-Check.html) and open it with a browser. The file includes the calculator, example, styling and readable source. Save it before going offline. In **Paste rows**, you can include the **Last crawl** label on the line above each date. Check the time zone before comparing. The external guides and feedback links require internet. See the [release notes and checksum](https://github.com/ariel-hi/release-crawl-check/releases/tag/v0.6.2).
 
 Try the three-page example below, then select **Check my release**. The example dates clear and your original time zones return. If you start typing a date or paste rows directly into the example, the checker keeps your new entry, clears the other example data and uses the time zones on screen. Use **Preview team update** to review the text before sharing it. If automatic copying is unavailable for a local file, select and copy the text manually. The checker doesn't store your report when you close the tab.
 

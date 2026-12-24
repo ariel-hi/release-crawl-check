@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zqk7Zyxc0peDJDlEkWn/D7jp5LQd+VvvwNC2n4OvBFA=' 'sha256-tJJcr6o4EZBYlY8e0HF9Cr+0Fa6Tqm+gS9WP5c6gN5s='; style-src 'sha256-F1ZvFLZU6OEkR7EGbIJTpe9ZyAu8FOc6Jlp9ysCd1WY='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zqk7Zyxc0peDJDlEkWn/D7jp5LQd+VvvwNC2n4OvBFA=' 'sha256-DFMZi45rhC8i7JUUXK7Fm7ba/qgHJil6XYaJyAPCvTM='; style-src 'sha256-F1ZvFLZU6OEkR7EGbIJTpe9ZyAu8FOc6Jlp9ysCd1WY='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Did Google recrawl your page? Free Release Crawl Check · Crawlmark</title>
   <meta name="description" content="Paste up to 200 URLs and Last crawl dates from Search Console. See which pages still need a recrawl check and copy a summary without URLs.">
   <meta name="referrer" content="no-referrer">
@@ -194,7 +194,7 @@ footer strong{margin-right:auto}
 <body id="top">
   <header>
     <a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+CjxyZWN0IHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjciIGZpbGw9IiMxODI4MjciLz4KPHBhdGggZD0iTTI3IDlIMTVhOSA5IDAgMCAwIDAgMThoMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y3ZmFmOSIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KPHBhdGggZD0iTTE0IDE4aDEzIiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNC41Ii8+CjxwYXRoIGQ9Ik0yOCAxNHY4IiBzdHJva2U9IiM1OGQ5YWQiIHN0cm9rZS13aWR0aD0iNCIvPgo8L3N2Zz4K" alt="" width="32" height="32">Crawlmark</a>
-    <p class="tool-name">Release crawl check · Offline v0.6.1</p>
+    <p class="tool-name">Release crawl check · Offline v0.6.2</p>
     <nav aria-label="Main"><a href="#guide">How it works</a><a href="https://crawlmark.firebaseapp.com/" target="_blank" rel="noopener noreferrer">Dashboard <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a></nav>
   </header>
   <main>
@@ -233,6 +233,7 @@ footer strong{margin-right:auto}
         <div id="batch" hidden>
           <label for="pasted">Paste up to 200 pages from one release</label>
           <p class="tip" id="paste-help">Copy <strong>URL</strong> and <strong>Last crawl</strong> from a spreadsheet, or paste just the dates. Use a dash for a missing date. Crawlmark doesn’t look up dates.</p>
+          <p class="tip">From URL Inspection, you can copy <strong>Last crawl</strong> and the date below it together. Check the time zone above. Leave out the rest of the inspection.</p>
           <details id="page-export">
             <summary>Get dates from Search Console without a script</summary>
             <p>Open <strong>Indexing → Pages</strong> and choose one reason under <strong>Why pages aren’t indexed</strong>. Choose <strong>Export → Download CSV</strong>. Open <code>Table.csv</code> in a spreadsheet. Keep only pages from this release.</p>
@@ -665,7 +666,18 @@ footer strong{margin-right:auto}
   }
 
   // Keep page labels separate from the dates used for calculations and sharing.
-  function readBatch(raw) {
+  function readBatch(raw, list) {
+    // Copying the visible Last crawl field from URL Inspection can include
+    // its label on a separate line. Keep every value, including missing ones.
+    if (!list?.trim() && typeof raw==='string' && raw.length<=16384 && /^ *Last crawl *\r?\n/i.test(raw)) {
+      const lines=raw.replace(/\r\n?/g,'\n').replace(/\n$/,'').split('\n');
+      const label=line=>/^ *Last crawl *$/i.test(line);
+      const repeated=lines.slice(1).some(label);
+      if (lines.length<2 || lines.at(-1)==='' ||
+          (repeated && (lines.length%2 || lines.some((line,i)=>label(line)!==(i%2===0)))))
+        throw Error('Copy each Last crawl label with its date. Use a dash if there is no date.');
+      return {pages:pasteRows((repeated?lines.filter((_,i)=>i%2):lines.slice(1)).join('\n'))};
+    }
     if (typeof raw !== 'string' || !/^\s*(?:https?:\/\/|(?:url|address) *\t|url *, *last crawled)/i.test(raw))
       return {pages:pasteRows(raw)};
     if (raw.length > 450000) throw Error('Paste up to 200 pages with short, plain URLs.');
