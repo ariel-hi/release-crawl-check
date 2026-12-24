@@ -7,7 +7,9 @@ body:
       value: |
         **This issue is public.** Leave out links, names, credentials, exports, dates, screenshots and contact details. You can use the [private feedback form](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor) instead.
 
-        If you already opened an issue, add a comment there when you try a different release. Tell us what you reused or what changed.
+        First visit? [Check one page for free](https://crawlmark.firebaseapp.com/check.html) with the release time and the saved Last crawl from Search Console. No page address needed.
+
+        If you already opened an issue, add a comment there when you try a different release. Tell me what you reused or what changed.
   - type: dropdown
     id: role
     attributes:
@@ -25,6 +27,7 @@ body:
       label: How far did you get?
       description: Checking the same deployment again counts as one release.
       options:
+        - I have not tried Crawlmark yet
         - I looked at the example only
         - I started a real release but got stuck
         - I generated a report on one real release
@@ -35,10 +38,8 @@ body:
   - type: textarea
     id: outcome
     attributes:
-      label: What did you do next, or where did you get stuck?
-      description: One sentence is enough. What did you send, edit or skip? If you use a different method, what works better?
-    validations:
-      required: true
+      label: What would you like to check, or what happened when you tried it?
+      description: One sentence is enough. What would you send, edit or skip? Leave out client details.
   - type: dropdown
     id: offer
     attributes:
