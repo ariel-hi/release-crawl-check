@@ -52,6 +52,8 @@ I tested both formulas in Google Sheets with 143 fictional release URLs and 715 
 5. In Apps Script **Project Settings → Google Cloud Platform Project → Change project**, enter the Cloud project **number** and select **Set project**. Use a new script for this. Changing the project of an existing integration can disrupt it.
 6. Choose one export below. In **Editor**, select its function and click **Run**. Review Google’s permission prompt. The manifest requests access to this spreadsheet, external requests and read-only Search Console data. Only authorize your own reviewed copy. If your organization blocks access, stop and check with your administrator.
 
+**Where did you stop?** [Tell me privately](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor) if setup got in the way or the script saved you work. Only your role and how far you got are required. In the third field you can mention Sheets and the step you reached. Leave out URLs, account details and exports.
+
 ## Check crawl dates
 
 Run **getDates** with only column A filled in. If you need index results too, go straight to [the dashboard export](#compare-index-results) to avoid inspecting the same pages twice.
@@ -71,9 +73,14 @@ Enter the production time for those pages in [Crawlmark](https://crawlmark.fireb
 This option keeps the crawl dates and index results together. Use it when a client wants to know which launch pages gained or lost indexed status.
 
 1. On **URLs**, use A1 and A2 onward as above. Use one protocol and host per report. Set **B1** to **Plain text** and enter the actual time the change went live in UTC, including seconds. For example, `2026-10-06T12:00:00Z`. Leave the rest of column B empty.
-2. Run **getReport**. Select the new **Report** tab and choose **File → Download → Comma Separated Values (.csv)**. Keep the file private. It contains the page addresses.
-3. Open the [Crawlmark dashboard](https://crawlmark.firebaseapp.com/) and choose **Import report**. Select the CSV. For a quick check instead, copy columns E through G including the headings into **Paste rows** in the [checker](https://crawlmark.firebaseapp.com/check.html). Enter the same release time there.
-4. On your next check, leave the original launch time in B1. Run **getReport** again and download the new tab. Import the newer CSV first, then use **Compare snapshots** with the older CSV. Close the comparison and choose **Client brief**. [See the weekly example](https://crawlmark.firebaseapp.com/client-report.html#weekly).
+2. Run **getReport**. Keep the new **Report** tab. For a second check of the same release, leave B1 unchanged and run **getReport** again. Each run creates a separate tab.
+3. In the **latest** Report tab, copy A1 through column G of the last page row, including headings and blank cells. For two pages, copy **A1:G3**. In the [Crawlmark dashboard](https://crawlmark.firebaseapp.com/), choose **Import report**, paste the cells and select **Open report**.
+4. If you have an **earlier** Report tab, copy its rows the same way. Choose **Compare snapshots**, paste the earlier rows and select **Compare pasted report**. A second import would replace the latest report.
+5. Close the comparison and choose **Client brief**. If the two lists differ, check which pages matched before describing gains or losses. [See the weekly example](https://crawlmark.firebaseapp.com/client-report.html#weekly).
+
+**Prefer files?** On each Report tab choose **File → Download → Comma Separated Values (.csv)**. Select the latest file in **Import report** and the earlier file in **Compare snapshots**. Keep the files private. They contain page addresses.
+
+**Just checking crawl times?** Copy columns E through G including the headings into **Paste rows** in the [checker](https://crawlmark.firebaseapp.com/check.html). Enter the same release time there.
 
 The script uses the time the batch finished for `checkedAt`. A blank crawl date stays unknown. For [Google’s page verdicts](https://developers.google.com/webmaster-tools/v1/urlInspection.index/UrlInspectionResult#Verdict), PASS becomes Yes, FAIL and NEUTRAL become No, and other verdicts stay blank. The CSV leaves out technical diagnosis. Check Search Console for exclusion reasons, fetch errors and canonical choices before recommending a fix.
 
@@ -86,7 +93,5 @@ For a new release, clear the old inputs on **URLs** first. Use up to 200 address
 The script sends the property and each address to [Google’s URL Inspection API](https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect) under your account. It reads saved results. It never visits the page, requests indexing, contacts Crawlmark or saves your access token. The checker runs separately in your browser without signing in.
 
 Each URL uses one inspection from [Google’s shared quota for the site](https://developers.google.com/webmaster-tools/limits). If a request fails, the script stops before creating a results tab. Earlier requests can still count. For 401 or 403, check the account, property, Cloud project and API access. For 429, wait for quota to become available. If a run times out, try fewer rows.
-
-**Did it save you work?** [Tell me privately](https://docs.google.com/forms/d/e/1FAIpQLSesALJWgmv0D62kxUBDMdFNk4cmNDiH0djPOS2seI3pKjRqfw/viewform?usp=publish-editor) how many pages you checked and where you got stuck. Leave out URLs, account details and exports.
 
 Ariel
