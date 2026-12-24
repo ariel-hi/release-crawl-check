@@ -32,11 +32,25 @@ For your own files, keep the original CSV headers. For **indexed**, use Yes/No o
 
 For just the timing, use [Screaming Frog’s Search Console tab](#from-screaming-frog-seo-spider), [one run from ROAST’s Google Sheet](#one-run-from-roasts-google-sheet) or a [bulk Excel export](#from-a-bulk-url-inspection-spreadsheet).
 
-If an inspection stopped early, [check what you can still tell a client](#did-indexing-improve-or-did-more-inspections-finish) using three totals. If you write the update for a client, [compare the free draft with a prepared report](#reporting-to-a-client).
+If an inspection stopped early, [check what you can still tell a client](#did-indexing-improve-or-did-more-inspections-finish) using three totals.
 
 For a quick timing check, open the latest CSV in a spreadsheet and copy **F2:G57**. In [Release Crawl Check](https://crawlmark.firebaseapp.com/check.html), set the release to November 1, 2026 at noon UTC. Choose **Paste rows** and paste both columns. Of the 56 pages, 51 have a crawl since release and five have no recorded date. The total of 49 indexed pages answers a separate question.
 
 **Missing a release time?** [Trace the deployment yourself](#which-deployment-counts-for-each-page) or [ask Ariel to check one open-source docs page for free](https://github.com/ariel-hi/release-crawl-check/issues/new?template=release-time.yml). The GitHub request is public. Use it only for a project you maintain. Keep client work and Search Console data private.
+
+### Reporting to a client
+
+Did the launch meet a 90% target? The [free draft](https://crawlmark.firebaseapp.com/client-report.html#free-email) shows 49 of 56 pages indexed. If the client agreed to measure only the original 51, I’d report **46 of 51 (90.2%)** and list the five additions separately. [Read the email and recheck list](https://crawlmark.firebaseapp.com/client-report.html#weekly).
+
+| What you need | Example and price |
+| --- | --- |
+| Write the update yourself | [Free editable draft and two CSV templates](https://crawlmark.firebaseapp.com/client-report.html#try) |
+| Hand off one migration report | [US$15 once](https://crawlmark.firebaseapp.com/page-with-redirect.html#one-move) for an editable email and recheck list from two checks of up to 50 destinations |
+| Hand off weekly client updates | [US$29 per month](https://crawlmark.firebaseapp.com/client-report.html#weekly) for one draft per site each week, up to five sites |
+
+You can edit the free draft and print the brief yourself. If you’d like me to write the update, I’ll need the agreed page numbers, release time and saved inspection results. Keep URLs, client names and account access private. You review and send the email.
+
+[Request a written quote](https://docs.google.com/forms/d/e/1FAIpQLSdMhoQn9yV3ithX8lCDKWLMWQu4Cdwss-ibYYGEUYPXrsYAyA/viewform?usp=publish-editor). Choose a service and leave a work email for one reply. No payment or subscription starts.
 
 ### Run from a project folder
 
@@ -491,18 +505,6 @@ In this [three-product migration example](https://crawlmark.firebaseapp.com/page
 - [ ] Check the saved inspection of the destination separately. Compare its last crawl with the time the redirect went live.
 - [ ] Group destinations by switch time. Paste only dates and optional index statuses into the checker.
 - [ ] Separate pages waiting for a newer visit from those already crawled and excluded. Review canonical choices before closing the task.
-
-## Reporting to a client
-
-You can compare the inspections, edit the email and print the brief yourself for free. If the client has a sign-off target, agree on the list of pages before calculating it.
-
-| What you need | Example and price |
-| --- | --- |
-| Write the update yourself | [Free editable draft and two CSV templates](https://crawlmark.firebaseapp.com/client-report.html#try) |
-| Hand off one migration report | [US$15 once](https://crawlmark.firebaseapp.com/page-with-redirect.html#one-move) for an editable email and recheck list from two checks of up to 50 destinations |
-| Hand off weekly client updates | [US$29 per month](https://crawlmark.firebaseapp.com/client-report.html#weekly) for one draft per site each week, up to five sites |
-
-For either prepared report, you supply the release time and saved inspection results. You keep the URL list, handle site changes and send the final email. Each example has a **Request a written quote** link. Choose a service and leave a work email for one reply. No charge or subscription starts.
 
 ## Help shape the next version
 
