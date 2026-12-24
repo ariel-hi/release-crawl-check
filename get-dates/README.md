@@ -6,7 +6,7 @@ If you’re opening URL Inspection one page at a time, I wrote this Google Sheet
 
 **What you need for the script** · A Google account with access to the Search Console property and permission to configure an Apps Script project. The one-time setup uses Google Cloud.
 
-**Test status** · I tested both exports with simulated Google responses. I also replayed 73 saved checks and verified the 41 comparisons between consecutive checks. A live run in Google Sheets still needs verification. Start with two pages and compare the results with the saved inspections.
+**Start with two pages.** Compare the results with the saved inspections in Search Console. I haven’t verified Apps Script authorization or a live inspection from Sheets.
 
 ## Which rows belong to my release?
 
@@ -66,6 +66,8 @@ This option keeps the crawl dates and index results together. Use it when a clie
 4. On your next check, leave the original launch time in B1. Run **getReport** again and download the new tab. Import the newer CSV first, then use **Compare snapshots** with the older CSV. Close the comparison and choose **Client brief**. [See the weekly example](https://crawlmark.firebaseapp.com/client-report.html#weekly).
 
 The script uses the time the batch finished for `checkedAt`. A blank crawl date stays unknown. For [Google’s page verdicts](https://developers.google.com/webmaster-tools/v1/urlInspection.index/UrlInspectionResult#Verdict), PASS becomes Yes, FAIL and NEUTRAL become No, and other verdicts stay blank. The CSV leaves out technical diagnosis. Check Search Console for exclusion reasons, fetch errors and canonical choices before recommending a fix.
+
+**What I tested** · I ran both exports with simulated Google responses and replayed 73 saved checks with 41 comparisons. I also exported a 200-page fictional report from Google Sheets. Crawlmark imported all 200 rows, including a URL with a comma and a final row with no crawl date or verdict.
 
 For a new release, clear the old inputs on **URLs** first. Use up to 200 addresses per run. Each run creates a new tab. Google stores your sheet and its history. Use a private spreadsheet and delete results you no longer need.
 
