@@ -102,6 +102,43 @@ Run `node skills/release-crawl-check/scripts/check.cjs 2026-10-06T12:00:00Z visi
 </details>
 
 <details>
+<summary>Already have a batch_url_inspect result from mcp-server-gsc?</summary>
+
+I use the [per-page results](https://github.com/ahonn/mcp-server-gsc/blob/e167b6364c78bc934d64e4e9beb72a940698b299/src/tools.ts#L294-L360) to check which visits came after an edit. A count of indexed pages alone can’t answer that. I tested this example with simulated batches.
+
+Save just the tool’s `structuredContent` object with `summary` and `results` in a private local JSON file outside the repository. Use pages from one deployment. Save this as `check-batch.cjs` in the repository root, alongside the `skills` folder.
+
+```js
+const fs = require('node:fs');
+const {parseSavedJSON, summarize} = require('./skills/release-crawl-check/scripts/check.cjs');
+const [release, file] = process.argv.slice(2);
+try {
+  const stat = fs.lstatSync(file);
+  if (!stat.isFile() || stat.size > 8 * 1024 * 1024) throw Error();
+  const input = new TextDecoder('utf-8', {fatal:true}).decode(fs.readFileSync(file));
+  const {summary:s, results, error} = parseSavedJSON(input);
+  if (error != null || !Array.isArray(results) || results.length > 100 ||
+      s.requested !== results.length || s.inspected !== results.length ||
+      s.failed !== 0 || s.skipped !== 0 || s.quotaExceeded !== false) throw Error();
+  const rows = results.map(r => {
+    if (r.status !== 'ok' || r.error != null || !r.inspectionUrl ||
+        !Object.hasOwn(r, 'lastCrawlTime') || !Object.hasOwn(r, 'verdict')) throw Error();
+    return {inspectionUrl:r.inspectionUrl, inspectionResult:{indexStatusResult:r}};
+  });
+  console.log(JSON.stringify(summarize(release, JSON.stringify(rows), true), null, 2));
+} catch {
+  console.error('Check the release time, local file and batch completeness. Resolve errors, skipped pages and duplicate URLs first.');
+  process.exitCode = 1;
+}
+```
+
+Run `node check-batch.cjs 2026-10-06T12:00:00Z /path/to/batch.json` with your own release time and file. Row numbers follow the saved results, starting at 1. A missing crawl time stays unknown. If Google stopped the batch early, wait for quota and finish the missing inspections before reporting.
+
+[Did you keep the release ticket open?](https://crawlmark.firebaseapp.com/indexed-before-update.html#tracker) I’d like to hear whether your tracker already answered that. Keep the file and addresses private.
+
+</details>
+
+<details>
 <summary>Can I use an mcp-gsc inspection?</summary>
 
 For an exact check, use the saved Google response with [`lastCrawlTime`](https://developers.google.com/webmaster-tools/v1/urlInspection.index/UrlInspectionResult#IndexStatusInspectionResult). In [this version of mcp-gsc](https://github.com/AminForou/mcp-gsc/blob/c14acf58e8e6cf7b825995ede92f95533864e50c/gsc_server.py#L1283-L1356), the single-page view keeps only minutes. A visit at 12:04:29 and another at 12:04:31 both show 12:04. Only the second visit followed a 12:04:30 deployment. The display alone can’t tell you that.
