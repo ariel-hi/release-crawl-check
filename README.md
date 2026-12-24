@@ -318,6 +318,30 @@ The guide had an older visit. Pricing had a later one. Check the FAQ in URL Insp
 
 Google lists up to 1,000 examples and can omit pages even on smaller sites. Check absent pages separately. This comparison uses only the supplied rows and makes no assumption about current index status.
 
+<details>
+<summary>Two crawl dates changed. Which two pages did Google visit after launch?</summary>
+
+I tried this fictional release in Crawlmark and [PageUtil](https://pageutil.com/gsc-indexing-report-comparison/). The pages went live at **noon UTC on August 28, 2026**. Both exports cover the same issue.
+
+| Page | September 1 export | October 15 export |
+| --- | --- | --- |
+| A | August 20 | August 25 |
+| B | August 20 | September 5 |
+| C | August 30 | August 30 |
+
+PageUtil flagged **A and B** as recrawled because their dates advanced. To check the release, paste the October rows into Crawlmark with the launch time above.
+
+```tsv
+URL	Last crawled
+https://example.com/a	2026-08-25
+https://example.com/b	2026-09-05
+https://example.com/c	2026-08-30
+```
+
+**B and C** have visits after launch. C already had one in the first export. I'd recheck A first because its newer date still predates launch. A visit alone cannot confirm that Google indexed the edit.
+
+</details>
+
 ### From Screaming Frog SEO Spider
 
 Check whether the person who ran the scan enabled **URL Inspection** in the [Search Console integration](https://www.screamingfrog.co.uk/seo-spider/user-guide/tabs/). A scan time tells you when the auditor visited. If the export lacks Google’s **Last Crawl**, ask the property owner to [check three pages privately](https://crawlmark.firebaseapp.com/indexed-before-update.html#client-access).
