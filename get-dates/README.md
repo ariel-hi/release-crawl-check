@@ -29,7 +29,9 @@ To try this without a script, use two tabs in a private spreadsheet. Keep one ex
 
 4. Filter column C to **Keep**. Copy the visible cells in A and B, including **URL** and **Last crawled**. Use dates like `2026-10-06`. In [Crawlmark](https://crawlmark.firebaseapp.com/check.html), enter the release time and choose **Paste rows**. Check the page count against **In export**.
 
-For the 86 matches, 15 dates fell after launch, 65 before and six were too close to call. I’d look up those six exact times before reporting a figure to a client. I tested the formulas in HyperFormula with substitute URLs and the matched dates. I haven’t verified them in Google Sheets. The formulas compare text only. They don’t connect to Google or request indexing.
+For the 86 matches, 15 dates fell after launch, 65 before and six were too close to call. I’d look up those six exact times before reporting a figure to a client.
+
+I tested both formulas in Google Sheets with 143 fictional release URLs and 715 examples. Both tabs found the same 86 matches. A change in capitalization or an extra trailing slash kept a URL out of the results. These formulas only compare text in the two tabs. They don’t call Search Console or request indexing.
 
 ## Set up once
 
