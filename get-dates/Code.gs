@@ -115,7 +115,8 @@ function inspection_(response, row) {
   let data;
   try { data = JSON.parse(response.getContentText()); } catch (_) { throw invalid(); }
   const result = data?.inspectionResult?.indexStatusResult;
-  if (data?.error || !result || ![result.verdict, result.coverageState, result.lastCrawlTime]
+  if (data?.error || data?.inspectionResult?.error || result?.error || !result ||
+      ![result.verdict, result.coverageState, result.lastCrawlTime]
       .some(value => typeof value === 'string' && value.trim())) throw invalid();
   const date = result.lastCrawlTime;
   if (date !== undefined && !validTime_(date)) throw invalid();

@@ -10,6 +10,8 @@ If you’re opening URL Inspection one page at a time, I wrote this Google Sheet
 
 **Start with two pages.** Compare the results with the saved inspections in Search Console. I haven’t verified Apps Script authorization or a live inspection from Sheets.
 
+I replayed 143 saved inspections from one site through both exports using a simulated Sheets environment. For a December 5 release, the checker found 25 pages with a recorded visit since release, 95 with an older visit and 23 without a date. The dashboard CSV preserved all 143 addresses, dates and index results. If an inspection includes an error alongside a verdict, the script stops without creating a results tab.
+
 The script checks the first URL by itself. If that works, it sends groups of up to ten. On a longer list, an error on the second URL can mean eleven requests have already gone out. A failed group stops the run without a results tab. Retrying starts from the first URL.
 
 ## Which rows belong to my release?
