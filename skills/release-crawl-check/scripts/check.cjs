@@ -94,7 +94,8 @@ function inspections(raw) {
 
 function readStatus(row, label) {
   const status = row?.inspectionResult?.indexStatusResult;
-  if (!record(status) || !Object.keys(status).length || row.error != null) {
+  if (!record(status) || !Object.keys(status).length || row.error != null ||
+      row.inspectionResult.error != null || status.error != null) {
     reject(label + ' has no usable inspection. Check for an API error before retrying.');
   }
   const {verdict, lastCrawlTime} = status;
