@@ -8,6 +8,8 @@ If you’re opening URL Inspection one page at a time, I wrote this Google Sheet
 
 **Start with two pages.** Compare the results with the saved inspections in Search Console. I haven’t verified Apps Script authorization or a live inspection from Sheets.
 
+The script checks the first URL by itself. If that works, it sends groups of up to ten. On a longer list, an error on the second URL can mean eleven requests have already gone out. A failed group stops the run without a results tab. Retrying starts from the first URL.
+
 ## Which rows belong to my release?
 
 I checked a Search Console issue list with 715 examples against a release of 143 pages. Only 86 matched. I could compare those dates immediately. The other 57 pages needed a separate check.
