@@ -26,7 +26,9 @@ In this [fictional weekly client report](https://crawlmark.firebaseapp.com/clien
 
 [Download both sample CSVs](https://crawlmark.firebaseapp.com/client-report.html#try) and open **Compare these files in Google Sheets**. I included a formula for all 56 rows. Look for **Gained** on articles 45 and 46.
 
-For your own files, keep the original CSV headers. For **indexed**, use Yes/No or true/false. Leave missing results blank.
+Already have two spreadsheets? [Compare your own lists in Crawlmark](https://crawlmark.firebaseapp.com/lists.html). From each check, paste two adjacent columns, **URL** and **Indexed**, without headings. Use Yes/No or true/false. Leave missing results blank. The comparison runs in your browser and accepts up to 200 pages per list.
+
+For a full dashboard report, keep the original CSV headers.
 
 **Compare two saved checks of one release** · [Download the CSV templates](https://crawlmark.firebaseapp.com/client-report.html#try). To try your own pages, [replace the sample rows](https://crawlmark.firebaseapp.com/client-report.html#own) in both files. Keep them on your device.
 
