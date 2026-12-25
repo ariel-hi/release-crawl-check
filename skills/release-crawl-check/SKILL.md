@@ -1,6 +1,6 @@
 ---
 name: release-crawl-check
-description: Compare saved Google Search Console URL inspections or dated TSV rows with a production deployment. Use when a developer or SEO team asks whether Google revisited a release or needs a short indexing report from a local file.
+description: Use Crawlmark to check whether Google recrawled pages after a production deployment. Compare saved Google Search Console URL Inspection JSON or TSV crawl timestamps with the release time and draft a short indexing report offline.
 ---
 
 # Release Crawl Check
